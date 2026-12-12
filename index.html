@@ -655,6 +655,33 @@ a.eqres .eqn { display: block; font-size: .85em; color: var(--muted); margin-top
 .dans { border: 1px solid var(--text2); border-radius: 10px; padding: 10px 14px; }
 #st-sheet ol, #st-sheet ul { padding-left: 1.3em; } #st-sheet li { margin-bottom: .45em; }
 </style>
+<style>
+/* final tab (12/11/26) */
+.finnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
+.finnav button, .finnav a { border: 1px solid var(--border2); background: none; color: var(--text); border-radius: 999px; padding: 6px 14px; font: 600 14px -apple-system, system-ui, sans-serif; cursor: pointer; text-decoration: none; }
+.fcw { display: flex; flex-direction: column; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 10px; }
+.fcrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.fcrow .dtog { flex-wrap: wrap; }
+.fcl { font-size: .78em; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); min-width: 3.4em; }
+.fcdecks button { padding: 4px 11px; font-size: 13px; }
+.fccard { border: 1px solid var(--border2); border-radius: 10px; padding: 14px; min-height: 96px; }
+.fccard .dk, .fcback .dk { font-size: .78em; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 6px; }
+.fccard .dp, .fcback > .dp { font-size: 1.15em; font-weight: 600; color: var(--text); }
+.fcback { border: 1px solid var(--text2); border-radius: 10px; padding: 10px 14px; overflow-x: auto; }
+.fcback .fcs { color: var(--text2); margin: .3em 0; }
+.fcsheet { display: inline-block; font-size: .8em; font-weight: 600; border-radius: 4px; padding: 1px 7px; margin-right: 6px; }
+.fcsheet.on { background: var(--adim); color: var(--accent); }
+.fcsheet.pr { border: 1px dashed var(--accent); color: var(--accent); }
+.fcsheet.off { background: var(--text); color: var(--bg); }
+.fcbtns #fcshow { background: var(--text); color: var(--bg); border-color: var(--text); }
+.fcbtns #fcgot { border-color: var(--accent); color: var(--accent); }
+.fcfoot { text-align: right; } .fcfoot button { border: none; background: none; color: var(--muted); font-size: .8em; cursor: pointer; text-decoration: underline; }
+.fcfrom .block { margin-top: 8px; }
+.fsheet.pred { border-style: dashed; }
+.wunit ol, .wunit ul, .fsheet ul { padding-left: 1.3em; } .wunit li { margin-bottom: .4em; }
+.fsheet .katex-display, .wunit .katex-display, .fcback .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+</style>
+
 </head>
 <body>
 
@@ -680,6 +707,7 @@ a.eqres .eqn { display: block; font-size: .85em; color: var(--muted); margin-top
     <button class="stab" onclick="switchTab('concepts')">Concepts</button>
     <button class="stab" onclick="switchTab('homework')">Homework</button>
     <button class="stab" onclick="switchTab('study')">Study</button>
+    <button class="stab" onclick="switchTab('final')">Final</button>
     <button class="stab" onclick="switchTab('ch1')">Ch. 1 · Simple Harmonic Motion</button>
     <button class="stab" onclick="switchTab('ch2')">Ch. 2 · Damped Oscillator</button>
     <button class="stab" onclick="switchTab('ch3')">Ch. 3 · Forced Oscillations</button>
@@ -1251,6 +1279,488 @@ plt.xlabel("x"); plt.ylabel("f(x)"); plt.legend(); plt.show()</code></pre><p>In 
 </div>
 
 <!-- ============ STUDY ============ -->
+<div id="final" class="panel">
+<div class="intro">Everything for the final in one place: a walk-through of the whole course in order, the formula sheets with a prediction of what the final adds, flash cards for every equation, and the lecture-note problems.</div>
+<div class="finnav"><button type="button" data-go="fin-walk">Walk-through</button><button type="button" data-go="fin-sheet">Formula sheet</button><button type="button" data-go="fin-cards">Flash cards</button><button type="button" data-go="fin-lect">Lecture problems</button><a class="plink" href="#p/fx-2">Practice final problems</a></div>
+<div class="sec-title" id="fin-walk">Walk-through: the whole course, toward the final</div>
+<div class="intro">A review class in order, from the ground up. Each unit builds the topic from what came before, then shows the problem the final is likely to ask and how to set it up, then points to the practice problem and the cards. Read a unit, then do its practice problem without looking.</div>
+
+<div class="eqcard concept wunit" id="fw-0">
+  <div class="eqhdr" onclick="toggle(this)">
+    <span class="eqnum">unit 0</span>
+    <div class="eqmain"><div class="mtitle">The exam, and the one idea behind the whole course</div><div class="eqname">What is known about the final; how everything grows out of one oscillating thing.</div></div>
+    <span class="eqarrow">▸</span>
+  </div>
+  <div class="eqbody">
+    <div class="block"><div class="block-label">What is known about the final</div><ul>
+      <li>Six or seven questions. More on waves than on oscillators, and more on the material after Midterm 2.</li>
+      <li><b>Certain:</b> a Fourier problem (set up the integrals and do them), a quantum problem, and interference and diffraction.</li>
+      <li>Three or four questions in the style of Midterm 2: travelling and standing waves.</li>
+      <li>The lecture notes' core problems are the most important source (your review notes star this). The hard problems in King, and especially those in French, are the next source.</li>
+      <li>Practise the <b>set-up</b>: picture, symbols, the equation the problem is really about. Most of the marks are there.</li>
+      <li>Second review session: Tue 12/15, 3–5 PM, Pupin 215.</li></ul></div>
+    <div class="block"><div class="block-label">The one idea</div>
+      <p>Everything in the course is one thing that is pulled back toward rest, carries inertia past rest, and so swings. A mass on a spring is the simplest case. Its law is that the acceleration is proportional to the displacement and opposite to it:</p>
+      $$\ddot x = -\omega_0^2x$$
+      <p>The rest of the course adds one ingredient at a time:</p>
+      <ol>
+        <li><b>Friction</b> takes energy out: the damped oscillator (unit 1).</li>
+        <li><b>A push from outside</b> puts energy in: the forced oscillator and resonance (unit 2).</li>
+        <li><b>Two oscillators joined</b> by a spring: coupled motion, which breaks into normal modes (unit 3).</li>
+        <li><b>Infinitely many joined oscillators</b>, every bit of string pulling on its neighbours: the wave equation and travelling waves (unit 4).</li>
+        <li><b>A change of medium</b>: reflection and transmission (unit 5).</li>
+        <li><b>A string held at both ends</b>: only certain waves fit, the standing waves, which are the normal modes of a string (unit 6).</li>
+        <li><b>Any shape</b> is a sum of those modes: Fourier (unit 7).</li>
+        <li><b>Waves from two or more sources</b> add, and cancel in some directions: interference and diffraction (unit 8).</li>
+        <li><b>A medium whose speed depends on the wavelength</b>: dispersion, and the speed of a group of waves (unit 9).</li>
+        <li><b>Matter is a wave</b>, and the wave equation for it is Schrödinger's; a particle in a box is a string fixed at both ends (unit 10).</li>
+      </ol>
+      <p>When a problem looks unfamiliar, place it on this list: which ingredient is it about? That tells you which equation to start from. The <a class="xref" href="#s-map">map on Start here</a> draws the same picture.</p></div>
+  </div>
+</div>
+
+<div class="eqcard concept wunit" id="fw-1">
+  <div class="eqhdr" onclick="toggle(this)">
+    <span class="eqnum">unit 1</span>
+    <div class="eqmain"><div class="mtitle">Oscillators: simple harmonic motion and damping</div><div class="eqname">Restoring force → SHM → friction → decay, Q. On the Midterm 1 sheet; the foundation for everything after.</div></div>
+    <span class="eqarrow">▸</span>
+  </div>
+  <div class="eqbody">
+    <div class="block"><div class="block-label">From the ground up</div>
+      <p><b>1. The restoring force.</b> A spring of stiffness $k$ stretched by $x$ pulls back with $F = -kx$ (Hooke's law). Newton's second law, $F = m\ddot x$, applied to a mass $m$ on it gives $m\ddot x = -kx$. Divide both sides by $m$:</p>
+      $$\ddot x + \omega_0^2x = 0,\qquad \omega_0^2 = \frac km$$
+      <p>$\omega_0$ is the natural angular frequency: stiffness makes it faster, mass makes it slower.</p>
+      <p><b>2. Its solution.</b> A function whose second derivative is minus a constant times itself is a sine or cosine, so</p>
+      $$x(t) = A\cos(\omega_0t + \phi)$$
+      <p>$A$ (amplitude) and $\phi$ (phase constant) are set by how it was started, $x(0)$ and $\dot x(0)$. The energy $\tfrac12m\dot x^2 + \tfrac12kx^2 = \tfrac12kA^2$ stays constant.</p>
+      <p><b>3. Every small oscillation is this one.</b> A pendulum: for small angles $\sin\theta \approx \theta$, so $\ddot\theta = -(g/\ell)\theta$ and $\omega_0^2 = g/\ell$. An LC circuit: $L\ddot q + q/C = 0$, so $\omega_0^2 = 1/(LC)$. Recognising the form is the skill: find "second derivative = minus (something) times the variable" and read off $\omega_0^2$ as the something.</p>
+      <p><b>4. Friction.</b> A drag force proportional to velocity, $-b\dot x$, adds a term. Divide by $m$ and name $\gamma = b/m$ (the damping rate, in s⁻¹):</p>
+      $$\ddot x + \gamma\dot x + \omega_0^2x = 0$$
+      <p><b>5. Solving it.</b> Try $x = e^{rt}$; each derivative brings down a factor $r$, so $r^2 + \gamma r + \omega_0^2 = 0$. The quadratic formula gives</p>
+      $$r_\pm = -\frac\gamma2 \pm \sqrt{\frac{\gamma^2}4 - \omega_0^2}$$
+      <p>What is under the square root decides the motion. Light damping ($\gamma &lt; 2\omega_0$): the root is imaginary, so the motion oscillates at $\omega = \sqrt{\omega_0^2 - \gamma^2/4}$ inside a shrinking envelope $e^{-\gamma t/2}$. Critical ($\gamma = 2\omega_0$): it returns fastest without overshooting. Heavy ($\gamma &gt; 2\omega_0$): two decaying exponentials, a slow creep back.</p>
+      <p><b>6. Decay and Q.</b> The amplitude falls as $e^{-\gamma t/2}$; the energy goes as amplitude squared, so it falls as $e^{-\gamma t}$, with time constant $\tau_E = 1/\gamma$. The quality factor compares the two rates in the problem, the swinging and the dying:</p>
+      $$Q = \frac{\omega_0}\gamma$$
+      <p>A high $Q$ rings many times before it fades.</p></div>
+    <div class="block"><div class="block-label">How it is asked</div><ul>
+      <li>"Find the frequency of small oscillations": write the force, reduce to $\ddot x = -(\cdot)x$, read $\omega_0$.</li>
+      <li>"Is it underdamped?": compare $\gamma$ with $2\omega_0$.</li>
+      <li>"How long until the energy halves?": $e^{-\gamma t} = \tfrac12$, take the natural log of both sides, $t = \ln 2/\gamma$.</li></ul></div>
+    <div class="block"><div class="block-label">Cards</div><p><a class="xref" href="#c-shm">SHM</a> · <a class="xref" href="#c-natural">natural frequency</a> · <a class="xref" href="#c-energy">energy</a> · <a class="xref" href="#c-damping">damping</a> · <a class="xref" href="#c-gamma">γ</a> · <a class="xref" href="#c-q">Q</a> · <a class="xref" href="#m-classify">classify the damping</a> · <a class="xref" href="#m-decay">decay</a></p></div>
+  </div>
+</div>
+
+<div class="eqcard concept wunit" id="fw-2">
+  <div class="eqhdr" onclick="toggle(this)">
+    <span class="eqnum">unit 2</span>
+    <div class="eqmain"><div class="mtitle">The forced oscillator: amplitude, phase, power, resonance</div><div class="eqname">A push at its own frequency. Why the response peaks, why it lags, why the power goes as amplitude squared.</div></div>
+    <span class="eqarrow">▸</span>
+  </div>
+  <div class="eqbody">
+    <div class="block"><div class="block-label">From the ground up</div>
+      <p><b>1. The equation.</b> Add an outside force $F_0\cos\omega_dt$ to the damped oscillator and divide by $m$:</p>
+      $$\ddot x + \gamma\dot x + \omega_0^2x = \frac{F_0}m\cos\omega_dt$$
+      <p><b>2. What happens after a while.</b> The free motion from unit 1 dies away. What is left is the <i>steady state</i>: the mass moves at the <i>drive's</i> frequency, not its own, lagging behind the push by an angle $\delta$:</p>
+      $$x_p = A(\omega_d)\cos(\omega_dt - \delta)$$
+      <p><b>3. Its amplitude.</b> Substituting $x_p$ into the equation and matching the cosine and sine parts gives</p>
+      $$A(\omega_d) = \frac{F_0/m}{\sqrt{(\omega_0^2 - \omega_d^2)^2 + \gamma^2\omega_d^2}},\qquad \tan\delta = \frac{\gamma\omega_d}{\omega_0^2 - \omega_d^2}$$
+      <p>Read the denominator: when $\omega_d$ is near $\omega_0$ the first term vanishes, and only the damping limits the amplitude. That is <b>resonance</b>. Far below resonance the spring dominates and the mass follows the force in phase ($\delta \approx 0$); at resonance it lags a quarter cycle ($\delta = \pi/2$); far above, inertia dominates and it moves opposite to the force ($\delta \approx \pi$).</p>
+      <p><b>4. Power, and why it is squared.</b> The power the drive delivers is force times velocity. Velocity is proportional to the amplitude, and the force needed to keep the motion going against friction is $b\dot x$, also proportional to it. So the average power goes as $A^2$. More generally, every energy in this course is a square (kinetic $\tfrac12mv^2$, potential $\tfrac12kx^2$), so energy and power always go as amplitude squared.</p>
+      <p><b>5. The width.</b> The power curve against $\omega_d$ is a peak of width about $\gamma$ at half its height. So</p>
+      $$Q \approx \frac{\omega_0}{\Delta\omega}$$
+      <p>A sharp resonance means a high $Q$: little damping. This is how molecules absorb light at sharp frequencies (the CO₂ problem set) and how a radio picks one station.</p></div>
+    <div class="block"><div class="block-label">How it is asked</div><ul>
+      <li>"Find the steady-state motion": copy the form of $x_p$, then $A$ and $\delta$ from the formulas with this problem's $\omega_0$, $\gamma$, $F_0/m$.</li>
+      <li>"What is the power doing? What is the amplitude doing?": describe the peak, the phase swing from $0$ to $\pi$, the width $\gamma$.</li>
+      <li>Moving support: the spring's far end shakes with amplitude $a$, which acts as a force $F_0 = ka$.</li></ul></div>
+    <div class="block"><div class="block-label">Cards</div><p><a class="xref" href="#c-forced">forced oscillator</a> · <a class="xref" href="#c-steady">steady state</a> · <a class="xref" href="#c-resonance">resonance</a> · <a class="xref" href="#c-power-res">power and width</a> · <a class="xref" href="#m-forced">method</a></p></div>
+  </div>
+</div>
+
+<div class="eqcard concept wunit" id="fw-3">
+  <div class="eqhdr" onclick="toggle(this)">
+    <span class="eqnum">unit 3</span>
+    <div class="eqmain"><div class="mtitle">Coupled oscillators: normal modes, then add damping and a drive</div><div class="eqname">Practice final P1. Do the coupled problem first, then add the force term.</div></div>
+    <span class="eqarrow">▸</span>
+  </div>
+  <div class="eqbody">
+    <div class="block"><div class="block-label">From the ground up</div>
+      <p><b>1. The set-up.</b> Two equal masses $m$ between two walls, joined wall–spring–mass–spring–mass–spring–wall. Call the displacements from rest $x_1$, $x_2$. Draw the forces on each mass. A spring's force depends on its <i>stretch</i>, which is the difference of the displacements at its two ends. For outer springs $k$ and a middle spring $k'$:</p>
+      $$m\ddot x_1 = -kx_1 - k'(x_1 - x_2),\qquad m\ddot x_2 = -kx_2 - k'(x_2 - x_1)$$
+      <p>Each equation contains both $x$'s: the masses are coupled.</p>
+      <p><b>2. Decouple by adding and subtracting.</b> Add the two equations: the $k'$ terms cancel, and $q_1 = x_1 + x_2$ obeys $m\ddot q_1 = -kq_1$. Subtract the first from the second: $q_2 = x_2 - x_1$ obeys $m\ddot q_2 = -(k + 2k')q_2$. Each $q$ is a simple harmonic oscillator on its own:</p>
+      $$\omega_1^2 = \frac km,\qquad \omega_2^2 = \frac{k + 2k'}m$$
+      <p><b>3. What the modes look like.</b> Mode 1 ($q_2 = 0$, so $x_1 = x_2$): the masses move together, the middle spring never stretches, so it is the slower one. Mode 2 ($q_1 = 0$, so $x_1 = -x_2$): they move opposite, squeezing the middle spring from both ends, so there is more restoring force and it is faster. This is the "one slower, one faster and squishing" of your review notes.</p>
+      <p><b>4. Three or more masses.</b> Adding and subtracting will not find the combinations. Instead try $x_j = A_j\cos\omega t$ in every equation. Each becomes an algebraic line, together a matrix equation $\mathbf A\mathbf v = \omega^2\mathbf v$; the frequencies come from $\det(\mathbf A - \omega^2\mathbf I) = 0$ and the mode shapes from the vectors $\mathbf v$.</p>
+      <p><b>5. Add damping and a drive.</b> Add $-b\dot x$ to each mass, and the force $F_0\cos\omega t$ to the one that is pushed. Add and subtract as before. The damping terms combine the same way the displacements do, so each $q$ becomes a <i>forced damped oscillator</i> of unit 2, with its own natural frequency $\omega_i$:</p>
+      $$\ddot q_i + \gamma\dot q_i + \omega_i^2q_i = \frac{F_0}m\cos\omega t$$
+      <p>Each has the unit 2 steady state, with amplitude $A_i$ computed from $\omega_i$. Go back with $x_1 = (q_1 - q_2)/2$ and $x_2 = (q_1 + q_2)/2$.</p>
+      <p><b>6. What it means.</b> Driving near $\omega_1$ makes $A_1$ large: the masses swing together. Near $\omega_2$, $A_2$ is large: they swing opposite. The system has two resonances, one per mode.</p></div>
+    <div class="block"><div class="block-label">Practice final P1, set up</div><p>Springs $k$, $2k$, $k$ (so $k' = 2k$), damping $b$ on each mass, drive on the right mass. Then $\omega_1^2 = k/m$ and $\omega_2^2 = (k + 4k)/m = 5k/m$, both normal coordinates driven by $(F_0/m)\cos\omega t$, and each has amplitude</p>
+      $$A_i = \frac{F_0/m}{\sqrt{(\omega_i^2 - \omega^2)^2 + \gamma^2\omega^2}}$$</div>
+    <div class="block"><div class="block-label">Cards</div><p><a class="xref" href="#c-coupled">coupled oscillators</a> · <a class="xref" href="#c-normalmode4">normal modes</a> · <a class="xref" href="#m-normalmodes">finding normal modes</a> · <a class="xref" href="#c-beats4">beats between modes</a></p></div>
+  </div>
+</div>
+
+<div class="eqcard concept wunit" id="fw-4">
+  <div class="eqhdr" onclick="toggle(this)">
+    <span class="eqnum">unit 4</span>
+    <div class="eqmain"><div class="mtitle">Travelling waves: the wave equation, reading a wave, energy and power</div><div class="eqname">Practice final P3. The heart of Midterm 2, which is most of the final.</div></div>
+    <span class="eqarrow">▸</span>
+  </div>
+  <div class="eqbody">
+    <div class="block"><div class="block-label">From the ground up</div>
+      <p><b>1. From many oscillators to a string.</b> Make the chain of unit 3 longer and longer, with the masses closer together, until it is a string of mass per unit length $\mu$ under tension $T$. A small piece of it is pulled by its two neighbours. If the string is straight there, the pulls cancel; if it is curved, they do not. Newton's law for the piece says its acceleration is proportional to the curvature:</p>
+      $$\frac{\partial^2y}{\partial t^2} = v^2\frac{\partial^2y}{\partial x^2},\qquad v = \sqrt{\frac T\mu}$$
+      <p>The medium sets the speed: a tighter string is faster, a heavier one slower. Nothing about the wave itself (amplitude, frequency) changes $v$.</p>
+      <p><b>2. Its solutions.</b> Any shape sliding along unchanged, $y = f(x - vt)$, solves it (toward $+x$; $f(x + vt)$ goes toward $-x$). The most important shape is a sinusoid:</p>
+      $$y(x,t) = A\cos(kx - \omega t + \phi)$$
+      <p><b>3. Reading a wave.</b> Freeze time: the shape repeats every $\lambda$, and the phase $kx$ grows by $2\pi$ over that distance, so $k = 2\pi/\lambda$. Watch one point: it repeats every period $T$, so $\omega = 2\pi/T = 2\pi f$. A crest has constant phase $kx - \omega t$, so it moves at $v = \omega/k = f\lambda$. The sign between $kx$ and $\omega t$ gives the direction: minus is toward $+x$.</p>
+      <p><b>4. Two velocities, not to confuse.</b> The wave's speed $v$ is how fast the pattern moves along. The string itself moves sideways, with velocity $\partial y/\partial t$, as large as $A\omega$.</p>
+      <p><b>5. Phase between two points.</b> Two points a distance $\Delta x$ apart on the same wave do the same motion, shifted in phase by $k\Delta x$. If you are told both motions, the phase difference gives $k$, and hence $\lambda$. Which one leads tells the direction: the wave reaches the leading point first.</p>
+      <p><b>6. Energy and power.</b> A piece of string has kinetic energy from its sideways motion and potential energy from being stretched by its slope. Per unit length,</p>
+      $$u_{KE} = \tfrac12\mu\Big(\frac{\partial y}{\partial t}\Big)^2,\qquad u_{PE} = \tfrac12T\Big(\frac{\partial y}{\partial x}\Big)^2$$
+      <p>For a sinusoid the two are equal, and on average the energy per length is $\tfrac12\mu\omega^2A^2$. It moves with the wave at $v$, so the average power is</p>
+      $$\langle P\rangle = \tfrac12\mu v\omega^2A^2$$</div>
+    <div class="block"><div class="block-label">Practice final P3, set up</div><p>Given: $y_1 = 0.2\sin 3\pi t$ at $x = 0$ and $y_2 = 0.2\sin(3\pi t + \pi/8)$ at $x = 1$ m.</p><ol>
+      <li>Same $\omega = 3\pi$ rad/s, so $f = \omega/2\pi = 1.5$ Hz.</li>
+      <li>Phase difference $\pi/8$ over 1 m, so $k = \pi/8$ rad/m. Then $\lambda = 2\pi/k = 16$ m. This assumes the points are less than a wavelength apart; say so.</li>
+      <li>$v = f\lambda = 24$ m/s.</li>
+      <li>The point at $x = 1$ is ahead in phase, so the wave reaches it first: the wave travels toward $-x$.</li></ol></div>
+    <div class="block"><div class="block-label">Cards</div><p><a class="xref" href="#c-waveeq">wave equation</a> · <a class="xref" href="#eq-string">speed on a string</a> · <a class="xref" href="#eq-defs">definitions</a> · <a class="xref" href="#c-phase">phase</a> · <a class="xref" href="#c-transverse">string velocity</a> · <a class="xref" href="#c-wavepower">energy and power</a> · <a class="xref" href="#m-read">reading a wave</a></p></div>
+  </div>
+</div>
+
+<div class="eqcard concept wunit" id="fw-5">
+  <div class="eqhdr" onclick="toggle(this)">
+    <span class="eqnum">unit 5</span>
+    <div class="eqmain"><div class="mtitle">Junctions: reflection and transmission</div><div class="eqname">Practice final P4. Two boundary conditions give both coefficients.</div></div>
+    <span class="eqarrow">▸</span>
+  </div>
+  <div class="eqbody">
+    <div class="block"><div class="block-label">From the ground up</div>
+      <p><b>1. The picture.</b> Two strings with different $\mu$ are tied at $x = 0$, under the same tension. A wave comes in from the left. Part of it goes on, part comes back. Write all three:</p>
+      $$y_{\text{inc}} = A_1\cos(\omega t - k_1x),\qquad y_{\text{ref}} = B_1\cos(\omega t + k_1x),\qquad y_{\text{trans}} = A_2\cos(\omega t - k_2x)$$
+      <p><b>2. What stays the same.</b> The knot moves up and down once per cycle of the incoming wave and drives the far string at that rate, so $\omega$ is the same everywhere. The speeds differ ($v = \sqrt{T/\mu}$), so the wavenumbers differ: $k = \omega/v$.</p>
+      <p><b>3. Two conditions at the knot.</b> The string does not break: the heights match, $y(0^-) = y(0^+)$. The knot has no mass, so the net force on it is zero; with equal tension, that means the slopes match. At $x = 0$ these give</p>
+      $$A_1 + B_1 = A_2,\qquad k_1(A_1 - B_1) = k_2A_2$$
+      <p><b>4. Solve for the ratios.</b> Substitute the first into the second, collect the $B_1$ terms, divide by $A_1$:</p>
+      $$r = \frac{B_1}{A_1} = \frac{k_1 - k_2}{k_1 + k_2},\qquad t = \frac{A_2}{A_1} = \frac{2k_1}{k_1 + k_2}$$
+      <p>Into a heavier string ($k_2 &gt; k_1$), $r$ is negative: the reflection comes back upside down, like reflecting from a wall.</p>
+      <p><b>5. Power.</b> The power carried goes as $\mu v\omega^2A^2$, and $\mu v$ differs on the two sides, so the fraction transmitted is not $t^2$. The reflected wave is on the same string, so</p>
+      $$\mathcal R = r^2,\qquad \mathcal T = 1 - \mathcal R$$</div>
+    <div class="block"><div class="block-label">Practice final P4, set up</div><p>Read $k_1 = 2$ rad/m from the incoming wave; $v_1 = \sqrt{T/\mu_1} = \sqrt{300} \approx 17.3$ m/s, so $\omega = k_1v_1 \approx 34.6$ rad/s. On the second string $v_2 \approx 11.5$ m/s, so $k_2 = \omega/v_2 = 3$ rad/m and $\lambda_2 = 2\pi/3$ m. Then $r = (2 - 3)/5 = -0.2$, $t = 4/5 = 0.8$, the reflected wave has the same $k_1$ and $\omega$, and $r^2 = 0.04$ of the power is reflected.</p></div>
+    <div class="block"><div class="block-label">Cards</div><p><a class="xref" href="#c-junction">junction</a> · <a class="xref" href="#c-reflection">reflection</a> · <a class="xref" href="#m-junction">junction method</a></p></div>
+  </div>
+</div>
+
+<div class="eqcard concept wunit" id="fw-6">
+  <div class="eqhdr" onclick="toggle(this)">
+    <span class="eqnum">unit 6</span>
+    <div class="eqmain"><div class="mtitle">Standing waves: a string held at both ends</div><div class="eqname">Two travelling waves make one that stays put; the ends allow only certain ones.</div></div>
+    <span class="eqarrow">▸</span>
+  </div>
+  <div class="eqbody">
+    <div class="block"><div class="block-label">From the ground up</div>
+      <p><b>1. Two opposite waves.</b> A wave hitting a fixed end comes back inverted, so a held string always has waves going both ways. Add two equal ones and use the sum-to-product identity (the sum of two cosines is twice the cosine of half their sum times the cosine of half their difference):</p>
+      $$A\cos(kx - \omega t) + A\cos(kx + \omega t) = 2A\cos kx\cos\omega t$$
+      <p>The pattern no longer moves: each point swings in place with amplitude $2A\cos kx$, which is zero at the <b>nodes</b> and largest at the <b>antinodes</b>.</p>
+      <p><b>2. The ends choose.</b> With $y(0,t) = 0$ the spatial part must be a sine, $\sin kx$. With $y(L,t) = 0$ as well, $\sin kL = 0$, so $kL$ is a whole multiple of $\pi$:</p>
+      $$k_n = \frac{n\pi}L,\qquad \lambda_n = \frac{2L}n,\qquad n = 1, 2, 3, \dots$$
+      <p>A whole number of half-wavelengths must fit on the string.</p>
+      <p><b>3. Their frequencies.</b> The medium still sets the speed, so $\omega_n = vk_n$:</p>
+      $$f_n = \frac{nv}{2L} = nf_1$$
+      <p>These are the string's <b>normal modes</b>, exactly as in unit 3, but now there are infinitely many. Mode $n$ has $n$ humps and nodes at $x = mL/n$.</p>
+      <p><b>4. Energy of a mode.</b> When the string passes through straight, all its energy is kinetic. Integrating $\tfrac12\mu(\partial y/\partial t)^2$ along the string, where $\sin^2$ averages to one half:</p>
+      $$E_n = \tfrac14\mu L\,\omega_n^2A_n^2$$
+      <p><b>5. Touching a string.</b> A finger at $x = a$ forces a node there, so only modes with $\sin(n\pi a/L) = 0$ survive: touching at the middle kills the odd modes.</p></div>
+    <div class="block"><div class="block-label">How it is asked</div><ul>
+      <li>"Find the frequencies of the first three modes": $v$ from $T$ and $\mu$, then $f_n = nv/2L$.</li>
+      <li>"Where are the nodes of the third harmonic?": $x = 0, L/3, 2L/3, L$.</li>
+      <li>"Show that the sum of two travelling waves is a standing wave": the identity in step 1.</li></ul></div>
+    <div class="block"><div class="block-label">Cards</div><p><a class="xref" href="#c-standtravel">two waves make one</a> · <a class="xref" href="#c-standing">standing wave</a> · <a class="xref" href="#c-boundary">boundary conditions</a> · <a class="xref" href="#c-mode">modes</a> · <a class="xref" href="#eq-modes">mode formulas</a> · <a class="xref" href="#c-modeenergy">energy of a mode</a> · <a class="xref" href="#c-touch">touching</a></p></div>
+  </div>
+</div>
+
+<div class="eqcard concept wunit" id="fw-7">
+  <div class="eqhdr" onclick="toggle(this)">
+    <span class="eqnum">unit 7</span>
+    <div class="eqmain"><div class="mtitle">Fourier: a plucked string is a sum of modes (certain to be on the final)</div><div class="eqname">Practice final P2. Write f(x), set up the integral, split at the corners, do it, read the first four.</div></div>
+    <span class="eqarrow">▸</span>
+  </div>
+  <div class="eqbody">
+    <div class="block"><div class="block-label">From the ground up</div>
+      <p><b>1. Any motion is a sum of modes.</b> Each mode of unit 6 solves the wave equation, and the equation is linear, so any sum of modes does too. A string pulled into a shape $f(x)$ and released from rest moves as</p>
+      $$y(x,t) = \sum_nA_n\sin\frac{n\pi x}L\cos\omega_nt$$
+      <p>At $t = 0$ every cosine is 1, so the starting shape must be the sum of the mode shapes:</p>
+      $$f(x) = \sum_nA_n\sin\frac{n\pi x}L$$
+      <p><b>2. Finding one coefficient.</b> The modes are <b>orthogonal</b>: the integral of two different mode shapes multiplied together, along the string, is zero, while a mode times itself gives $L/2$. So multiply both sides by $\sin(m\pi x/L)$ and integrate from $0$ to $L$: every term on the right vanishes except $n = m$, which gives $A_m\cdot L/2$. Divide both sides by $L/2$:</p>
+      $$A_n = \frac2L\int_0^Lf(x)\sin\frac{n\pi x}L\,dx$$
+      <p>Think of it as asking "how much of mode $n$ is in this shape?"</p>
+      <p><b>3. The recipe for a pluck.</b></p><ol>
+        <li>Draw the shape and write $f(x)$ piece by piece: straight lines between the corners (slope = rise over run).</li>
+        <li>Write the integral for $A_n$ and split it at the corners, one integral per piece.</li>
+        <li>For pieces like $x\sin kx$ use integration by parts (or the integral printed on the sheet): $\int x\sin ax\,dx = -\frac xa\cos ax + \frac1{a^2}\sin ax$.</li>
+        <li>Collect: the cosine terms from neighbouring pieces cancel at each corner, leaving sines over $n^2$.</li>
+        <li>Evaluate $n = 1, 2, 3, 4$ using $\sin n\pi = 0$ and the values of $\sin(n\pi/2)$ and so on.</li></ol>
+      <p><b>4. Reading the answer without computing.</b> Where you pluck decides which modes sound. A mode with a node at the pluck point is not excited at all; a pluck at the middle has no even modes, because the shape is symmetric about the middle and the even modes are antisymmetric. A sharp corner needs many high modes to build, so the coefficients fall only as $1/n^2$; plucking near the end puts more into the high modes, which sounds brighter.</p>
+      <p><b>5. Energy.</b> Each mode keeps its own energy $E_n = \tfrac14\mu L\omega_n^2A_n^2$; the total is the work done pulling the string into its shape.</p></div>
+    <div class="block"><div class="block-label">Practice final P2, set up</div><p>The middle third is held at height $d$, the ends at zero: three pieces, $f = 3dx/L$, then $d$, then $3d(L - x)/L$. Splitting the integral in three and collecting gives</p>
+      $$A_n = \frac{12d}{n^2\pi^2}\sin\frac{n\pi}2\cos\frac{n\pi}6$$
+      <p>Even $n$ vanish (symmetry), multiples of 3 vanish (nodes at the held corners): only $n = 1, 5, 7, \dots$ sound. The worked page is <a class="plink" href="#p/fx-2">Final P2</a>; first do its warm-up, the midpoint pluck (Midterm 2 Problem 4).</p></div>
+    <div class="block"><div class="block-label">Cards</div><p><a class="xref" href="#c-modemix">modes add</a> · <a class="xref" href="#c-fourier">Fourier series</a> · <a class="xref" href="#eq-fourier-coef">coefficient formula</a> · <a class="xref" href="#id-orth">orthogonality</a> · <a class="xref" href="#m-fourier-coef">the method</a> · <a class="xref" href="#c-intparts">integration by parts</a> · <a class="xref" href="#c-pluckpoint">where you pluck</a> · <a class="xref" href="#c-symmid">symmetric shapes</a></p></div>
+  </div>
+</div>
+
+<div class="eqcard concept wunit" id="fw-8">
+  <div class="eqhdr" onclick="toggle(this)">
+    <span class="eqnum">unit 8</span>
+    <div class="eqmain"><div class="mtitle">Interference and diffraction: two slits, one slit, both (certain to be on the final)</div><div class="eqname">Practice final P5. Path difference → phase difference → add the waves.</div></div>
+    <span class="eqarrow">▸</span>
+  </div>
+  <div class="eqbody">
+    <div class="block"><div class="block-label">From the ground up</div>
+      <p><b>1. Adding two waves at a point.</b> Two waves of the same frequency arrive at a point having travelled different distances. A path difference $\Delta$ is a phase difference $k\Delta = 2\pi\Delta/\lambda$. Crest on crest when the paths differ by whole wavelengths, crest on trough when they differ by half-wavelengths:</p>
+      $$\Delta = m\lambda\ \text{(bright)},\qquad \Delta = \big(m + \tfrac12\big)\lambda\ \text{(dark)}$$
+      <p><b>2. Two slits.</b> Slits a distance $s$ apart, screen far away at distance $L$. The two rays to a point at angle $\theta$ are nearly parallel, and the extra path of the lower one is the short side of a small right triangle with hypotenuse $s$: $\Delta = s\sin\theta$. So bright fringes are at</p>
+      $$s\sin\theta = m\lambda$$
+      <p>For small angles, $\sin\theta \approx \tan\theta = x/L$, so the fringes on the screen are evenly spaced by $\lambda L/s$.</p>
+      <p><b>3. The intensity.</b> Add $A\cos(kl_1 - \omega t)$ and $A\cos(kl_2 - \omega t)$ with the sum-to-product identity: the result oscillates with amplitude $2A\cos\big(\tfrac{k(l_2 - l_1)}2\big)$. Intensity is the square of the amplitude, so</p>
+      $$I \propto \cos^2\Big(\frac{\pi s\sin\theta}\lambda\Big)$$
+      <p><b>4. One wide slit.</b> A slit of width $w$ is many sources side by side (Huygens). Pair each point in the top half with the point $w/2$ below it. When those two are half a wavelength apart in path, $\tfrac w2\sin\theta = \tfrac\lambda2$, every pair cancels and the direction is dark. Dividing the slit into 4, 6, … pieces gives the others:</p>
+      $$w\sin\theta = m\lambda\quad(m = \pm1, \pm2, \dots)\qquad\text{dark}$$
+      <p>The central bright band is twice as wide as the rest, and a narrower slit spreads the light more.</p>
+      <p><b>5. Two real slits.</b> Each slit has width $w$, so the two-slit fringes are multiplied by the one-slit envelope. Where a bright fringe of the first falls on a dark direction of the second, that fringe is <b>missing</b>. With $s = 3w$, the orders $m = 3, 6, \dots$ are missing.</p>
+      <p><b>Watch the letters.</b> King writes $d$ for the slit separation. The practice final writes $a$ for the separation and $d$ for the width. Read each problem's own definitions.</p></div>
+    <div class="block"><div class="block-label">Practice final P5, set up</div><p>Separation $a$, width $d = a/3$. Two-slit intensity $I \propto \cos^2(\tfrac12ka\sin\theta)$. The first missing order is where $a\sin\theta = 3\lambda$ meets $d\sin\theta = \lambda$: the $m = 3$ fringe, at $x \approx 3\lambda L/a$.</p></div>
+    <div class="block"><div class="block-label">Cards</div><p><a class="xref" href="#c-interference">interference</a> · <a class="xref" href="#c-young">two slits</a> · <a class="xref" href="#c-huygens">Huygens</a> · <a class="xref" href="#c-singleslit">single slit</a> · <a class="xref" href="#c-diffraction">diffraction</a> · <a class="xref" href="#c-grating">grating</a> · <a class="xref" href="#c-smallangle">small angles</a> · <a class="xref" href="#id-sumprod">sum to product</a></p></div>
+  </div>
+</div>
+
+<div class="eqcard concept wunit" id="fw-9">
+  <div class="eqhdr" onclick="toggle(this)">
+    <span class="eqnum">unit 9</span>
+    <div class="eqmain"><div class="mtitle">Dispersion: phase velocity, group velocity, wave packets</div><div class="eqname">Practice final P6. The review said: study the concepts; the math may be too hard to test.</div></div>
+    <span class="eqarrow">▸</span>
+  </div>
+  <div class="eqbody">
+    <div class="block"><div class="block-label">From the ground up</div>
+      <p><b>1. Two waves with nearby frequencies.</b> Add $A\cos(k_1x - \omega_1t)$ and $A\cos(k_2x - \omega_2t)$ with the sum-to-product identity:</p>
+      $$2A\cos\Big(\frac{\Delta k}2x - \frac{\Delta\omega}2t\Big)\cos(\bar kx - \bar\omega t)$$
+      <p>Here $\bar k$, $\bar\omega$ are the averages and $\Delta k$, $\Delta\omega$ the differences. The second factor is a fast wave (the carrier); the first is a slow envelope around it (beats, in space and time).</p>
+      <p><b>2. Two speeds.</b> The carrier's crests move at $\bar\omega/\bar k$. The envelope's crests move where $\tfrac{\Delta k}2x - \tfrac{\Delta\omega}2t$ is constant, at $\Delta\omega/\Delta k$. As the two waves get closer this becomes a derivative:</p>
+      $$v_p = \frac\omega k,\qquad v_g = \frac{d\omega}{dk}$$
+      <p><b>3. When they differ.</b> On a string $\omega = vk$, a straight line through the origin: $v_g = v_p$ and the packet keeps its shape (non-dispersive). In a medium where the speed depends on the wavelength, the graph of $\omega$ against $k$ curves, and the envelope moves at a different speed from the crests (dispersive). The slope of the graph is $v_g$; the slope of the line from the origin is $v_p$.</p>
+      <p><b>4. Wave packets and bandwidth.</b> A pulse is a sum of many waves, $\sum_na_n\cos(k_nx - \omega_nt)$; it moves at $v_g$, and in a dispersive medium it spreads. A short pulse needs a wide range of wavenumbers: a Gaussian pulse is made of a Gaussian spread of $k$, and the narrower one is, the wider the other.</p>
+      $$\Delta x\,\Delta k \approx 2\pi$$
+      <p>In quantum mechanics, with $p = \hbar k$, this becomes the uncertainty principle.</p></div>
+    <div class="block"><div class="block-label">Practice final P6, set up</div><ul>
+      <li>$\omega = \alpha k^2$: $v_p = \omega/k = \alpha k$; differentiate, $v_g = 2\alpha k$. The envelope outruns the crests.</li>
+      <li>$\omega = \beta\sqrt k$: $v_p = \beta/\sqrt k$; $v_g = \beta/(2\sqrt k)$, half the crest speed (deep water).</li>
+      <li>Non-dispersive exactly when $v_g = v_p$, that is when $\omega$ is proportional to $k$.</li></ul></div>
+    <div class="block"><div class="block-label">Cards</div><p><a class="xref" href="#c-dispersion">dispersion</a> · <a class="xref" href="#c-phasevel">phase velocity</a> · <a class="xref" href="#c-wavegroup">wave group</a> · <a class="xref" href="#c-groupvel">group velocity</a> · <a class="xref" href="#m-groupvel">computing it</a> · <a class="xref" href="#m-envelope">the envelope</a> · <a class="xref" href="#m-graphvel">from a graph</a> · <a class="xref" href="#c-packet">packets</a></p></div>
+  </div>
+</div>
+
+<div class="eqcard concept wunit" id="fw-10">
+  <div class="eqhdr" onclick="toggle(this)">
+    <span class="eqnum">unit 10</span>
+    <div class="eqmain"><div class="mtitle">Quantum: deriving Schrödinger, the particle in a box (certain to be on the final)</div><div class="eqname">Practice final P7 = PS11. Derive from the complex plane wave; energies, normalization, probability; what it means.</div></div>
+    <span class="eqarrow">▸</span>
+  </div>
+  <div class="eqbody">
+    <div class="block"><div class="block-label">From the ground up</div>
+      <p><b>1. Matter is a wave.</b> Planck and Einstein: light of angular frequency $\omega$ comes in lumps of energy $E = \hbar\omega$. De Broglie: a particle of momentum $p$ has a wavelength, $p = \hbar k$ (equivalently $\lambda = h/p$). Both say: energy goes with frequency, momentum with wavenumber.</p>
+      <p><b>2. Derive the equation (the review says start from the complex wave).</b> A free particle of definite $E$ and $p$ is a plane wave, written complex:</p>
+      $$\Psi = Ae^{i(kx - \omega t)}$$
+      <p>Differentiate once in time: $\partial\Psi/\partial t = -i\omega\Psi$. Multiply both sides by $i\hbar$ and use $E = \hbar\omega$: $i\hbar\,\partial\Psi/\partial t = E\Psi$. Differentiate twice in space: $\partial^2\Psi/\partial x^2 = -k^2\Psi$. Multiply by $-\hbar^2/2m$ and use $p = \hbar k$: $-\frac{\hbar^2}{2m}\partial^2\Psi/\partial x^2 = \frac{p^2}{2m}\Psi$. For a free particle the energy is all kinetic, $E = p^2/2m$, so the two left sides are equal. With a potential energy $V(x)$, the energy is $p^2/2m + V$, which adds $V\Psi$:</p>
+      $$i\hbar\frac{\partial\Psi}{\partial t} = -\frac{\hbar^2}{2m}\frac{\partial^2\Psi}{\partial x^2} + V(x)\Psi$$
+      <p>This is a plausibility argument, not a proof; the equation is a postulate that the plane wave is built to satisfy. The complex form is needed: a real cosine would not give a first time derivative proportional to itself.</p>
+      <p><b>3. States of definite energy.</b> Write $\Psi = \psi(x)e^{-iEt/\hbar}$; the time part cancels and leaves</p>
+      $$-\frac{\hbar^2}{2m}\psi'' + V\psi = E\psi$$
+      <p><b>4. The box.</b> $V = 0$ for $0 &lt; x &lt; a$, infinite outside, so $\psi = 0$ outside and, to be continuous, $\psi(0) = \psi(a) = 0$. Inside, $\psi'' = -k^2\psi$ with $k = \sqrt{2mE}/\hbar$: exactly a string fixed at both ends (unit 6). So $\psi = A\sin kx$ with $ka = n\pi$. Solve $k = \sqrt{2mE}/\hbar$ for $E$ (square both sides, multiply by $\hbar^2/2m$) and substitute $k_n = n\pi/a$:</p>
+      $$E_n = \frac{n^2\pi^2\hbar^2}{2ma^2},\qquad n = 1, 2, 3, \dots$$
+      <p>Energy comes only in these levels, growing as $n^2$; the lowest is not zero.</p>
+      <p><b>5. Normalize.</b> $|\Psi|^2$ is the probability per unit length of finding the particle at $x$. It is somewhere, so the total is 1. Using $\sin^2\theta = (1 - \cos2\theta)/2$, the integral of $\sin^2$ over whole humps is half the length, $a/2$. So $|A|^2a/2 = 1$, multiply both sides by $2/a$ and take the square root:</p>
+      $$A = \sqrt{\frac2a}$$
+      <p><b>6. Probability.</b> The probability of finding it between two points is the integral of $|\psi|^2$ between them. Use the same $\sin^2$ identity and evaluate at the ends.</p>
+      <p><b>7. What it means.</b> The review asks: what happened to physics? Before, a particle had a definite position; now the wave gives only probabilities. Confinement forces discrete energies, the same way a held string has discrete notes. Watch the videos the course listed, and be ready to say this in a few plain sentences.</p></div>
+    <div class="block"><div class="block-label">Practice final P7 (= PS11), set up</div><p>(a) boundary conditions and $E_n$; (b) $\Psi_n = A\sin(n\pi x/a)$ inside, $0$ outside; (c) $A = \sqrt{2/a}$; (d) ground state between $a/2$ and $3a/4$:</p>
+      $$P = \frac2a\int_{a/2}^{3a/4}\sin^2\frac{\pi x}a\,dx = \frac14 + \frac1{2\pi} \approx 0.41$$
+      <p>Worked in full on <a class="plink" href="#p/ps11-1">PS11 P1</a>.</p></div>
+    <div class="block"><div class="block-label">Cards</div><p><a class="xref" href="#c-hbar">ħ</a> · <a class="xref" href="#c-matterwave">matter waves</a> · <a class="xref" href="#c-schrodinger">Schrödinger equation</a> · <a class="xref" href="#c-tise">time-independent</a> · <a class="xref" href="#c-box">box</a> · <a class="xref" href="#c-wavefunction">wavefunction</a> · <a class="xref" href="#c-normalize">normalization</a> · <a class="xref" href="#id-sin2">sin² integral</a> · <a class="xref" href="#m-tise">method</a> · <a class="xref" href="#m-probability">probability</a></p></div>
+  </div>
+</div>
+
+<div class="eqcard concept wunit" id="fw-11">
+  <div class="eqhdr" onclick="toggle(this)">
+    <span class="eqnum">exam</span>
+    <div class="eqmain"><div class="mtitle">Setting up any problem on the day</div><div class="eqname">The same five moves for every question.</div></div>
+    <span class="eqarrow">▸</span>
+  </div>
+  <div class="eqbody">
+    <div class="block"><div class="block-label">The moves</div><ol>
+      <li><b>Place it.</b> Which unit is it? (One mass, two masses, a string, a junction, a held string, a shape, slits, a dispersion relation, a box.)</li>
+      <li><b>Draw it.</b> Positions, forces, rays, the shape. Label every length.</li>
+      <li><b>Have and Want.</b> Every given with its symbol and units; every quantity asked for. Convert to m, kg, s.</li>
+      <li><b>The starting equation.</b> Newton's law for an oscillator; boundary conditions for a junction or a held string; the coefficient integral for a shape; path difference for slits; $v_g = d\omega/dk$; Schrödinger for a box. Write it down before anything else: this is the set-up the marks are for.</li>
+      <li><b>Check.</b> Units; limits (equal strings give $r = 0$; $\mathcal R + \mathcal T = 1$; $n$ starts at 1); signs (which way does it move? does it lead or lag?).</li></ol></div>
+  </div>
+</div>
+<div class="sec-title" id="fin-sheet">Formula sheet</div>
+<div class="intro">The two sheets you were given, copied as printed (their notation: $\omega_o$ for the natural frequency, $\omega_d$ for the drive). The final's sheet will most likely be some combination of these plus the newer material; the third card is a prediction of what that adds, marked as a prediction. Anything not on a sheet is flagged in the flash cards so you know what must be memorized.</div>
+
+<div class="eqcard concept fsheet" id="fs-mt1">
+  <div class="eqhdr" onclick="toggle(this)">
+    <span class="eqnum">sheet 1</span>
+    <div class="eqmain"><div class="mtitle">Midterm 1 formula sheet (Oct 15, 2026): oscillators</div><div class="eqname">As printed: basic, free damped, quality factor, forced, coupled, cycle averages, trig.</div></div>
+    <span class="eqarrow">▸</span>
+  </div>
+  <div class="eqbody">
+    <div class="block"><div class="block-label">Basic oscillators</div>
+      <p>Simple harmonic oscillator (SHO), and the LC circuit:</p>
+      $$\ddot x + \omega_o^2x = 0,\quad \omega_o^2 = \frac km \qquad\qquad L\ddot q + \frac qC = 0,\quad \omega_o^2 = \frac1{LC}$$
+      <p>Damped harmonic oscillator (DHO), and the RLC circuit:</p>
+      $$\ddot x + \gamma\dot x + \omega_o^2x = 0,\quad \gamma = \frac bm \qquad\qquad L\ddot q + R\dot q + \frac qC = 0,\quad \gamma = \frac RL$$
+      $$\omega = \sqrt{\omega_o^2 - \frac{\gamma^2}{4}}$$
+      <p>Forced harmonic oscillator (FHO), and the driven RLC circuit:</p>
+      $$\ddot x + \gamma\dot x + \omega_o^2x = \frac{F_0}m\cos(\omega_dt) \qquad\qquad L\ddot q + R\dot q + \frac qC = V_0\cos(\omega_dt)$$
+      $$\omega_{\max} = \sqrt{\omega_o^2 - \frac{\gamma^2}{2}}$$
+      <p>Pendulum (small angle): $\sin\theta = \tan\theta \simeq \theta$,</p>
+      $$\omega_o^2 = \frac g\ell$$
+    </div>
+    <div class="block"><div class="block-label">Free damped oscillator</div>
+      $$r_\pm = -\frac\gamma2 \pm \sqrt{\frac{\gamma^2}{4} - \omega_o^2}$$
+      <ul><li>Underdamped: $x(t) = e^{-\gamma t/2}[A\cos\omega t + B\sin\omega t]$; $A(t) \propto e^{-\gamma t/2}$; $E(t) = E_0e^{-\gamma t}$.</li>
+      <li>Critically damped: $x(t) = (A + Bt)e^{-\gamma t/2}$.</li>
+      <li>Overdamped: $x(t) = Ae^{r_+t} + Be^{r_-t}$.</li></ul>
+    </div>
+    <div class="block"><div class="block-label">Quality factor</div>
+      $$Q = \frac{\omega_o}{\gamma},\qquad \tau_E = \frac1\gamma = \frac Q{\omega_o}$$
+    </div>
+    <div class="block"><div class="block-label">Forced oscillator</div>
+      <p>Steady state:</p>
+      $$x_p(t) = A(\omega_d)\cos(\omega_dt - \delta),\qquad A(\omega_d) = \frac{F_0/m}{\sqrt{(\omega_o^2 - \omega_d^2)^2 + \gamma^2\omega_d^2}}$$
+      <p>Moving support, $F_0 = ka = m\omega_o^2a$:</p>
+      $$A(\omega_d) = \frac{a\,\omega_o^2}{\sqrt{(\omega_o^2 - \omega_d^2)^2 + \gamma^2\omega_d^2}}$$
+      <p>Phase:</p>
+      $$\tan\delta = \frac{\gamma\omega_d}{\omega_o^2 - \omega_d^2},\qquad 0 \le \delta \le \pi$$
+      <ul><li>$\omega_d &lt; \omega_o$: $\delta &lt; \pi/2$. $\omega_d = \omega_o$: $\delta = \pi/2$. $\omega_d &gt; \omega_o$: $\delta &gt; \pi/2$.</li>
+      <li>Undamped: $A(\omega_d) = \left|\dfrac{a}{1 - \omega_d^2/\omega_o^2}\right|$; $\delta = 0$ for $\omega_d &lt; \omega_o$, $\delta = \pi$ for $\omega_d &gt; \omega_o$.</li></ul>
+    </div>
+    <div class="block"><div class="block-label">Coupled oscillators</div>
+      <p>Normal coordinates:</p>
+      $$\ddot q_i + \omega_i^2q_i = 0,\qquad q_i(t) = C_i\cos(\omega_it + \phi_i)$$
+      <p>Ansatz $x_j = A_j\cos(\omega t + \phi)$:</p>
+      $$\mathbf A\mathbf v = \omega^2\mathbf v,\qquad \det(\mathbf A - \omega^2\mathbf I) = 0$$
+    </div>
+    <div class="block"><div class="block-label">Cycle averages</div>
+      $$\langle f\rangle = \frac1T\int_0^Tf(t)\,dt,\qquad \langle\sin^2\omega t\rangle = \langle\cos^2\omega t\rangle = \tfrac12,\qquad \langle\sin\omega t\cos\omega t\rangle = 0$$
+      $$\int\sin x\cos x\,dx = \tfrac12\sin^2x + C$$
+    </div>
+    <div class="block"><div class="block-label">Trig identities</div>
+      $$\sin(A - B) = \sin A\cos B - \cos A\sin B,\qquad \cos(A - B) = \cos A\cos B + \sin A\sin B,\qquad \sin^2x + \cos^2x = 1$$
+    </div>
+  </div>
+</div>
+
+<div class="eqcard concept fsheet" id="fs-mt2">
+  <div class="eqhdr" onclick="toggle(this)">
+    <span class="eqnum">sheet 2</span>
+    <div class="eqmain"><div class="mtitle">Midterm 2 formula sheet: travelling and standing waves</div><div class="eqname">As printed: wave equation, two media, power and energy, the modes of a fixed string.</div></div>
+    <span class="eqarrow">▸</span>
+  </div>
+  <div class="eqbody">
+    <div class="block"><div class="block-label">Traveling waves</div>
+      $$\frac{\partial^2y}{\partial t^2} = v^2\frac{\partial^2y}{\partial x^2},\qquad v = \sqrt{\frac T\mu},\qquad \mu = \frac{dm}{dx}$$
+      $$y(x,t) = A\cos(kx \mp \omega t + \phi),\qquad k = \frac{2\pi}\lambda,\qquad \omega = 2\pi f = \frac{2\pi}{T_p},\qquad v = \frac\omega k = f\lambda$$
+      <p>Two mediums (junction at $x = 0$):</p>
+      $$y(0^-,t) = y(0^+,t),\qquad \frac{\partial y}{\partial x}(0^-,t) = \frac{\partial y}{\partial x}(0^+,t)$$
+      $$y_{\text{inc}} = A_1\cos(\omega_1t - k_1x),\qquad y_{\text{ref}} = B_1\cos(\omega_1t + k_1x),\qquad y_{\text{trans}} = A_2\cos(\omega_2t - k_2x)$$
+      $$r = \frac{B_1}{A_1},\qquad t = \frac{A_2}{A_1}$$
+      <p>Power and energy:</p>
+      $$\langle P\rangle = \tfrac12\mu v\omega^2A^2,\qquad \mathcal R = \frac{P_r}{P_i},\qquad \mathcal T = \frac{P_t}{P_i}$$
+      $$u_{KE} = \tfrac12\mu\Big(\frac{\partial y}{\partial t}\Big)^2,\qquad u_{PE} = \tfrac12T\Big(\frac{\partial y}{\partial x}\Big)^2$$
+      $$E = \tfrac12\mu\int_a^bdx\,\Big[\Big(\frac{\partial y}{\partial t}\Big)^2 + v^2\Big(\frac{\partial y}{\partial x}\Big)^2\Big]_{t_0}$$
+      <p>A sine wave, over one period:</p>
+      $$E_{\text{total}} = \tfrac12\mu\omega^2A^2\lambda$$
+    </div>
+    <div class="block"><div class="block-label">Standing waves</div>
+      <p>Fixed ends $y(0,t) = y(L,t) = 0$:</p>
+      $$y_n(x,t) = A_n\sin\Big(\frac{n\pi x}L\Big)\cos(\omega_nt)$$
+      $$k_n = \frac{n\pi}L,\qquad \lambda_n = \frac{2L}n,\qquad \omega_n = vk_n = \frac{n\pi v}L,\qquad f_n = \frac{nv}{2L},\qquad n = 1, 2, 3, \dots$$
+      <ul><li>Nodes: $x = \dfrac{mL}n$, $m = 0, 1, \dots, n$. Antinodes: $x = \dfrac{(2m + 1)L}{2n}$.</li></ul>
+      <p>Superposition, and the energy of mode $n$:</p>
+      $$y(x,t) = \sum_nA_n\sin\Big(\frac{n\pi x}L\Big)\cos(\omega_nt),\qquad E_n = \tfrac14\mu LA_n^2\omega_n^2$$
+    </div>
+  </div>
+</div>
+
+<div class="eqcard concept fsheet pred" id="fs-pred">
+  <div class="eqhdr" onclick="toggle(this)">
+    <span class="eqnum">predicted</span>
+    <div class="eqmain"><div class="mtitle">Predicted additions for the final: material after Midterm 2</div><div class="eqname">A guess, not a sheet you were given. Built from the review class and the practice final. Memorize anything here you could not derive.</div></div>
+    <span class="eqarrow">▸</span>
+  </div>
+  <div class="eqbody">
+    <div class="block"><div class="block-label">How this was guessed</div><p>The two midterm sheets list the definitions and the results of the course so far, but not the steps of a problem. The same pattern applied to the newer lectures gives what follows. The practice final already printed two hints (the sum-to-product identity and $\int x\sin ax\,dx$), so those are very likely. Treat everything else here as probable, not certain.</p></div>
+    <div class="block"><div class="block-label">Fourier (Lecture 15) · likely</div>
+      $$f(x) = \sum_{n=1}^\infty A_n\sin\frac{n\pi x}L,\qquad A_n = \frac2L\int_0^Lf(x)\sin\frac{n\pi x}L\,dx$$
+      $$\int_0^L\sin\frac{m\pi x}L\sin\frac{n\pi x}L\,dx = \frac L2\delta_{mn}$$
+      $$\int x\sin ax\,dx = -\frac xa\cos ax + \frac1{a^2}\sin ax\quad\text{(printed on the practice final)}$$
+    </div>
+    <div class="block"><div class="block-label">Interference and diffraction · likely</div>
+      <p>Two slits a distance $s$ apart (the practice final calls it $a$), single slit of width $w$ (the practice final calls it $d$):</p>
+      $$s\sin\theta = m\lambda\ \text{(bright)},\qquad I \propto \cos^2\Big(\frac{\pi s\sin\theta}\lambda\Big),\qquad \Delta x = \frac{\lambda L}s$$
+      $$w\sin\theta = m\lambda\ \text{(dark, } m \ne 0),\qquad I = I_0\Big(\frac{\sin\beta}\beta\Big)^2,\quad \beta = \frac{\pi w\sin\theta}\lambda$$
+      $$\cos A + \cos B = 2\cos\frac{A + B}2\cos\frac{A - B}2\quad\text{(printed on the practice final)}$$
+    </div>
+    <div class="block"><div class="block-label">Dispersion (Lectures 17–18) · likely</div>
+      $$v_p = \frac\omega k,\qquad v_g = \frac{d\omega}{dk}$$
+      $$\psi_1 + \psi_2 = 2A\cos\Big(\frac{\Delta k}2x - \frac{\Delta\omega}2t\Big)\cos(\bar kx - \bar\omega t)$$
+    </div>
+    <div class="block"><div class="block-label">Quantum (Lecture 20) · likely</div>
+      $$E = \hbar\omega,\qquad p = \hbar k = \frac h\lambda,\qquad E = \frac{p^2}{2m}$$
+      $$i\hbar\frac{\partial\Psi}{\partial t} = -\frac{\hbar^2}{2m}\frac{\partial^2\Psi}{\partial x^2} + V\Psi$$
+      $$\int_{-\infty}^\infty|\Psi|^2dx = 1,\qquad P(a \le x \le b) = \int_a^b|\Psi|^2dx$$
+    </div>
+    <div class="block"><div class="block-label">Probably not given (you derive these)</div><ul>
+      <li>The box energies $E_n = \dfrac{n^2\pi^2\hbar^2}{2ma^2}$ and $A = \sqrt{2/a}$: these are the answers to the quantum problem, so expect to derive them.</li>
+      <li>The normal-mode frequencies of a particular coupled system: you find them from its equations of motion.</li>
+      <li>$r = \dfrac{k_1 - k_2}{k_1 + k_2}$ and $t = \dfrac{2k_1}{k_1 + k_2}$: the Midterm 2 sheet gave only the definitions $r = B_1/A_1$, $t = A_2/A_1$, so be ready to get these from the two boundary conditions.</li>
+      <li>The Fourier coefficients of a given shape: the integral is the problem.</li></ul></div>
+  </div>
+</div>
+<div class="sec-title" id="fin-cards">Flash cards</div>
+<div class="intro">Every equation to remember, simple ones included. Say or write it, flip, then mark it. The back links to its card and folds open the card's own explanation. Marks are kept in this browser.</div>
+<div class="fcw" id="fcw">
+  <div class="fcrow" id="fcdecks"></div>
+  <div class="fcrow"><span class="fcl">Show</span><span class="dtog" id="fcfilt"><button type="button" data-f="all" class="on">All</button><button type="button" data-f="off">Not on a sheet</button><button type="button" data-f="miss">Missed</button><button type="button" data-f="new">Not yet seen</button></span></div>
+  <div class="fcrow"><span class="fcl">Front</span><span class="dtog" id="fcdir"><button type="button" data-d="name" class="on">Name</button><button type="button" data-d="eq">Equation</button></span></div>
+  <div class="dcount" id="fccount"></div>
+  <div class="fccard" id="fcfront"></div>
+  <div class="fcback" id="fcback" hidden></div>
+  <div class="dbtns fcbtns"><button type="button" id="fcshow">Flip</button><button type="button" id="fcagain" hidden>Again</button><button type="button" id="fcgot" hidden>Got it</button><button type="button" id="fcskip">Skip</button></div>
+  <div class="fcfoot"><button type="button" id="fcreset">Clear my marks</button></div>
+</div>
+<div class="sec-title" id="fin-lect">Lecture-note problems</div>
+<div class="eqcard concept" id="fl-wait">
+  <div class="eqhdr" onclick="toggle(this)">
+    <span class="eqnum">to add</span>
+    <div class="eqmain"><div class="mtitle">The core problems from the lecture notes: the most important source for the final</div><div class="eqname">Send the lecture notes; each problem gets its own worked page here.</div></div>
+    <span class="eqarrow">▸</span>
+  </div>
+  <div class="eqbody">
+    <div class="block"><div class="block-label">What your review notes point to</div><p>These are the lecture problems the review class named or hinted at. When you add the notes, each one becomes a full problem page in the usual form.</p><ul>
+      <li><b>Lecture 20:</b> derive the Schrödinger equation from the complex plane wave; the particle in a box (energies, wavefunctions, normalization, probabilities); what it means.</li>
+      <li><b>Lectures 17–18:</b> two waves of different $k$ and $\omega$ added into a beat; phase and group velocity; the dispersion graph; wave packets; the Fourier transform of a Gaussian packet.</li>
+      <li><b>Lecture 15:</b> the guitar string: the initial shape, the coefficient integral, the first four $A_n$; what changes when you pluck in different places.</li>
+      <li><b>Interference and diffraction:</b> Young's double slit; diffraction from a slit of finite width.</li>
+      <li><b>Oscillators:</b> coupled masses (decouple, then add the force); power and amplitude near resonance; the power spectrum of black-body radiation and CO₂ absorption (the problem set about it).</li></ul></div>
+  </div>
+</div>
+</div>
+
 <div id="study" class="panel">
 <div class="intro">For the exam: a ten-minute read of the whole midterm, and a drill to practise recalling equations and choosing which relations to pull up from a problem's Have and Want.</div>
 <div class="sec-title">Study sheet</div>
@@ -4880,14 +5390,209 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     a.hidden = true; document.getElementById('dshow').hidden = false; render(q); render(a);
   }
-  function start(m){ mode = m; order = shuffle(D[m].length); i = 0; document.querySelectorAll('.dtog button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-m') === m); }); show(); }
+  function start(m){ mode = m; order = shuffle(D[m].length); i = 0; document.querySelectorAll('#st-drill .dtog button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-m') === m); }); show(); }
   document.getElementById('dshow').addEventListener('click', function(){ a.hidden = false; this.hidden = true; });
   document.getElementById('dnext').addEventListener('click', function(){ i = (i + 1) % order.length; if (i === 0) order = shuffle(order.length); show(); });
-  document.querySelectorAll('.dtog button').forEach(function(b){ b.addEventListener('click', function(){ start(b.getAttribute('data-m')); }); });
+  document.querySelectorAll('#st-drill .dtog button').forEach(function(b){ b.addEventListener('click', function(){ start(b.getAttribute('data-m')); }); });
   window.addEventListener('load', function(){ setTimeout(function(){ start('eqs'); }, 300); });
 })();
 </script>
 
+<script>
+// flash cards for the final (12/11/26). d: deck, q: what to recall, a: the equation (LaTeX), s: what the symbols are, h: card to open, w: on the formula sheet? ('1' Midterm 1 sheet, '2' Midterm 2 sheet, 'p' predicted for the final sheet, '' not on a sheet)
+var FC = [
+// ---- Reading a wave
+{d:'read',q:'Wavenumber from wavelength',a:'k = \\frac{2\\pi}{\\lambda}',s:'$k$ wavenumber (rad m⁻¹), $\\lambda$ wavelength (m)',h:'c-wavenumber',w:'2'},
+{d:'read',q:'Angular frequency from frequency and period',a:'\\omega = 2\\pi f = \\frac{2\\pi}{T}',s:'$\\omega$ angular frequency (rad s⁻¹), $f$ frequency (Hz), $T$ period (s)',h:'c-angfreq',w:'2'},
+{d:'read',q:'Frequency from period',a:'f = \\frac1T',s:'cycles per second is one over the seconds per cycle',h:'c-frequency',w:''},
+{d:'read',q:'Wave speed, two ways',a:'v = f\\lambda = \\frac{\\omega}{k}',s:'one wavelength passes each period',h:'c-speed',w:'2'},
+{d:'read',q:'A sinusoidal travelling wave moving toward +x',a:'y(x,t) = A\\cos(kx - \\omega t + \\phi)',s:'minus sign: toward $+x$; plus sign ($kx + \\omega t$): toward $-x$. $\\phi$ phase constant',h:'c-phase',w:'2'},
+{d:'read',q:'Any shape moving at speed v toward +x',a:'y = f(x - vt)',s:'the shape keeps its form; $x - vt$ is constant on a crest',h:'c-travelling',w:''},
+{d:'read',q:'Velocity of a piece of string (not the wave speed)',a:'v_y = \\frac{\\partial y}{\\partial t},\\qquad v_{y,\\max} = A\\omega',s:'differentiate in time with $x$ fixed',h:'c-transverse',w:''},
+{d:'read',q:'Phase difference between two points a distance Δx apart',a:'\\Delta\\phi = k\\,\\Delta x = 2\\pi\\frac{\\Delta x}{\\lambda}',s:'used to get $\\lambda$ from the motions of two points (practice final P3)',h:'c-phase',w:''},
+{d:'read',q:'Complex form of a travelling wave',a:'y = A\\,e^{i(kx - \\omega t)},\\quad e^{i\\theta} = \\cos\\theta + i\\sin\\theta',s:'the real part is the physical wave; the starting point for deriving Schrödinger',h:'eq-complex',w:''},
+// ---- Oscillators
+{d:'osc',q:'Simple harmonic oscillator: equation and natural frequency',a:'\\ddot x + \\omega_0^2x = 0,\\qquad \\omega_0^2 = \\frac km',s:'$k$ spring constant, $m$ mass',h:'c-shm',w:'1'},
+{d:'osc',q:'Solution of SHM',a:'x = A\\cos(\\omega_0t + \\phi)',s:'$A$ amplitude, $\\phi$ phase constant, fixed by $x(0)$ and $\\dot x(0)$',h:'c-shm',w:''},
+{d:'osc',q:'Energy of a simple harmonic oscillator',a:'E = \\tfrac12m\\dot x^2 + \\tfrac12kx^2 = \\tfrac12kA^2',s:'kinetic plus potential; constant without damping',h:'c-energy',w:''},
+{d:'osc',q:'Pendulum (small angle)',a:'\\omega_0^2 = \\frac g\\ell,\\qquad \\sin\\theta \\approx \\theta',s:'$g$ gravitational acceleration, $\\ell$ length',h:'m-shm',w:'1'},
+{d:'osc',q:'LC circuit natural frequency',a:'L\\ddot q + \\frac qC = 0,\\qquad \\omega_0^2 = \\frac{1}{LC}',s:'inductance is the inertia, $1/C$ the stiffness',h:'c-natural',w:'1'},
+{d:'osc',q:'Damped oscillator equation and damping rate',a:'\\ddot x + \\gamma\\dot x + \\omega_0^2x = 0,\\qquad \\gamma = \\frac bm',s:'$b$ drag coefficient (force $-b\\dot x$)',h:'c-gamma',w:'1'},
+{d:'osc',q:'Damping rate of an RLC circuit',a:'\\gamma = \\frac RL',s:'resistance plays the drag',h:'c-gamma',w:'1'},
+{d:'osc',q:'Frequency of a lightly damped oscillator',a:'\\omega = \\sqrt{\\omega_0^2 - \\frac{\\gamma^2}{4}}',s:'slightly below $\\omega_0$',h:'c-damping',w:'1'},
+{d:'osc',q:'Characteristic roots of the damped equation',a:'r_\\pm = -\\frac\\gamma2 \\pm \\sqrt{\\frac{\\gamma^2}{4} - \\omega_0^2}',s:'from trying $x = e^{rt}$',h:'m-classify',w:'1'},
+{d:'osc',q:'The three damping regimes',a:'\\gamma < 2\\omega_0\\ \\text{(under)},\\quad \\gamma = 2\\omega_0\\ \\text{(critical)},\\quad \\gamma > 2\\omega_0\\ \\text{(over)}',s:'compare the square root in $r_\\pm$ with zero',h:'c-damping',w:''},
+{d:'osc',q:'Underdamped motion',a:'x = e^{-\\gamma t/2}\\left[A\\cos\\omega t + B\\sin\\omega t\\right]',s:'an oscillation inside a decaying envelope',h:'c-damping',w:'1'},
+{d:'osc',q:'Decay of amplitude and of energy',a:'A(t) \\propto e^{-\\gamma t/2},\\qquad E(t) = E_0e^{-\\gamma t}',s:'energy goes as amplitude squared, so it decays twice as fast',h:'m-decay',w:'1'},
+{d:'osc',q:'Critically damped motion',a:'x = (A + Bt)\\,e^{-\\gamma t/2}',s:'the fastest return without overshoot',h:'c-damping',w:'1'},
+{d:'osc',q:'Quality factor and energy decay time',a:'Q = \\frac{\\omega_0}{\\gamma},\\qquad \\tau_E = \\frac1\\gamma = \\frac{Q}{\\omega_0}',s:'$Q$ is about the number of radians of oscillation before the energy falls by $e$',h:'c-q',w:'1'},
+// ---- Forced
+{d:'forced',q:'Forced (driven) oscillator equation',a:'\\ddot x + \\gamma\\dot x + \\omega_0^2x = \\frac{F_0}{m}\\cos\\omega_dt',s:'$F_0$ drive amplitude, $\\omega_d$ drive frequency',h:'c-forced',w:'1'},
+{d:'forced',q:'Steady-state motion of a driven oscillator',a:'x_p = A(\\omega_d)\\cos(\\omega_dt - \\delta)',s:'moves at the drive frequency, lagging by $\\delta$',h:'c-steady',w:'1'},
+{d:'forced',q:'Steady-state amplitude',a:'A(\\omega_d) = \\frac{F_0/m}{\\sqrt{(\\omega_0^2 - \\omega_d^2)^2 + \\gamma^2\\omega_d^2}}',s:'largest near $\\omega_d = \\omega_0$',h:'c-steady',w:'1'},
+{d:'forced',q:'Phase lag of a driven oscillator',a:'\\tan\\delta = \\frac{\\gamma\\omega_d}{\\omega_0^2 - \\omega_d^2},\\qquad 0 \\le \\delta \\le \\pi',s:'$\\delta < \\pi/2$ below resonance, $= \\pi/2$ at, $> \\pi/2$ above',h:'c-steady',w:'1'},
+{d:'forced',q:'Frequency of maximum amplitude',a:'\\omega_{\\max} = \\sqrt{\\omega_0^2 - \\frac{\\gamma^2}{2}}',s:'just below $\\omega_0$ for light damping',h:'c-resonance',w:'1'},
+{d:'forced',q:'Moving support: equivalent force',a:'F_0 = ka = m\\omega_0^2a',s:'$a$ amplitude of the support\'s motion',h:'c-forced',w:'1'},
+{d:'forced',q:'Undamped driven amplitude (moving support)',a:'A(\\omega_d) = \\left|\\frac{a}{1 - \\omega_d^2/\\omega_0^2}\\right|,\\quad \\delta = 0\\ (\\omega_d<\\omega_0),\\ \\pi\\ (\\omega_d>\\omega_0)',s:'in phase below resonance, opposite above',h:'c-steady',w:'1'},
+{d:'forced',q:'Width of the resonance (power curve)',a:'\\Delta\\omega \\approx \\gamma,\\qquad Q \\approx \\frac{\\omega_0}{\\Delta\\omega}',s:'full width at half maximum power',h:'c-power-res',w:''},
+// ---- Coupled
+{d:'coupled',q:'Two masses, three springs: equations of motion',a:'m\\ddot x_1 = -kx_1 - k\'(x_1 - x_2),\\quad m\\ddot x_2 = -kx_2 - k\'(x_2 - x_1)',s:'$k\'$ middle spring; each stretch is the difference of the two displacements',h:'c-coupled',w:''},
+{d:'coupled',q:'Normal coordinates for two identical masses',a:'q_1 = x_1 + x_2,\\qquad q_2 = x_1 - x_2',s:'add and subtract the two equations; each $q$ obeys its own SHM equation',h:'m-normalmodes',w:'1'},
+{d:'coupled',q:'Normal mode frequencies (outer springs k, middle k\u2032)',a:'\\omega_1 = \\sqrt{\\frac km},\\qquad \\omega_2 = \\sqrt{\\frac{k + 2k\'}{m}}',s:'in step: middle spring unstretched; opposite: middle spring squeezed from both sides',h:'c-normalmode4',w:''},
+{d:'coupled',q:'Each normal coordinate obeys',a:'\\ddot q_i + \\omega_i^2q_i = 0,\\qquad q_i = C_i\\cos(\\omega_it + \\phi_i)',s:'with a drive, $\\ddot q_i + \\gamma\\dot q_i + \\omega_i^2q_i = F/m\\cos\\omega t$',h:'m-normalmodes',w:'1'},
+{d:'coupled',q:'Eigenvalue equation for normal modes',a:'\\mathbf A\\mathbf v = \\omega^2\\mathbf v,\\qquad \\det(\\mathbf A - \\omega^2\\mathbf I) = 0',s:'from the ansatz $x_j = A_j\\cos(\\omega t + \\phi)$; used for 3 or more masses',h:'m-normalmodes',w:'1'},
+{d:'coupled',q:'Weak coupling: energy passes back and forth',a:'x_1 = A\\cos\\Big(\\frac{\\omega_2 - \\omega_1}{2}t\\Big)\\cos\\Big(\\frac{\\omega_1 + \\omega_2}{2}t\\Big)',s:'a beat: fast oscillation, slow envelope',h:'c-beats4',w:''},
+// ---- Travelling waves on strings
+{d:'string',q:'The wave equation (string)',a:'\\frac{\\partial^2y}{\\partial t^2} = v^2\\frac{\\partial^2y}{\\partial x^2}',s:'acceleration of a piece = $v^2\\times$ the curvature there',h:'c-waveeq',w:'2'},
+{d:'string',q:'Wave speed on a string',a:'v = \\sqrt{\\frac T\\mu},\\qquad \\mu = \\frac{dm}{dx}',s:'$T$ tension, $\\mu$ mass per unit length. The medium sets the speed',h:'eq-string',w:'2'},
+{d:'string',q:'Kinetic energy per unit length',a:'u_{KE} = \\tfrac12\\mu\\Big(\\frac{\\partial y}{\\partial t}\\Big)^2',s:'mass per length times half the speed squared',h:'c-wavepower',w:'2'},
+{d:'string',q:'Potential energy per unit length',a:'u_{PE} = \\tfrac12T\\Big(\\frac{\\partial y}{\\partial x}\\Big)^2',s:'tension times the extra length from the slope',h:'c-wavepower',w:'2'},
+{d:'string',q:'Average power carried by a sinusoidal wave',a:'\\langle P\\rangle = \\tfrac12\\mu v\\,\\omega^2A^2',s:'energy per length $\\tfrac12\\mu\\omega^2A^2$, moving at $v$',h:'c-wavepower',w:'2'},
+{d:'string',q:'Energy in one wavelength of a sine wave',a:'E_{\\text{total}} = \\tfrac12\\mu\\omega^2A^2\\lambda',s:'',h:'c-wavepower',w:'2'},
+{d:'string',q:'Energy of a stretch of string between a and b',a:'E = \\tfrac12\\mu\\int_a^b\\Big[\\Big(\\frac{\\partial y}{\\partial t}\\Big)^2 + v^2\\Big(\\frac{\\partial y}{\\partial x}\\Big)^2\\Big]dx',s:'kinetic plus potential, with $T = \\mu v^2$',h:'c-wavepower',w:'2'},
+{d:'string',q:'Speed on a nonuniform string, and the travel time',a:'v(x) = \\sqrt{\\frac{T}{\\mu(x)}},\\qquad t = \\int_0^L\\frac{dx}{v(x)}',s:'hanging rope: $T(y) = \\mu gy$ so $v = \\sqrt{gy}$',h:'c-nonuniform',w:''},
+// ---- Junctions
+{d:'junction',q:'Boundary conditions at a junction',a:'y(0^-,t) = y(0^+,t),\\qquad \\frac{\\partial y}{\\partial x}(0^-,t) = \\frac{\\partial y}{\\partial x}(0^+,t)',s:'the string does not break, and has no kink (no mass at the knot)',h:'c-junction',w:'2'},
+{d:'junction',q:'Incident, reflected and transmitted waves',a:'A_1\\cos(\\omega t - k_1x),\\quad B_1\\cos(\\omega t + k_1x),\\quad A_2\\cos(\\omega t - k_2x)',s:'the frequency is the same on both sides; only $k$ and $\\lambda$ change',h:'c-junction',w:'2'},
+{d:'junction',q:'Amplitude reflection and transmission coefficients',a:'r = \\frac{B_1}{A_1} = \\frac{k_1 - k_2}{k_1 + k_2},\\qquad t = \\frac{A_2}{A_1} = \\frac{2k_1}{k_1 + k_2}',s:'definitions on the sheet; the $k$ forms follow from the boundary conditions. Heavier second string: $r < 0$',h:'c-junction',w:'2'},
+{d:'junction',q:'Fractions of power reflected and transmitted',a:'\\mathcal R = r^2,\\qquad \\mathcal T = \\frac{k_2}{k_1}t^2 = 1 - \\mathcal R',s:'the sheet gives $\\mathcal R = P_r/P_i$, $\\mathcal T = P_t/P_i$; power also depends on the medium',h:'m-junction',w:'2'},
+{d:'junction',q:'Wavenumber ratio across a junction at fixed tension',a:'\\frac{k_2}{k_1} = \\frac{v_1}{v_2} = \\sqrt{\\frac{\\mu_2}{\\mu_1}}',s:'same $\\omega$, so $k = \\omega/v$',h:'c-junction',w:''},
+// ---- Standing waves
+{d:'standing',q:'A standing wave as two travelling waves',a:'A\\cos(kx - \\omega t) + A\\cos(kx + \\omega t) = 2A\\cos kx\\cos\\omega t',s:'sum to product on the two phases',h:'c-standtravel',w:''},
+{d:'standing',q:'Boundary conditions for a string fixed at both ends',a:'y(0,t) = y(L,t) = 0',s:'',h:'c-boundary',w:'2'},
+{d:'standing',q:'Allowed modes of a string fixed at both ends',a:'y_n(x,t) = A_n\\sin\\frac{n\\pi x}{L}\\cos\\omega_nt',s:'$n = 1, 2, 3, \\dots$; $n$ humps',h:'c-mode',w:'2'},
+{d:'standing',q:'Wavenumber and wavelength of mode n',a:'k_n = \\frac{n\\pi}{L},\\qquad \\lambda_n = \\frac{2L}{n}',s:'a whole number of half-wavelengths fits: $n\\lambda/2 = L$',h:'eq-modes',w:'2'},
+{d:'standing',q:'Frequencies of the modes',a:'\\omega_n = vk_n = \\frac{n\\pi v}{L},\\qquad f_n = \\frac{nv}{2L} = nf_1',s:'the harmonic series',h:'eq-fn',w:'2'},
+{d:'standing',q:'Positions of the nodes and antinodes of mode n',a:'x_{\\text{node}} = \\frac{mL}{n}\\ (m = 0..n),\\qquad x_{\\text{anti}} = \\frac{(2m+1)L}{2n}',s:'neighbouring nodes half a wavelength apart',h:'c-node',w:'2'},
+{d:'standing',q:'Energy of mode n',a:'E_n = \\tfrac14\\mu L\\,\\omega_n^2A_n^2',s:'the kinetic energy when the string passes straight',h:'c-modeenergy',w:'2'},
+{d:'standing',q:'Touching a string at a: the modes that survive',a:'\\sin\\frac{n\\pi a}{L} = 0',s:'only modes with a node at the finger keep ringing',h:'c-touch',w:''},
+// ---- Fourier
+{d:'fourier',q:'Superposition of normal modes (a released string)',a:'y(x,t) = \\sum_n A_n\\sin\\frac{n\\pi x}{L}\\cos\\omega_nt',s:'released from rest, so each mode starts as a cosine',h:'c-modemix',w:'2'},
+{d:'fourier',q:'Fourier sine series of a shape on 0 ≤ x ≤ L',a:'f(x) = \\sum_{n=1}^\\infty A_n\\sin\\frac{n\\pi x}{L}',s:'the shape at $t = 0$ written as a sum of modes',h:'c-fourier',w:'p'},
+{d:'fourier',q:'The Fourier coefficient of mode n',a:'A_n = \\frac2L\\int_0^Lf(x)\\sin\\frac{n\\pi x}{L}\\,dx',s:'multiply by one mode and integrate; orthogonality keeps only that mode',h:'eq-fourier-coef',w:'p'},
+{d:'fourier',q:'Orthogonality of the modes',a:'\\int_0^L\\sin\\frac{m\\pi x}{L}\\sin\\frac{n\\pi x}{L}dx = \\begin{cases}L/2 & m = n\\\\0 & m \\ne n\\end{cases}',s:'why each coefficient can be found on its own',h:'id-orth',w:'p'},
+{d:'fourier',q:'Pluck at a, height h: the amplitude of mode n',a:'A_n = \\frac{2hL^2}{n^2\\pi^2a(L - a)}\\sin\\frac{n\\pi a}{L}',s:'midpoint pluck: $A_n = \\frac{8h}{n^2\\pi^2}\\sin\\frac{n\\pi}2$',h:'c-pluckpoint',w:''},
+{d:'fourier',q:'Which modes a pluck at a leaves out',a:'\\sin\\frac{n\\pi a}{L} = 0\\ \\Rightarrow\\ A_n = 0',s:'no mode with a node at the pluck point is excited',h:'c-pluckpoint',w:''},
+{d:'fourier',q:'A shape symmetric about the middle contains',a:'A_n = 0\\ \\text{for every even } n',s:'even modes are antisymmetric about $L/2$',h:'c-symmid',w:''},
+{d:'fourier',q:'Integration by parts',a:'\\int u\\,dv = uv - \\int v\\,du',s:'take $u$ the polynomial, $dv$ the sine',h:'c-intparts',w:'p'},
+{d:'fourier',q:'Integral of x sin ax',a:'\\int x\\sin ax\\,dx = -\\frac xa\\cos ax + \\frac{1}{a^2}\\sin ax',s:'given on the practice final',h:'c-intparts',w:'p'},
+{d:'fourier',q:'Integrals of sine and cosine',a:'\\int\\sin kx\\,dx = -\\frac{\\cos kx}{k},\\qquad \\int\\cos kx\\,dx = \\frac{\\sin kx}{k}',s:'',h:'c-trigint',w:'p'},
+{d:'fourier',q:'Sine and cosine at whole multiples of π',a:'\\sin n\\pi = 0,\\qquad \\cos n\\pi = (-1)^n',s:'$\\sin(n\\pi/2)$ runs $1, 0, -1, 0, \\dots$',h:'c-trigint',w:''},
+// ---- Interference and diffraction
+{d:'light',q:'Bright and dark: path difference',a:'\\Delta = m\\lambda\\ \\text{(bright)},\\qquad \\Delta = \\big(m + \\tfrac12\\big)\\lambda\\ \\text{(dark)}',s:'crest meets crest, or crest meets trough',h:'c-interference',w:''},
+{d:'light',q:'Path difference from two slits a distance s apart, at angle θ',a:'\\Delta = l_2 - l_1 \\approx s\\sin\\theta',s:'far screen: the two rays are parallel. Practice final calls the separation $a$; King calls it $d$',h:'c-young',w:''},
+{d:'light',q:'Double-slit bright fringes (separation s)',a:'s\\sin\\theta = m\\lambda',s:'$m = 0, \\pm1, \\pm2, \\dots$',h:'c-young',w:'p'},
+{d:'light',q:'Fringe spacing on a screen at distance L',a:'\\Delta x = \\frac{\\lambda L}{s}',s:'small angles: $x = L\\tan\\theta \\approx L\\theta$',h:'c-young',w:'p'},
+{d:'light',q:'Double-slit intensity (narrow slits, separation s)',a:'I \\propto \\cos^2\\Big(\\frac{ks\\sin\\theta}{2}\\Big) = \\cos^2\\Big(\\frac{\\pi s\\sin\\theta}{\\lambda}\\Big)',s:'from $R = 2A\\cos\\big(\\tfrac{k(l_2 - l_1)}{2}\\big)$ and $\\langle\\cos^2\\rangle = \\tfrac12$',h:'c-young',w:'p'},
+{d:'light',q:'Single slit of width w: dark directions',a:'w\\sin\\theta = m\\lambda,\\qquad m = \\pm1, \\pm2, \\dots',s:'pair up the slit\'s halves so they cancel. Practice final calls the width $d$',h:'c-singleslit',w:'p'},
+{d:'light',q:'Single-slit intensity',a:'I = I_0\\Big(\\frac{\\sin\\beta}{\\beta}\\Big)^2,\\qquad \\beta = \\frac{\\pi w\\sin\\theta}{\\lambda}',s:'central band twice as wide as the others',h:'c-singleslit',w:'p'},
+{d:'light',q:'Two real slits: the pattern',a:'I \\propto \\cos^2\\Big(\\frac{\\pi s\\sin\\theta}{\\lambda}\\Big)\\Big(\\frac{\\sin\\beta}{\\beta}\\Big)^2',s:'two-slit fringes inside the single-slit envelope',h:'c-singleslit',w:''},
+{d:'light',q:'Missing orders',a:'\\frac{s}{w} = \\frac{m}{m\'}\\ \\Rightarrow\\ \\text{order } m \\text{ missing}',s:'an interference maximum falls on a diffraction minimum. $s = 3w$: orders 3, 6, … missing',h:'c-singleslit',w:''},
+{d:'light',q:'Circular aperture: first dark ring, resolution',a:'\\sin\\theta \\approx 1.22\\frac{\\lambda}{D}',s:'$D$ diameter of the hole or lens',h:'c-rayleigh',w:''},
+{d:'light',q:'Small-angle approximation',a:'\\sin\\theta \\approx \\tan\\theta \\approx \\theta',s:'radians; on the Midterm 1 sheet for the pendulum',h:'c-smallangle',w:'1'},
+{d:'light',q:'Many slits (grating): bright directions',a:'s\\sin\\theta = m\\lambda',s:'same as two slits, much sharper',h:'c-grating',w:''},
+// ---- Dispersion
+{d:'disp',q:'Phase velocity',a:'v_p = \\frac\\omega k',s:'speed of the crests of one sinusoid',h:'c-phasevel',w:'p'},
+{d:'disp',q:'Group velocity',a:'v_g = \\frac{d\\omega}{dk}',s:'speed of the envelope, and of the energy',h:'c-groupvel',w:'p'},
+{d:'disp',q:'Group velocity from how speed depends on wavelength',a:'v_g = v - \\lambda\\frac{dv}{d\\lambda}',s:'',h:'c-groupvel',w:''},
+{d:'disp',q:'Sum of two waves of nearby k and ω',a:'2A\\cos\\Big(\\frac{\\Delta k}{2}x - \\frac{\\Delta\\omega}{2}t\\Big)\\cos(\\bar kx - \\bar\\omega t)',s:'first factor: envelope (the message); second: carrier. $\\bar k$, $\\bar\\omega$ averages',h:'c-wavegroup',w:'p'},
+{d:'disp',q:'Speed of the envelope of two waves',a:'v_{\\text{env}} = \\frac{\\Delta\\omega}{\\Delta k} \\to \\frac{d\\omega}{dk}',s:'becomes the group velocity as $\\Delta k \\to 0$',h:'m-envelope',w:''},
+{d:'disp',q:'Non-dispersive medium',a:'\\omega = vk\\ \\Rightarrow\\ v_g = v_p = v',s:'a straight line through the origin on the $\\omega$-$k$ graph',h:'c-dispersion',w:''},
+{d:'disp',q:'Dispersion ω = αk²: the two velocities',a:'v_p = \\alpha k,\\qquad v_g = 2\\alpha k = 2v_p',s:'the envelope outruns the crests (practice final P6)',h:'m-groupvel',w:''},
+{d:'disp',q:'Dispersion ω = β√k: the two velocities',a:'v_p = \\frac{\\beta}{\\sqrt k},\\qquad v_g = \\frac{\\beta}{2\\sqrt k} = \\tfrac12v_p',s:'deep-water waves: the envelope moves at half the crest speed',h:'m-groupvel',w:''},
+{d:'disp',q:'Bandwidth: a short pulse needs many wavenumbers',a:'\\Delta x\\,\\Delta k \\approx 2\\pi,\\qquad \\Delta t\\,\\Delta\\omega \\approx 2\\pi',s:'a Gaussian pulse has a Gaussian spectrum; narrow in one, wide in the other',h:'c-packet',w:''},
+{d:'disp',q:'A wave packet as a sum',a:'\\Psi = \\sum_n a_n\\cos(k_nx - \\omega_nt)',s:'moves at $v_g$',h:'c-packet',w:''},
+// ---- Quantum
+{d:'quantum',q:'Planck and de Broglie, angular form',a:'E = \\hbar\\omega,\\qquad p = \\hbar k,\\qquad \\hbar = \\frac{h}{2\\pi}',s:'',h:'c-hbar',w:'p'},
+{d:'quantum',q:'de Broglie wavelength',a:'\\lambda = \\frac hp',s:'',h:'c-matterwave',w:'p'},
+{d:'quantum',q:'Kinetic energy from momentum',a:'E = \\frac{p^2}{2m}',s:'',h:'c-kinetic',w:'p'},
+{d:'quantum',q:'Free-particle plane wave',a:'\\Psi = Ae^{i(kx - \\omega t)}',s:'differentiate: $\\partial_t \\to -i\\omega$, $\\partial_x \\to ik$',h:'c-schrodinger',w:''},
+{d:'quantum',q:'The Schrödinger equation',a:'i\\hbar\\frac{\\partial\\Psi}{\\partial t} = -\\frac{\\hbar^2}{2m}\\frac{\\partial^2\\Psi}{\\partial x^2} + V(x)\\Psi',s:'energy = kinetic + potential, with $E \\to i\\hbar\\partial_t$, $p \\to -i\\hbar\\partial_x$',h:'c-schrodinger',w:'p'},
+{d:'quantum',q:'Time-independent Schrödinger equation',a:'-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi}{dx^2} + V\\psi = E\\psi',s:'for a state of definite energy $E$',h:'c-tise',w:'p'},
+{d:'quantum',q:'Inside the box (V = 0): the equation and its solution',a:'\\psi\'\' = -k^2\\psi,\\quad k = \\frac{\\sqrt{2mE}}{\\hbar},\\quad \\psi = A\\sin kx + B\\cos kx',s:'',h:'id-ode2',w:''},
+{d:'quantum',q:'Probability density and probability',a:'P(a \\le x \\le b) = \\int_a^b|\\Psi|^2dx',s:'$|\\Psi|^2$ is the probability per unit length',h:'c-wavefunction',w:'p'},
+{d:'quantum',q:'Normalization',a:'\\int_{-\\infty}^{\\infty}|\\Psi|^2dx = 1',s:'the particle is somewhere',h:'c-normalize',w:'p'},
+{d:'quantum',q:'Particle in a box of width a: allowed wavenumbers',a:'k_n = \\frac{n\\pi}{a}',s:'from $\\psi(0) = \\psi(a) = 0$: same as a string',h:'c-box',w:''},
+{d:'quantum',q:'Particle in a box: energies',a:'E_n = \\frac{n^2\\pi^2\\hbar^2}{2ma^2}',s:'$n = 1, 2, 3, \\dots$; grows as $n^2$',h:'c-box',w:''},
+{d:'quantum',q:'Particle in a box: normalized wavefunctions',a:'\\psi_n(x) = \\sqrt{\\frac2a}\\sin\\frac{n\\pi x}{a}\\quad(0 \\le x \\le a)',s:'$A = \\sqrt{2/a}$ from $\\int_0^a\\sin^2 = a/2$',h:'c-box',w:''},
+{d:'quantum',q:'Ground state: probability between a/2 and 3a/4',a:'P = \\frac14 + \\frac{1}{2\\pi} \\approx 0.41',s:'practice final P7(d) / PS11',h:'m-probability',w:''},
+{d:'quantum',q:'Integrating sin²',a:'\\sin^2\\theta = \\frac{1 - \\cos2\\theta}{2},\\quad \\int\\sin^2kx\\,dx = \\frac x2 - \\frac{\\sin2kx}{4k}',s:'',h:'id-sin2',w:''},
+// ---- Math recalled inside problems
+{d:'math',q:'Sum to product (cosines)',a:'\\cos A + \\cos B = 2\\cos\\frac{A + B}{2}\\cos\\frac{A - B}{2}',s:'given as a hint on the practice final; behind beats, standing waves, two slits',h:'id-sumprod',w:'p'},
+{d:'math',q:'Sum to product (sines)',a:'\\sin A + \\sin B = 2\\sin\\frac{A + B}{2}\\cos\\frac{A - B}{2}',s:'',h:'id-sumprod',w:''},
+{d:'math',q:'Product to sum',a:'\\cos u\\cos v = \\tfrac12[\\cos(u - v) + \\cos(u + v)]',s:'',h:'id-prodsum',w:''},
+{d:'math',q:'Angle subtraction',a:'\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B,\\quad \\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B',s:'',h:'id-addition',w:'1'},
+{d:'math',q:'Pythagorean identity',a:'\\sin^2x + \\cos^2x = 1',s:'',h:'id-pythag',w:'1'},
+{d:'math',q:'Cycle averages',a:'\\langle\\sin^2\\omega t\\rangle = \\langle\\cos^2\\omega t\\rangle = \\tfrac12,\\qquad \\langle\\sin\\omega t\\cos\\omega t\\rangle = 0',s:'the average of $f$ over a period: $\\frac1T\\int_0^Tf\\,dt$',h:'id-avgsq',w:'1'},
+{d:'math',q:'Integral of sin x cos x',a:'\\int\\sin x\\cos x\\,dx = \\tfrac12\\sin^2x',s:'',h:'id-avgsq',w:'1'},
+{d:'math',q:'Cosine is even, sine is odd',a:'\\cos(-\\theta) = \\cos\\theta,\\qquad \\sin(-\\theta) = -\\sin\\theta',s:'',h:'id-evenodd',w:''},
+{d:'math',q:'Euler\'s formula',a:'e^{i\\theta} = \\cos\\theta + i\\sin\\theta',s:'',h:'eq-complex',w:''},
+{d:'math',q:'Binomial approximation (small stretch)',a:'\\sqrt{a^2 + h^2} \\approx a + \\frac{h^2}{2a}',s:'from $(1+\\varepsilon)^{1/2} \\approx 1 + \\varepsilon/2$',h:'m-energy',w:''}
+];
+var FCDECKS = [['read','Reading a wave'],['osc','Oscillators and damping'],['forced','Forced oscillators'],['coupled','Coupled oscillators'],['string','Travelling waves on a string'],['junction','Junctions'],['standing','Standing waves'],['fourier','Fourier'],['light','Interference and diffraction'],['disp','Dispersion'],['quantum','Quantum'],['math','Math inside problems']];
+
+// flash cards for the final: widget (12/11/26)
+(function(){
+  var KEY = 'wg-fc', root = document.getElementById('fcw'); if (!root || typeof FC === 'undefined') return;
+  var deck = 'all', filt = 'all', dir = 'name', order = [], i = 0;
+  var front = document.getElementById('fcfront'), back = document.getElementById('fcback'), cnt = document.getElementById('fccount');
+  var bShow = document.getElementById('fcshow'), bAgain = document.getElementById('fcagain'), bGot = document.getElementById('fcgot');
+  var SHEET = {'1':['on','On the Midterm 1 sheet'], '2':['on','On the Midterm 2 sheet'], 'p':['pr','Predicted for the final sheet (not certain)'], '':['off','Not on a sheet: memorize it']};
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+  function save(m){ try { localStorage.setItem(KEY, JSON.stringify(m)); } catch(e){} }
+  var marks = load();
+  function render(el){ if (window.renderMathInElement) renderMathInElement(el, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false}); }
+  function pool(){ return FC.map(function(c, j){ return j; }).filter(function(j){ var c = FC[j], m = marks[c.q];
+    if (deck !== 'all' && c.d !== deck) return false;
+    if (filt === 'off') return c.w === '';
+    if (filt === 'miss') return m && m.l === 'a';
+    if (filt === 'new') return !m;
+    return true; }); }
+  function shuffle(a){ for (var j = a.length - 1; j > 0; j--){ var r = Math.floor(Math.random() * (j + 1)); var t = a[j]; a[j] = a[r]; a[r] = t; } return a; }
+  function stats(p){ var k = 0, ms = 0; p.forEach(function(j){ var m = marks[FC[j].q]; if (m && m.l === 'g') k++; else if (m) ms++; }); return k + ' known · ' + ms + ' missed · ' + (p.length - k - ms) + ' new'; }
+  function fromCard(id){
+    var card = document.getElementById(id); if (!card) return '';
+    var name = card.querySelector('.eqname') || card.querySelector('.mtitle'), body = card.querySelector('.eqbody'); if (!body) return '';
+    var blocks = [].slice.call(body.querySelectorAll(':scope > .block')).slice(0, 3);
+    if (!blocks.length) return '';
+    var box = document.createElement('div');
+    blocks.forEach(function(b){ var c = b.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(function(x){ x.removeAttribute('id'); }); box.appendChild(c); });
+    return '<details class="deeper fcfrom"><summary>From the card: ' + (name ? name.textContent.trim().replace(/</g, '&lt;') : id) + '</summary>' + box.innerHTML + '</details>';
+  }
+  function show(){
+    if (!order.length){ front.innerHTML = '<div class="dk">Nothing here</div><div class="dp">No cards match. Choose another deck or filter.</div>'; back.hidden = true; cnt.textContent = ''; bShow.hidden = true; bAgain.hidden = bGot.hidden = true; return; }
+    var c = FC[order[i]], sh = SHEET[c.w] || SHEET[''];
+    cnt.textContent = 'Card ' + (i + 1) + ' of ' + order.length + ' · ' + stats(order);
+    var dname = (FCDECKS.filter(function(d){ return d[0] === c.d; })[0] || ['', ''])[1];
+    front.innerHTML = dir === 'name'
+      ? '<div class="dk">' + dname + ' · write the equation</div><div class="dp">' + c.q + '</div>'
+      : '<div class="dk">' + dname + ' · what is this?</div>$$' + c.a + '$$';
+    back.innerHTML = (dir === 'name' ? '$$' + c.a + '$$' : '<div class="dp">' + c.q + '</div>')
+      + (c.s ? '<p class="fcs">' + c.s + '</p>' : '')
+      + '<p><span class="fcsheet ' + sh[0] + '">' + sh[1] + '</span> <a class="xref" href="#' + c.h + '">Open its card</a></p>'
+      + fromCard(c.h);
+    back.hidden = true; bShow.hidden = false; bAgain.hidden = bGot.hidden = true;
+    render(front); render(back);
+  }
+  function start(){ order = shuffle(pool()); i = 0; show(); }
+  function mark(v){ var c = FC[order[i]], m = marks[c.q] || {g:0, a:0}; m[v]++; m.l = v; marks[c.q] = m; save(marks); next(); }
+  function next(){ i++; if (i >= order.length){ start(); return; } show(); }
+  var dk = document.getElementById('fcdecks');
+  dk.innerHTML = '<span class="fcl">Deck</span><span class="dtog fcdecks">' + [['all','All']].concat(FCDECKS).map(function(d){ return '<button type="button" data-k="' + d[0] + '"' + (d[0] === 'all' ? ' class="on"' : '') + '>' + d[1] + '</button>'; }).join('') + '</span>';
+  function grp(sel, attr, set){ root.querySelectorAll(sel + ' button').forEach(function(b){ b.addEventListener('click', function(){ root.querySelectorAll(sel + ' button').forEach(function(x){ x.classList.toggle('on', x === b); }); set(b.getAttribute(attr)); start(); }); }); }
+  grp('#fcdecks', 'data-k', function(v){ deck = v; });
+  grp('#fcfilt', 'data-f', function(v){ filt = v; });
+  grp('#fcdir', 'data-d', function(v){ dir = v; });
+  bShow.addEventListener('click', function(){ back.hidden = false; bShow.hidden = true; bAgain.hidden = bGot.hidden = false; });
+  bAgain.addEventListener('click', function(){ mark('a'); });
+  bGot.addEventListener('click', function(){ mark('g'); });
+  document.getElementById('fcskip').addEventListener('click', next);
+  document.getElementById('fcreset').addEventListener('click', function(){ if (confirm('Clear all your flash-card marks in this browser?')){ marks = {}; save(marks); start(); } });
+  document.querySelectorAll('.finnav button').forEach(function(b){ b.addEventListener('click', function(){ var t = document.getElementById(b.getAttribute('data-go')); if (t) t.scrollIntoView({behavior:'smooth', block:'start'}); }); });
+  window.addEventListener('load', function(){ setTimeout(start, 400); });
+})();
+
+</script>
 <div id="recent" hidden></div>
 <script>
 (function(){
