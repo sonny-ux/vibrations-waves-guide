@@ -1341,66 +1341,27 @@ plt.xlabel("x"); plt.ylabel("f(x)"); plt.legend(); plt.show()</code></pre><p>In 
   </div>
   <div class="eqbody">
     <div class="block"><div class="block-label">From the ground up</div>
-      <h4 class="wsh">1. The restoring force</h4>
-      <p>A spring of stiffness $k$ stretched by $x$ pulls back with $F = -kx$ (Hooke's law). Newton's second law, $F = m\ddot x$, applied to a mass $m$ on it gives</p>
-      $$m\ddot x = -kx$$
-      <p>Divide both sides by $m$:</p>
-      <div class="wkey">$$\ddot x + \omega_0^2x = 0,\qquad \omega_0^2 = \frac km$$</div>
-      <p><b>What an angular frequency is.</b> A motion that repeats can be described by an angle that turns at a steady rate. Picture a point going round a circle at constant speed: its shadow on a diameter moves back and forth exactly like the mass on the spring. One full back-and-forth of the shadow is one full turn of the point, $2\pi$ radians. The <a class="xref" href="#c-angfreq">angular frequency</a> $\omega$ is how many radians that angle turns through each second. It sits inside the cosine as the angle $\omega t$, which is called the phase:</p>
-      $$x = A\cos(\omega t)$$
-      <p>Since one cycle is $2\pi$ radians, $\omega$ connects to the two quantities you can time with a clock: the period $T$ (seconds per cycle) and the ordinary frequency $f$ (cycles per second, hertz):</p>
-      $$\omega = 2\pi f = \frac{2\pi}{T}$$
-      <p>$\omega_0$ is the <b>natural</b> angular frequency: the one the system picks for itself when left alone, set by its own properties (here $k$ and $m$) rather than by an outside drive (unit 2). Like any angular frequency it is measured in radians per second. $k/m$ is not a speed: it is a rate squared, in $1/\text{s}^2$. A stiffer spring makes the mass go back and forth more often; a heavier mass, less often.</p>
-      <details class="deeper"><summary>Why $k/m$ is a frequency squared, not a speed</summary>
-      <p><b>Units.</b> $k$ is in $\text{N}/\text{m} = \text{kg}/\text{s}^2$. Divide by $m$ (kg) and the kilograms cancel: $k/m$ is in $1/\text{s}^2$, the square of a "per second". No metres, so no speed.</p>
-      <p><b>Meaning.</b> $k/m$ is the acceleration per metre of displacement: how hard the mass is pulled back, per unit mass, for each metre out of place.</p>
-      <p><b>Equation.</b> Try $x = A\cos(\omega t)$. Each time derivative brings down one $\omega$ (chain rule), so two of them give</p>
-      $$\ddot x = -\omega^2x$$
-      <p>Newton requires $\ddot x = -(k/m)\,x$. Both hold at every instant only if the coefficients match, so $\omega^2 = k/m$; take the square root of both sides: $\omega_0 = \sqrt{k/m}$.</p>
-      <p><b>Where a speed does appear:</b> the top speed $v_{\max} = A\omega_0$ (it needs the amplitude), and on a string $T/\mu$, which is in $\text{m}^2/\text{s}^2$. Full card: <a class="xref" href="#c-kovm">why k/m is a frequency squared</a>.</p></details>
-      <h4 class="wsh">2. Its solution</h4>
-      <p>A function whose second derivative is minus a constant times itself is a sine or cosine, so</p>
+      <p><b>1. The restoring force.</b> A spring of stiffness $k$ stretched by $x$ pulls back with $F = -kx$ (Hooke's law). Newton's second law, $F = m\ddot x$, applied to a mass $m$ on it gives $m\ddot x = -kx$. Divide both sides by $m$:</p>
+      $$\ddot x + \omega_0^2x = 0,\qquad \omega_0^2 = \frac km$$
+      <p>$\omega_0$ is the natural angular frequency: stiffness makes it faster, mass makes it slower.</p>
+      <p><b>2. Its solution.</b> A function whose second derivative is minus a constant times itself is a sine or cosine, so</p>
       $$x(t) = A\cos(\omega_0t + \phi)$$
-      <p>$A$ (amplitude) and $\phi$ (phase constant) are set by how it was started, $x(0)$ and $\dot x(0)$. The energy stays constant:</p>
-      $$E = \tfrac12m\dot x^2 + \tfrac12kx^2 = \tfrac12kA^2$$
-      <details class="deeper"><summary>Why this form and these units</summary>$$x(t) = A\cos(\omega_0t + \phi)$$<ul class="mist"><li>$A$ carries all the metres; the cosine is a pure number between $-1$ and $1$. So $A$ is the largest displacement.</li><li>$\omega_0t$ is (radians per second)(seconds) = radians, and $\phi$ is an angle: the inside of the cosine is a pure number, as it must be.</li></ul>$$E = \tfrac12m\dot x^2 + \tfrac12kx^2 = \tfrac12kA^2$$<ul class="mist"><li>$\tfrac12m\dot x^2$: $\text{kg}\cdot\text{m}^2/\text{s}^2$ = joules. $\tfrac12kx^2$: $(\text{N}/\text{m})\cdot\text{m}^2 = \text{N}\cdot\text{m}$ = joules. Same units, so they can be added.</li><li>Form: at the ends of the swing the speed is zero and all the energy is in the spring, $\tfrac12kA^2$. Energy goes as amplitude <b>squared</b>: double the swing, four times the energy.</li></ul></details>
-      <h4 class="wsh">3. Every small oscillation is this one</h4>
-      <p><b>A pendulum.</b> For small angles $\sin\theta \approx \theta$, so Newton's law for the swing becomes</p>
-      $$\ddot\theta = -\frac g\ell\,\theta,\qquad \omega_0^2 = \frac g\ell$$
-      <p><b>An LC circuit.</b> The voltages around the loop add to zero:</p>
-      $$L\ddot q + \frac qC = 0,\qquad \omega_0^2 = \frac1{LC}$$
-      <p><b>The skill:</b> find "second derivative = minus (something) times the variable", and read off $\omega_0^2$ as the something.</p>
-      <h4 class="wsh">4. Friction</h4>
-      <p>A drag force proportional to velocity, $-b\dot x$, adds a term. Divide by $m$ and name the damping rate, in $\text{s}^{-1}$:</p>
-      $$\gamma = \frac bm$$
-      <p>The equation of motion becomes</p>
+      <p>$A$ (amplitude) and $\phi$ (phase constant) are set by how it was started, $x(0)$ and $\dot x(0)$. The energy $\tfrac12m\dot x^2 + \tfrac12kx^2 = \tfrac12kA^2$ stays constant.</p>
+      <p><b>3. Every small oscillation is this one.</b> A pendulum: for small angles $\sin\theta \approx \theta$, so $\ddot\theta = -(g/\ell)\theta$ and $\omega_0^2 = g/\ell$. An LC circuit: $L\ddot q + q/C = 0$, so $\omega_0^2 = 1/(LC)$. Recognising the form is the skill: find "second derivative = minus (something) times the variable" and read off $\omega_0^2$ as the something.</p>
+      <p><b>4. Friction.</b> A drag force proportional to velocity, $-b\dot x$, adds a term. Divide by $m$ and name $\gamma = b/m$ (the damping rate, in s⁻¹):</p>
       $$\ddot x + \gamma\dot x + \omega_0^2x = 0$$
-      <details class="deeper"><summary>Why this form and these units</summary>$$\ddot x + \gamma\dot x + \omega_0^2x = 0$$<ul class="mist"><li>Each term is an acceleration, in $\text{m}/\text{s}^2$. $\ddot x$ is already one. $\omega_0^2x$ is $\text{s}^{-2}\cdot\text{m}$. So $\gamma\dot x$ must be too, and since $\dot x$ is in $\text{m}/\text{s}$, $\gamma$ must be in $\text{s}^{-1}$: <b>a rate</b>, how quickly friction drains the motion. (From $\gamma = b/m$: $b$ is force per velocity, $\text{kg}/\text{s}$, divided by kg.)</li><li>Form: three accelerations that must cancel. The spring term pulls toward the middle, the friction term opposes the velocity, and what is left over is the actual acceleration.</li></ul></details>
-      <h4 class="wsh">5. Solving it</h4>
-      <p>Try $x = e^{rt}$. Each derivative brings down a factor $r$, so dividing by $e^{rt}$ leaves</p>
-      $$r^2 + \gamma r + \omega_0^2 = 0$$
-      <p>The quadratic formula gives</p>
+      <p><b>5. Solving it.</b> Try $x = e^{rt}$; each derivative brings down a factor $r$, so $r^2 + \gamma r + \omega_0^2 = 0$. The quadratic formula gives</p>
       $$r_\pm = -\frac\gamma2 \pm \sqrt{\frac{\gamma^2}4 - \omega_0^2}$$
-      <p>What is under the square root decides the motion:</p>
-      <ul class="mist"><li><b>Light damping</b> ($\gamma &lt; 2\omega_0$): the root is imaginary, so the motion oscillates inside a shrinking envelope:
-      $$\begin{gathered}x = Ae^{-\gamma t/2}\cos(\omega t + \phi)\\[6pt] \omega = \sqrt{\omega_0^2 - \frac{\gamma^2}4}\end{gathered}$$</li>
-      <li><b>Critical</b> ($\gamma = 2\omega_0$): it returns fastest without overshooting.</li>
-      <li><b>Heavy</b> ($\gamma &gt; 2\omega_0$): two decaying exponentials, a slow creep back.</li></ul>
-      <details class="deeper"><summary>Why this form and these units</summary>$$r_\pm = -\frac\gamma2 \pm \sqrt{\frac{\gamma^2}4 - \omega_0^2}$$<ul class="mist"><li>In $x = e^{rt}$, $rt$ must be a pure number, so $r$ is in $\text{s}^{-1}$. Both $\gamma/2$ and $\omega_0$ are rates, so they can be subtracted under the root.</li><li>Form: the root <b>compares two rates</b>, how fast friction acts against how fast the spring swings. Friction slower ($\gamma &lt; 2\omega_0$): the root is imaginary and the motion oscillates. Friction faster: no oscillation, just a creep back.</li></ul></details>
-      <h4 class="wsh">6. Decay and Q</h4>
-      <p>The amplitude falls as $e^{-\gamma t/2}$. The energy goes as amplitude squared, so it falls twice as fast:</p>
-      $$E \propto e^{-\gamma t},\qquad \tau_E = \frac1\gamma$$
-      <p>The quality factor compares the two rates in the problem, the swinging and the dying:</p>
-      <div class="wkey">$$Q = \frac{\omega_0}\gamma$$</div>
-      <p>A high $Q$ rings many times before it fades.</p>
-      <details class="deeper"><summary>Why this form and these units</summary>$$Q = \frac{\omega_0}\gamma$$<ul class="mist"><li>A rate over a rate: a pure number. It counts how many radians the oscillator swings through in the time $1/\gamma$ the energy takes to fall by a factor $e$; divide by $2\pi$ for cycles.</li><li>Limits: no friction ($\gamma \to 0$) gives $Q \to \infty$, rings forever; heavy friction gives small $Q$, barely swings.</li></ul></details>
-      </div>
+      <p>What is under the square root decides the motion. Light damping ($\gamma &lt; 2\omega_0$): the root is imaginary, so the motion oscillates at $\omega = \sqrt{\omega_0^2 - \gamma^2/4}$ inside a shrinking envelope $e^{-\gamma t/2}$. Critical ($\gamma = 2\omega_0$): it returns fastest without overshooting. Heavy ($\gamma &gt; 2\omega_0$): two decaying exponentials, a slow creep back.</p>
+      <p><b>6. Decay and Q.</b> The amplitude falls as $e^{-\gamma t/2}$; the energy goes as amplitude squared, so it falls as $e^{-\gamma t}$, with time constant $\tau_E = 1/\gamma$. The quality factor compares the two rates in the problem, the swinging and the dying:</p>
+      $$Q = \frac{\omega_0}\gamma$$
+      <p>A high $Q$ rings many times before it fades.</p></div>
     <div class="block"><div class="block-label">How it is asked</div><ul>
       <li>"Find the frequency of small oscillations": write the force, reduce to $\ddot x = -(\cdot)x$, read $\omega_0$.</li>
       <li>"Is it underdamped?": compare $\gamma$ with $2\omega_0$.</li>
       <li>"How long until the energy halves?": $e^{-\gamma t} = \tfrac12$, take the natural log of both sides, $t = \ln 2/\gamma$.</li></ul></div>
     <div class="block"><div class="block-label">From the lectures</div><ul><li><a class="xref" href="#lp-2a">Lecture 2: Simple harmonic motion: the equation, its solution, its energy</a></li><li><a class="xref" href="#lp-2b">Lecture 2: The simple pendulum, by force and by energy</a></li><li><a class="xref" href="#lp-2c">Lecture 2: The physical pendulum (a swinging rod; your leg)</a></li><li><a class="xref" href="#lp-2d">Lecture 2: The LC circuit: an electrical oscillator</a></li><li><a class="xref" href="#lp-4">Lecture 4: The damped oscillator: light, heavy and critical damping</a></li><li><a class="xref" href="#lp-5">Lecture 5: Energy decay and the quality factor; the RLC circuit</a></li></ul></div>
-    <div class="block"><div class="block-label">Cards</div><p><a class="xref" href="#c-shm">SHM</a> · <a class="xref" href="#c-natural">natural frequency</a> · <a class="xref" href="#c-energy">energy</a> · <a class="xref" href="#c-damping">damping</a> · <a class="xref" href="#c-gamma">γ</a> · <a class="xref" href="#c-q">Q</a> · <a class="xref" href="#m-classify">classify the damping</a> · <a class="xref" href="#m-decay">decay</a></p></div>
+    <div class="block"><div class="block-label">Cards</div><p><a class="xref" href="#c-kovm">why $k/m$ is a frequency squared</a> · <a class="xref" href="#c-shm">SHM</a> · <a class="xref" href="#c-natural">natural frequency</a> · <a class="xref" href="#c-energy">energy</a> · <a class="xref" href="#c-damping">damping</a> · <a class="xref" href="#c-gamma">γ</a> · <a class="xref" href="#c-q">Q</a> · <a class="xref" href="#m-classify">classify the damping</a> · <a class="xref" href="#m-decay">decay</a></p></div>
   </div>
 </div>
 
