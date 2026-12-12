@@ -1384,7 +1384,21 @@ plt.xlabel("x"); plt.ylabel("f(x)"); plt.legend(); plt.show()</code></pre><p>In 
       </ul>
       <p>So the swing must stay within a few tens of degrees. Full page: <a class="xref" href="#c-smallangle">small angles</a>.</p>
       <details class="deeper"><summary>Units and form</summary><p>Both sides are pure numbers: a radian is a length divided by a length. That is why the angle must be in radians; in degrees, $\sin 6^\circ \approx 0.1$ is nowhere near $6$.</p></details>
-      <p><b>Example: the pendulum.</b> A mass $m$ hangs on a string of length $\ell$; $\theta$ is the angle from straight down, and the mass moves along an arc $s = \ell\theta$. Gravity's pull along the arc, back toward the bottom, is $-mg\sin\theta$. Newton's second law along the arc (mass times the second derivative of $s$) gives</p>
+      <p><b>Example: the pendulum.</b> A mass $m$ hangs on a string of length $\ell$; $\theta$ is the angle from straight down, and the mass moves along an arc $s = \ell\theta$. Gravity's pull along the arc, back toward the bottom, is $-mg\sin\theta$.</p>
+      <figure class="fig"><svg viewBox="95 12 310 320" role="img" aria-label="A pendulum: string of length l from a pivot, at angle theta from the vertical; the bob m moves along an arc s = l theta; its weight mg splits into mg sin theta along the arc toward the bottom and mg cos theta along the string; tension T pulls along the string toward the pivot."><defs><marker id="pend-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<line x1="120" y1="30" x2="220" y2="30" stroke="currentColor" stroke-width="3"/><circle cx="170" cy="30" r="4" fill="currentColor"/><text x="230" y="35" font-size="17" fill="currentColor">pivot</text>
+<line x1="170" y1="30" x2="170" y2="275" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="6 5" stroke-width="1.5"/>
+<line x1="170" y1="30" x2="268.6" y2="215.4" stroke="currentColor" stroke-width="2.5"/>
+<path d="M170,75 A45,45 0 0 0 191.1,69.7" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="176" y="100" font-size="19" font-style="italic" fill="currentColor">θ</text>
+<text x="232" y="112" font-size="19" font-style="italic" fill="currentColor">ℓ</text>
+<path d="M170,240 A210,210 0 0 0 268.6,215.4" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-dasharray="3 4" stroke-width="2"/><text x="162" y="246" font-size="17" text-anchor="end" fill="currentColor"><tspan font-style="italic">s</tspan> = <tspan font-style="italic">ℓθ</tspan></text>
+<line x1="268.6" y1="215.4" x2="238" y2="158" stroke="currentColor" stroke-width="2" marker-end="url(#pend-a)"/><text x="230" y="160" font-size="17" font-style="italic" text-anchor="end" fill="currentColor">T</text>
+<line x1="268.6" y1="215.4" x2="268.6" y2="305" stroke="currentColor" stroke-width="2.5" marker-end="url(#pend-a)"/><text x="276" y="318" font-size="17" fill="currentColor"><tspan font-style="italic">mg</tspan></text>
+<line x1="268.6" y1="215.4" x2="215.6" y2="243.6" stroke="#e0803c" stroke-width="2.5" marker-end="url(#pend-a)"/><text x="222" y="272" font-size="16" text-anchor="middle" fill="#e0803c"><tspan font-style="italic">mg</tspan> sin <tspan font-style="italic">θ</tspan></text>
+<line x1="268.6" y1="215.4" x2="305.9" y2="285.6" stroke="#4a90d9" stroke-width="2.5" marker-end="url(#pend-a)"/><text x="312" y="280" font-size="16" fill="#4a90d9"><tspan font-style="italic">mg</tspan> cos <tspan font-style="italic">θ</tspan></text>
+<circle cx="268.6" cy="215.4" r="11" fill="currentColor"/><text x="286" y="206" font-size="18" font-style="italic" fill="currentColor">m</text>
+</svg><figcaption>The weight $mg$ splits into two parts. Along the string, $mg\cos\theta$ is balanced by the tension $T$ and does not move the bob along its path. Along the arc, $mg\sin\theta$ (orange) points back toward the bottom: this is the restoring force. The bob's position along the arc is $s = \ell\theta$.</figcaption></figure>
+      <p>Newton's second law along the arc (mass times the second derivative of $s$) gives</p>
       $$m\ell\ddot\theta = -mg\sin\theta$$
       <p>Divide both sides by $m\ell$:</p>
       $$\ddot\theta = -\frac g\ell\sin\theta$$
