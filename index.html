@@ -1373,7 +1373,7 @@ plt.xlabel("x"); plt.ylabel("f(x)"); plt.legend(); plt.show()</code></pre><p>In 
       </details>
       <p><b>2. Its solution.</b> A function whose second derivative is minus a constant times itself is a sine or cosine, so</p>
       $$x(t) = A\cos(\omega_0t + \phi)$$
-      <p>$A$ (amplitude) and $\phi$ (phase constant) are set by how it was started, $x(0)$ and $\dot x(0)$. The energy $$\tfrac12m\dot x^2 + \tfrac12kx^2 = \tfrac12kA^2$$ stays constant.</p>
+      <p>$A$ (amplitude) and $\phi$ (phase constant) are set by how it was started, $x(0)$ and $\dot x(0)$. The energy $$\tfrac12m\dot x^2 + \tfrac12kx^2 = \tfrac12kA^2$$ stays constant. Full page: <a class="xref" href="#c-shmsol">the oscillator's motion</a>.</p>
       <p><b>3. Every small oscillation is this one.</b> A pendulum: for small angles $\sin\theta \approx \theta$, so $\ddot\theta = -(g/\ell)\theta$ and $\omega_0^2 = g/\ell$. An LC circuit: $L\ddot q + q/C = 0$, so $\omega_0^2 = 1/(LC)$. Recognising the form is the skill: find "second derivative = minus (something) times the variable" and read off $\omega_0^2$ as the something.</p>
       <p><b>4. Friction.</b> A drag force proportional to velocity, $-b\dot x$, adds a term. Divide by $m$ and name $\gamma = b/m$ (the damping rate, in s⁻¹):</p>
       $$\ddot x + \gamma\dot x + \omega_0^2x = 0$$
@@ -2715,13 +2715,76 @@ $$\frac{d^2}{dt^2}\cos(\omega_0t) = -\omega_0^2\cos(\omega_0t)$$
   </div>
 </div>
 
+<div class="eqcard concept" id="c-shmsol">
+  <div class="eqhdr" onclick="toggle(this)">
+    <span class="eqnum">concept</span>
+    <div class="eqmain"><div class="eqdisp">$$x(t) = A\cos(\omega_0t + \phi)$$</div><div class="eqname">The oscillator's motion: where it is at every moment, and the shape inside every wave</div><div class="onmap">On the map: a motion: the solution of the oscillator's law, described by three descriptors</div></div>
+    <span class="eqarrow">▸</span>
+  </div>
+  <div class="eqbody"><div class="block"><div class="block-label">What it is</div><p>The position of an oscillator at every time. Newton's law, $\ddot x = -\omega_0^2x$, is a rule about one instant (a <a class="xref" href="#c-diffeq">differential equation</a>); this is its solution, the whole motion. It is King's equation 1.14, boxed in the text.</p>
+<p>It is the most important single shape in the course. Every later motion is built from it: damped, driven, coupled, standing waves, travelling waves, Fourier sums and the time part of quantum states (see the last section).</p></div>
+<div class="block"><div class="block-label">Each piece</div><ul class="params">
+<li><span class="psym">$x(t)$</span><span class="pdesc"><b>displacement</b>: how far the mass is from equilibrium at time $t$ (metres). Positive on one side, negative on the other.</span></li>
+<li><span class="psym">$A$</span><span class="pdesc"><b>amplitude</b>: the largest displacement (metres). It carries all the units; the cosine is a pure number between $-1$ and $1$.</span></li>
+<li><span class="psym">$\omega_0$</span><span class="pdesc"><b>natural angular frequency</b> (radians per second), set by the system: $\sqrt{k/m}$ for a spring. Not set by how it was started.</span></li>
+<li><span class="psym">$\phi$</span><span class="pdesc"><b>phase constant</b> (radians): where in its cycle the motion was at $t = 0$.</span></li>
+<li><span class="psym">$\omega_0t + \phi$</span><span class="pdesc"><b>the phase</b>: the angle inside the cosine, which grows steadily, $\omega_0$ radians each second. Each $2\pi$ of it is one full cycle.</span></li></ul></div>
+<div class="block"><div class="block-label">Reading the graph</div><ul class="mist">
+<li>$A$ sets the height of the swings.</li>
+<li>$\omega_0$ sets how tightly the cycles are packed: one cycle takes the period
+$$T = \frac{2\pi}{\omega_0}$$</li>
+<li>$\phi$ slides the whole curve along the time axis without changing its shape. With $\phi = 0$ it starts at the top, $x(0) = A$.</li></ul></div>
+<div class="block"><div class="block-label">Velocity and acceleration</div><p>Differentiate once for the velocity. Recall: the derivative of $\cos(\omega_0t + \phi)$ is $-\omega_0\sin(\omega_0t + \phi)$ (chain rule).</p>
+$$v = \dot x = -A\omega_0\sin(\omega_0t + \phi)$$
+<p>Differentiate again for the acceleration:</p>
+$$a = \ddot x = -A\omega_0^2\cos(\omega_0t + \phi) = -\omega_0^2\,x$$
+<p>The last step is Newton's law coming back out, which is the check that this is the solution.</p><ul class="mist">
+<li>Top speed $A\omega_0$, reached at the centre, where $x = 0$.</li>
+<li>Largest acceleration $A\omega_0^2$, reached at the ends, where the mass is momentarily still.</li>
+<li>The velocity is a quarter cycle ahead of the position: it peaks a quarter period before the position does.</li></ul></div>
+<div class="block"><div class="block-label">Energy stays constant</div><p>Put $x$ and $v$ into the energy:</p>
+$$\begin{aligned}E &= \tfrac12mv^2 + \tfrac12kx^2\\ &= \tfrac12mA^2\omega_0^2\sin^2(\omega_0t + \phi)\\ &\qquad + \tfrac12kA^2\cos^2(\omega_0t + \phi)\end{aligned}$$
+<p>Use $m\omega_0^2 = k$ to make both coefficients $\tfrac12kA^2$, then $\sin^2 + \cos^2 = 1$:</p>
+$$E = \tfrac12kA^2$$
+<p>Energy moves back and forth between motion and spring, and the total never changes. It goes as amplitude squared.</p></div>
+<div class="block"><div class="block-label">Fitting it to a start</div><p>The law cannot choose $A$ and $\phi$; the start does. Set $t = 0$ in $x$ and $v$:</p>
+$$\begin{gathered}x(0) = A\cos\phi\\ v(0) = -A\omega_0\sin\phi\end{gathered}$$
+<p>Square both (dividing the second by $\omega_0$ first) and add, using $\sin^2 + \cos^2 = 1$; then divide one by the other:</p>
+$$\begin{gathered}A = \sqrt{x(0)^2 + \Big(\frac{v(0)}{\omega_0}\Big)^2}\\[6pt] \tan\phi = -\frac{v(0)}{\omega_0\,x(0)}\end{gathered}$$
+<ul class="mist"><li><b>Released from rest at $x_0$:</b> $A = x_0$, $\phi = 0$, so $x = x_0\cos\omega_0t$.</li>
+<li><b>Kicked from the centre with speed $v_0$:</b> $A = v_0/\omega_0$, $\phi = -\pi/2$, so $x = (v_0/\omega_0)\sin\omega_0t$.</li></ul></div>
+<div class="block"><div class="block-label">Why this form and these units</div><ul class="mist">
+<li>The inside of the cosine must be a pure number: (radians per second)(seconds) plus radians. So $\omega_0$ must be a rate and $\phi$ an angle.</li>
+<li>All the metres sit in $A$, so doubling the pull doubles every displacement, velocity and acceleration, and quadruples the energy.</li>
+<li>$\omega_0$ does not depend on $A$: a big swing and a small one take the same time.</li></ul></div>
+<div class="block"><div class="block-label">Other ways to write it</div><p>All describe the same motion with two constants:</p>
+$$\begin{gathered}x = a\cos\omega_0t + b\sin\omega_0t\\ a = A\cos\phi,\quad b = -A\sin\phi\\[6pt] x = A\sin(\omega_0t + \phi')\\ \phi' = \phi + \frac\pi2\\[6pt] x = \mathrm{Re}\big[Ae^{i(\omega_0t + \phi)}\big]\end{gathered}$$
+<p>The first is easiest for fitting a start; the complex form is easiest for driven problems (<a class="xref" href="#lp-8b">Lecture 8</a>).</p></div>
+<div class="block"><div class="block-label">The circle</div><p>A point going round a circle of radius $A$ at $\omega_0$ radians per second has a shadow on a diameter that moves exactly as $x(t)$. The phase $\omega_0t + \phi$ is the point's angle. This is why the motion is a cosine and why $\omega_0$ is an angle per second (<a class="xref" href="#c-angfreq">angular frequency</a>).</p></div>
+<div class="block"><div class="block-label">The shape inside everything after</div><ul class="mist">
+<li><b>Damped:</b> the same cosine inside a shrinking envelope,
+$$x = Ae^{-\gamma t/2}\cos(\omega t + \phi)$$</li>
+<li><b>Driven:</b> the same cosine at the drive's frequency, lagging by $\delta$,
+$$x = A(\omega_d)\cos(\omega_dt - \delta)$$</li>
+<li><b>Coupled:</b> each normal coordinate does exactly this motion at its own $\omega_i$.</li>
+<li><b>Standing wave:</b> every point of the string does this motion, with an amplitude that depends on where it is,
+$$y = \big[A_n\sin k_nx\big]\cos\omega_nt$$</li>
+<li><b>Travelling wave:</b> every point does this motion, and the phase constant depends on position: $\phi$ becomes $-kx$ (up to a constant),
+$$y = A\cos(\omega t - kx + \phi)$$
+So a travelling wave is a line of oscillators, each running the same motion a little later than its neighbour. (This reading is the guide's way of seeing it, an interpretation rather than a statement from King; it matches how <a class="xref" href="#fw-4">unit 4</a> builds the string from a chain of oscillators.)</li>
+<li><b>Fourier:</b> any motion of a string is a sum of these, one per mode.</li>
+<li><b>Quantum:</b> the time part of a state of definite energy, $e^{-iEt/\hbar}$, is the complex form of this motion at $\omega = E/\hbar$.</li></ul></div>
+<div class="block"><div class="block-label">Cards</div><p><a class="xref" href="#c-shm">simple harmonic motion</a> · <a class="xref" href="#eq-1-14">King 1.14</a> · <a class="xref" href="#c-diffeq">differential equations</a> · <a class="xref" href="#c-amplitude">amplitude</a> · <a class="xref" href="#c-phase">phase</a> · <a class="xref" href="#c-angfreq">angular frequency</a> · <a class="xref" href="#c-kovm">why k/m is a frequency squared</a> · <a class="xref" href="#lp-2a">Lecture 2</a></p></div>
+  </div>
+</div>
+
 <div class="eqcard concept" id="c-shm">
   <div class="eqhdr" onclick="toggle(this)">
     <span class="eqnum">concept</span>
     <div class="eqmain"><div class="eqdisp">$$\ddot x = -\omega^2 x \;\Rightarrow\; x = A\cos(\omega t + \phi)$$</div><div class="eqname">Simple harmonic motion (SHM)</div><div class="onmap">On the map: a motion: what a system with a linear restoring force does</div></div>
     <span class="eqarrow">▸</span>
   </div>
-  <div class="eqbody"><div class="block"><div class="block-label">Definition</div><p>Motion in which the acceleration is proportional to the displacement and opposite to it: $\ddot x = -\omega^2 x$. Its solution is a sinusoid of fixed amplitude and frequency.</p></div><div class="block"><div class="block-label">In plain words</div><p>The smooth back-and-forth of a mass on a spring or a small pendulum swing: same rhythm forever, whatever the size of the swing.</p></div><div class="block"><div class="block-label">Why it is defined this way</div><p>The equation $\ddot x = -\omega^2x$ says “the function’s second derivative is minus a constant times itself”. Only sine and cosine do that, so the motion must be sinusoidal.</p></div><div class="block"><div class="block-label">Where it comes from</div><p>Newton’s second law with a linear restoring force: $m\ddot x = -kx$; divide by $m$: $\ddot x = -(k/m)x$, so $\omega^2 = k/m$.</p></div><div class="block"><div class="block-label">Key properties</div><ul class="mist"><li>Period independent of amplitude (isochronous).</li><li>Energy $\tfrac12kA^2$ constant, moving between kinetic and potential.</li><li>Velocity is a quarter cycle ahead of displacement.</li></ul></div><div class="block"><div class="block-label">What depends on it</div><ul class="mist"><li>Damped (Ch. 2) and driven (Ch. 3) oscillators add terms to this equation.</li><li>Each point of a wave does SHM.</li><li>Each normal mode of a string is an SHM at its own frequency.</li></ul></div><div class="block"><div class="block-label">Where it sits</div><p>The most important model in physics: atoms in solids, LC circuits, molecular vibrations, and the quantum harmonic oscillator all start here. SHM is the shadow of uniform circular motion (<a class="xref" href="#c-trig">trig</a>).</p></div><div class="block"><div class="block-label">Example</div><p>0.5 kg on a 50 N/m spring: $\omega = \sqrt{100} = 10$ rad/s, $T = 0.63$ s.</p></div><div class="block"><div class="block-label">Often confused with</div><p>Any oscillation. A large-angle pendulum or a damped spring oscillates but is not SHM.</p></div><div class="block"><div class="block-label">Related</div><p><a class="xref" href="#c-equilibrium">restoring force</a> · <a class="xref" href="#c-angfreq">ω</a> · <a class="xref" href="#c-energy">energy</a> · <a class="xref" href="#m-shm">method</a></p></div><div class="block"><div class="block-label">See also</div><p><a class="xref" href="#c-kovm">Why $k/m$ is a frequency squared, not a speed</a>: the units check and the cosine route, step by step.</p></div><div class="block"><div class="block-label">See also</div><p><a class="xref" href="#c-diffeq">Differential equations</a>: what it means to solve $\ddot x = -\omega^2x$, and why the solution has two free constants.</p></div></div>
+  <div class="eqbody"><div class="block"><div class="block-label">Definition</div><p>Motion in which the acceleration is proportional to the displacement and opposite to it: $\ddot x = -\omega^2 x$. Its solution is a sinusoid of fixed amplitude and frequency.</p></div><div class="block"><div class="block-label">In plain words</div><p>The smooth back-and-forth of a mass on a spring or a small pendulum swing: same rhythm forever, whatever the size of the swing.</p></div><div class="block"><div class="block-label">Why it is defined this way</div><p>The equation $\ddot x = -\omega^2x$ says “the function’s second derivative is minus a constant times itself”. Only sine and cosine do that, so the motion must be sinusoidal.</p></div><div class="block"><div class="block-label">Where it comes from</div><p>Newton’s second law with a linear restoring force: $m\ddot x = -kx$; divide by $m$: $\ddot x = -(k/m)x$, so $\omega^2 = k/m$.</p></div><div class="block"><div class="block-label">Key properties</div><ul class="mist"><li>Period independent of amplitude (isochronous).</li><li>Energy $\tfrac12kA^2$ constant, moving between kinetic and potential.</li><li>Velocity is a quarter cycle ahead of displacement.</li></ul></div><div class="block"><div class="block-label">What depends on it</div><ul class="mist"><li>Damped (Ch. 2) and driven (Ch. 3) oscillators add terms to this equation.</li><li>Each point of a wave does SHM.</li><li>Each normal mode of a string is an SHM at its own frequency.</li></ul></div><div class="block"><div class="block-label">Where it sits</div><p>The most important model in physics: atoms in solids, LC circuits, molecular vibrations, and the quantum harmonic oscillator all start here. SHM is the shadow of uniform circular motion (<a class="xref" href="#c-trig">trig</a>).</p></div><div class="block"><div class="block-label">Example</div><p>0.5 kg on a 50 N/m spring: $\omega = \sqrt{100} = 10$ rad/s, $T = 0.63$ s.</p></div><div class="block"><div class="block-label">Often confused with</div><p>Any oscillation. A large-angle pendulum or a damped spring oscillates but is not SHM.</p></div><div class="block"><div class="block-label">Related</div><p><a class="xref" href="#c-equilibrium">restoring force</a> · <a class="xref" href="#c-angfreq">ω</a> · <a class="xref" href="#c-energy">energy</a> · <a class="xref" href="#m-shm">method</a></p></div><div class="block"><div class="block-label">See also</div><p><a class="xref" href="#c-kovm">Why $k/m$ is a frequency squared, not a speed</a>: the units check and the cosine route, step by step.</p></div><div class="block"><div class="block-label">See also</div><p><a class="xref" href="#c-shmsol">The oscillator's motion</a>: the solution piece by piece. <a class="xref" href="#c-diffeq">Differential equations</a>: what it means to solve $\ddot x = -\omega^2x$, and why the solution has two free constants.</p></div></div>
 </div>
 
 <div class="eqcard concept" id="c-kovm">
@@ -3993,6 +4056,7 @@ $$\mathcal R = r^2$$
     <span class="eqarrow">▸</span>
   </div>
   <div class="eqbody">
+    <div class="block"><div class="block-label">Full page</div><p><a class="xref" href="#c-shmsol">The oscillator's motion</a>: each piece, velocity and acceleration, energy, fitting a start, other forms, and how every later motion is built from it.</p></div>
     <div class="block"><div class="block-label">Parameters</div>
       <ul class="params">
         <li><span class="psym">$A$</span><span class="pdesc">amplitude — maximum displacement (m)</span></li>
@@ -6445,6 +6509,7 @@ var FC = [
 {d:'math',q:'Binomial approximation (small stretch)',a:'\\sqrt{a^2 + h^2} \\approx a + \\frac{h^2}{2a}',s:'from $(1+\\varepsilon)^{1/2} \\approx 1 + \\varepsilon/2$',h:'m-energy',w:''}
 ];
 FC.push(
+{"d": "osc", "q": "Amplitude and phase from a start x(0), v(0)", "a": "A = \\sqrt{x(0)^2 + \\Big(\\frac{v(0)}{\\omega_0}\\Big)^2},\\qquad \\tan\\phi = -\\frac{v(0)}{\\omega_0x(0)}", "s": "from $x(0) = A\\cos\\phi$ and $v(0) = -A\\omega_0\\sin\\phi$", "h": "c-shmsol", "w": "", "u": [["#fw-1", "Walk-through unit 1"], ["#lp-2a", "Lecture 2: simple harmonic motion"]]},
 {"d": "math", "q": "What a differential equation is, and what solving it gives", "a": "\\ddot x = -\\omega_0^2x\\ \\Rightarrow\\ x(t) = A\\cos(\\omega_0t + \\phi)", "s": "a rule relating a function to its own derivatives, true at every instant; the solution is the whole motion; a second-order one leaves two constants, fixed by $x(0)$ and $\\dot x(0)$", "h": "c-diffeq", "w": "", "u": [["#fw-1", "Walk-through unit 1"], ["#lp-2a", "Lecture 2: simple harmonic motion"]]},
 {"d": "osc", "q": "What k/m is (units and meaning)", "a": "\\frac km = \\omega_0^2\\ \\text{(in s}^{-2}\\text{)},\\qquad \\omega_0 = \\sqrt{\\frac km}", "s": "a rate squared, not a speed: acceleration per metre of displacement; $\\text{N/m} \\div \\text{kg} = 1/\\text{s}^2$", "h": "c-kovm", "w": "1", "u": [["#lp-2a", "Lecture 2: simple harmonic motion"], ["#fw-1", "Walk-through unit 1"]]},
 {"d": "osc", "q": "Logarithmic decrement (consecutive peaks)", "a": "\\ln\\frac{A_n}{A_{n+1}} = \\frac{\\gamma T}{2}", "s": "peaks one period $T$ apart; the ratio is $e^{\\gamma T/2}$", "h": "c-damping", "w": "", "u": [["#lp-4", "Lecture 4: damped oscillator"]]},
