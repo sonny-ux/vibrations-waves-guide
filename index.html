@@ -1374,7 +1374,28 @@ plt.xlabel("x"); plt.ylabel("f(x)"); plt.legend(); plt.show()</code></pre><p>In 
       <p><b>2. Its solution.</b> A function whose second derivative is minus a constant times itself is a sine or cosine, so</p>
       $$x(t) = A\cos(\omega_0t + \phi)$$
       <p>$A$ (amplitude) and $\phi$ (phase constant) are set by how it was started, $x(0)$ and $\dot x(0)$. The energy $$\tfrac12m\dot x^2 + \tfrac12kx^2 = \tfrac12kA^2$$ stays constant. Full page: <a class="xref" href="#c-shmsol">the oscillator's motion</a>.</p>
-      <p><b>3. Every small oscillation is this one.</b> A pendulum: for small angles $\sin\theta \approx \theta$, so $\ddot\theta = -(g/\ell)\theta$ and $\omega_0^2 = g/\ell$. An LC circuit: $L\ddot q + q/C = 0$, so $\omega_0^2 = 1/(LC)$. Recognising the form is the skill: find "second derivative = minus (something) times the variable" and read off $\omega_0^2$ as the something.</p>
+      <p><b>3. The same equation in other systems.</b> The spring is the simplest case, not the only one. Many systems, pulled a little away from equilibrium, obey an equation of the same form (the second derivative of the variable equals minus a constant times the variable) and so move the same way. Often this is only true for small displacements, and the tool that makes it true is the small-angle approximation.</p>
+      <p><b>The small-angle approximation.</b> Recall: an angle in radians is arc length divided by radius, $\theta = s/r$. When the angle is small, the arc $s$ and the straight height $r\sin\theta$ it spans are almost the same length, so</p>
+      $$\sin\theta \approx \theta \qquad (\theta \text{ small, in radians})$$
+      <p>How good it is:</p>
+      <ul class="mist">
+      <li>At $\theta = 0.1$ rad (about $6^\circ$): $\sin\theta = 0.0998$, off by $0.2\%$.</li>
+      <li>At $\theta = 0.5$ rad (about $29^\circ$): $\sin\theta = 0.479$, off by $4\%$.</li>
+      </ul>
+      <p>So the swing must stay within a few tens of degrees. Full page: <a class="xref" href="#c-smallangle">small angles</a>.</p>
+      <details class="deeper"><summary>Units and form</summary><p>Both sides are pure numbers: a radian is a length divided by a length. That is why the angle must be in radians; in degrees, $\sin 6^\circ \approx 0.1$ is nowhere near $6$.</p></details>
+      <p><b>Example: the pendulum.</b> A mass $m$ hangs on a string of length $\ell$; $\theta$ is the angle from straight down, and the mass moves along an arc $s = \ell\theta$. Gravity's pull along the arc, back toward the bottom, is $-mg\sin\theta$. Newton's second law along the arc (mass times the second derivative of $s$) gives</p>
+      $$m\ell\ddot\theta = -mg\sin\theta$$
+      <p>Divide both sides by $m\ell$:</p>
+      $$\ddot\theta = -\frac g\ell\sin\theta$$
+      <p>This is not yet the oscillator equation, because the right side has $\sin\theta$, not $\theta$. For small swings replace $\sin\theta$ by $\theta$:</p>
+      $$\ddot\theta = -\frac g\ell\,\theta$$
+      <p>Now it has the same form as $\ddot x = -\omega_0^2x$, with $\theta$ in place of $x$ and $g/\ell$ in place of $k/m$. So</p>
+      <div class="wkey">$$\omega_0^2 = \frac g\ell$$</div>
+      <details class="deeper"><summary>Units and form</summary><p>$g/\ell$ has units $(\text{m/s}^2)/\text{m} = \text{s}^{-2}$, a rate squared, just as $k/m$ was. Read it as: angular acceleration per radian of swing. Extremes: a long pendulum (large $\ell$) is pulled back weakly and swings slowly; stronger gravity (large $g$) swings it faster. The mass cancelled: a heavy bob is pulled harder but is equally harder to move.</p></details>
+      <p><b>The general rule.</b> Write the equation of motion; if needed, approximate for small displacements until it reads</p>
+      <div class="wkey">$$\begin{gathered}\text{second derivative}\\ = -(\text{constant})\times\text{variable}\end{gathered}$$</div>
+      <p>The constant is $\omega_0^2$, and the solution of step 2 applies with that $\omega_0$.</p>
       <p><b>4. Friction.</b> A drag force proportional to velocity, $-b\dot x$, adds a term. Divide by $m$ and name $\gamma = b/m$ (the damping rate, in s⁻¹):</p>
       $$\ddot x + \gamma\dot x + \omega_0^2x = 0$$
       <p><b>5. Solving it.</b> Try $x = e^{rt}$; each derivative brings down a factor $r$, so $r^2 + \gamma r + \omega_0^2 = 0$. The quadratic formula gives</p>
