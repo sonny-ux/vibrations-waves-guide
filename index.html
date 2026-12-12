@@ -1347,6 +1347,30 @@ plt.xlabel("x"); plt.ylabel("f(x)"); plt.legend(); plt.show()</code></pre><p>In 
       <p><b>1. The restoring force.</b> A spring of stiffness $k$ stretched by $x$ pulls back with $F = -kx$ (Hooke's law). Newton's second law, $F = m\ddot x$, applied to a mass $m$ on it gives $m\ddot x = -kx$. Divide both sides by $m$:</p>
       $$\ddot x + \omega_0^2x = 0,\qquad \omega_0^2 = \frac km$$
       <p>$\omega_0$ is the natural angular frequency: stiffness makes it faster, mass makes it slower.</p>
+      <details class="deeper"><summary>Why there is something to solve, and what sine and cosine are really saying</summary>
+      <p><b>What the equation gives you.</b> Newton's law hands you a rule that holds at every instant, not the motion itself:</p>
+      $$\ddot x = -\omega_0^2\,x$$
+      <p>Wherever the mass is right now, its acceleration right now is proportional to that position and points the other way. The rule says how the motion <i>changes</i> from moment to moment; it does not say where the mass <i>is</i> at 3 seconds. What we want is the whole history, a function $x(t)$. An equation relating a function to its own derivatives is a <b>differential equation</b>, and solving it means finding the function that obeys the rule at every moment at once. The law is local in time; the answer has to be global.</p>
+      <p><b>Reading the rule as a story.</b> Pull the mass to $x = A$ and let go.</p>
+      <ol>
+      <li>At $x = A$: $x$ is positive, so the acceleration is negative. It is pulled back toward the middle, hardest here.</li>
+      <li>On the way in: it speeds up, but the pull weakens as $x$ shrinks.</li>
+      <li>At $x = 0$: no force at all, but it is moving fastest, so it overshoots.</li>
+      <li>On the far side: the pull reverses and slows it.</li>
+      <li>At $x = -A$: it stops, and everything repeats in mirror image.</li>
+      </ol>
+      <p>The rule forces a back-and-forth that never settles; with nothing to remove energy, nothing stops it.</p>
+      <p><b>What "sine and cosine work" means.</b> Recall: the second derivative of a graph is how it bends (negative: curving down; positive: curving up). The equation says the graph of $x(t)$ always bends back toward the axis, and bends harder the farther it is from it. A cosine is exactly that shape: two derivatives give back the same cosine, flipped and scaled,</p>
+      $$\frac{d^2}{dt^2}\cos(\omega_0t) = -\omega_0^2\cos(\omega_0t)$$
+      <p>so its bending is, at every instant, $-\omega_0^2$ times its height, which is word for word what Newton demands. A curve that bent less when far out, or bent the wrong way, would drift off instead of repeating.</p>
+      <p><b>What the solution tells you that the rule did not.</b></p>
+      <ul class="mist">
+      <li>It repeats forever, with period $T = 2\pi/\omega_0$.</li>
+      <li>The period does not depend on $A$. A bigger swing has farther to go but is pulled harder, and the two cancel exactly. This is why pendulum clocks keep time.</li>
+      <li>There are two constants, $A$ and $\phi$, and the law cannot set them. The rule is the same for every swing; how it was started, $x(0)$ and $\dot x(0)$, picks out which swing happens. The law fixes the shape of the motion; the start fixes its size and timing.</li>
+      </ul>
+      <p><b>The circle.</b> The shadow of a point going round a circle at a steady rate moves exactly this way: fastest through the middle, stopping at the ends. That is why the solution is a cosine, and why $\omega_0$ is an angle per second (<a class="xref" href="#c-angfreq">angular frequency</a>).</p>
+      </details>
       <p><b>2. Its solution.</b> A function whose second derivative is minus a constant times itself is a sine or cosine, so</p>
       $$x(t) = A\cos(\omega_0t + \phi)$$
       <p>$A$ (amplitude) and $\phi$ (phase constant) are set by how it was started, $x(0)$ and $\dot x(0)$. The energy $$\tfrac12m\dot x^2 + \tfrac12kx^2 = \tfrac12kA^2$$ stays constant.</p>
