@@ -1431,9 +1431,52 @@ plt.xlabel("x"); plt.ylabel("f(x)"); plt.legend(); plt.show()</code></pre><p>In 
       <p>Divide each term of the top by $2$. Dividing a square root by $2$ is the same as dividing what is inside it by $4$, since $\sqrt4 = 2$:</p>
       $$r_\pm = -\frac\gamma2 \pm \sqrt{\frac{\gamma^2}4 - \omega_0^2}$$
       <p>The $\pm$ gives two roots, $r_+$ and $r_-$, so two solutions; the full motion is a combination of the two, with constants set by how it started.</p>
-      <p><b>What an imaginary rate means.</b> If the root is of a negative number, $r$ is complex: $r = -\tfrac\gamma2 \pm i\omega$. Split the exponential into its two parts:</p>
-      $$e^{rt} = e^{-\gamma t/2}\,e^{\pm i\omega t}$$
-      <p>Recall Euler's formula, $e^{i\omega t} = \cos\omega t + i\sin\omega t$: an imaginary exponent is an oscillation. So the real part of $r$ is a rate of decay, and the imaginary part is an angular frequency.</p>
+      <p><b>What an imaginary rate means.</b> In light damping the quantity under the square root, $\gamma^2/4 - \omega_0^2$, is negative. This part builds up, from the beginning, what $r$ then is and what $e^{rt}$ then does.</p>
+      <p><b>The square root of a negative number.</b> Recall: the imaginary unit $i$ is defined by</p>
+      $$i^2 = -1$$
+      <p>So the square root of a negative number is $i$ times the root of its positive part. For example, $\sqrt{-9} = 3i$, because $(3i)^2 = 9i^2 = -9$.</p>
+      <p><b>Apply it to the root.</b> The quantity under the root is negative, so write it as minus a positive quantity:</p>
+      $$\frac{\gamma^2}4 - \omega_0^2 = -\left(\omega_0^2 - \frac{\gamma^2}4\right)$$
+      <p>Give the root of the positive part a name, $\omega$:</p>
+      $$\omega = \sqrt{\omega_0^2 - \frac{\gamma^2}4}$$
+      <p>Then, as with $\sqrt{-9}$, the square root is $i\omega$, and the two roots of the quadratic are</p>
+      $$r_\pm = -\frac\gamma2 \pm i\omega$$
+      <p>This is a complex number: an ordinary (real) part, $-\gamma/2$, plus an imaginary part, $\pm\omega$.</p>
+      <p><b>Split the exponential.</b> Recall: adding exponents multiplies exponentials, $e^{a+b} = e^a\,e^b$. Multiply $r$ by $t$ to get the exponent:</p>
+      $$r t = -\frac{\gamma t}2 \pm i\omega t$$
+      <p>so the exponential splits into two factors:</p>
+      $$e^{rt} = e^{-\gamma t/2}\;e^{\pm i\omega t}$$
+      <p>The real part of $r$ went into the first factor, the imaginary part into the second. Each factor can now be read on its own.</p>
+      <p><b>The first factor shrinks.</b> $e^{-\gamma t/2}$ is an ordinary exponential with a negative exponent. It starts at $1$ when $t = 0$ and falls toward $0$, more steeply the larger $\gamma$ is. It is what makes the motion die away.</p>
+      <p><b>The second factor goes round a circle.</b> Recall Euler's formula: for any angle $\theta$,</p>
+      $$e^{i\theta} = \cos\theta + i\sin\theta$$
+      <p>Picture a complex number as a point in a plane: real part across, imaginary part up. Then $e^{i\theta}$ is the point at angle $\theta$ on a circle of radius $1$, whose horizontal position is $\cos\theta$ and whose height is $\sin\theta$.</p>
+      <figure class="fig"><svg viewBox="0 0 330 260" role="img" aria-label="Unit circle: the point e to the i theta at angle theta; its horizontal position is cos theta and its height is sin theta."><defs><marker id="eu-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<line x1="30" y1="140" x2="285" y2="140" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2" marker-end="url(#eu-a)"/><line x1="150" y1="250" x2="150" y2="20" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2" marker-end="url(#eu-a)"/><text x="288" y="162" font-size="17" text-anchor="end" fill="currentColor">real</text><text x="158" y="26" font-size="17" fill="currentColor">imaginary</text>
+<circle cx="150" cy="140" r="95" fill="none" stroke="currentColor" stroke-width="2"/>
+<line x1="150" y1="140" x2="211.1" y2="67.2" stroke="currentColor" stroke-width="2"/>
+<line x1="211.1" y1="67.2" x2="211.1" y2="140" stroke="#4a90d9" stroke-dasharray="5 4" stroke-width="2"/>
+<line x1="150" y1="140" x2="211.1" y2="140" stroke="#e0803c" stroke-width="4"/>
+<path d="M182,140 A32,32 0 0 0 170.6,115.5" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="188" y="130" font-size="18" font-style="italic" fill="currentColor">θ</text>
+<circle cx="211.1" cy="67.2" r="6" fill="currentColor"/><text x="221.1" y="59.2" font-size="18" fill="currentColor"><tspan font-style="italic">e</tspan><tspan dy="-8" font-size="13" font-style="italic">iθ</tspan></text>
+<text x="180.5" y="164" font-size="17" text-anchor="middle" fill="#e0803c">cos <tspan font-style="italic">θ</tspan></text><text x="227.1" y="109.6" font-size="17" fill="#4a90d9">sin <tspan font-style="italic">θ</tspan></text>
+<text x="59" y="164" font-size="16" fill="currentColor">−1</text><text x="249" y="160" font-size="16" fill="currentColor">1</text>
+</svg><figcaption>$e^{i\theta}$ is the point at angle $\theta$ on a circle of radius $1$. Its horizontal position (orange) is $\cos\theta$, its height (blue) is $\sin\theta$. As $\theta = \omega t$ grows, the point goes round, and the orange length swings between $1$ and $-1$: an oscillation.</figcaption></figure>
+      <p>With $\theta = \omega t$, the angle grows steadily with time:</p>
+      $$e^{i\omega t} = \cos\omega t + i\sin\omega t$$
+      <p>so the point goes round the circle at $\omega$ radians per second, and its horizontal position, $\cos\omega t$, swings back and forth. An imaginary exponent does not grow or shrink anything; it turns. That is why it describes an oscillation.</p>
+      <details class="deeper"><summary>Why Euler's formula is a circle</summary><p>Differentiate $e^{i\omega t}$ with the usual rule: $\frac{d}{dt}e^{i\omega t} = i\omega\,e^{i\omega t}$. Multiplying a point in the plane by $i$ turns it a quarter turn. So the velocity is always at right angles to the position, and of fixed size $\omega$. Motion whose velocity is always at right angles to the line from the centre is motion round a circle at a steady rate; this is the circle in the fold under step 1 ("The circle"), whose shadow is the oscillation.</p></details>
+      <p><b>Getting back a real motion.</b> The position $x$ of a real mass must be a real number. The two roots give two solutions, one with $+i\omega t$ and one with $-i\omega t$, and any sum of solutions is again a solution. Add the two, using Euler's formula for each:</p>
+      $$\begin{aligned}e^{i\omega t} + e^{-i\omega t} &= (\cos\omega t + i\sin\omega t)\\ &\quad + (\cos\omega t - i\sin\omega t)\end{aligned}$$
+      <p>The sines cancel, because $\sin(-\omega t) = -\sin\omega t$, leaving</p>
+      $$e^{i\omega t} + e^{-i\omega t} = 2\cos\omega t$$
+      <p>So adding the two solutions gives the real motion $e^{-\gamma t/2}\cos\omega t$. Allowing any starting size and starting point gives the general form found below, $A\,e^{-\gamma t/2}\cos(\omega t + \phi)$.</p>
+      <p><b>The result.</b> The two parts of $r$ each have a job:</p>
+      <ul class="mist">
+      <li>the real part of $r$, $-\gamma/2$, is the rate at which the motion decays;</li>
+      <li>the imaginary part of $r$, $\omega$, is the angular frequency at which it oscillates.</li>
+      </ul>
+      <details class="deeper"><summary>Units and form</summary><p>$\omega$ is in s⁻¹ (radians per second), so $\omega t$ is a pure number, an angle in radians, as the argument of a cosine must be. Extremes: with no friction, $\gamma = 0$, the real part of $r$ is $0$, nothing decays, and $\omega = \omega_0$: the pure oscillation of step 2. As friction grows toward $\gamma = 2\omega_0$, $\omega$ shrinks to $0$: the oscillation slows to a stop, which is critical damping.</p></details>
       <p><b>The three cases.</b> The sign of what is under the root, $\gamma^2/4 - \omega_0^2$, decides which kind of motion happens. It compares friction ($\gamma/2$) with the spring's own rate ($\omega_0$).</p>
       <ul class="mist">
       <li><b>Light damping</b>, $\gamma &lt; 2\omega_0$: friction is weak. The root is of a negative number, so it is imaginary. Write $\gamma^2/4 - \omega_0^2 = -(\omega_0^2 - \gamma^2/4)$ and take the root of the positive part:
@@ -1442,7 +1485,7 @@ plt.xlabel("x"); plt.ylabel("f(x)"); plt.legend(); plt.show()</code></pre><p>In 
       <li><b>Critical damping</b>, $\gamma = 2\omega_0$: the root is zero and there is one rate, $r = -\gamma/2$. It returns to equilibrium as fast as possible without overshooting.</li>
       <li><b>Heavy damping</b>, $\gamma &gt; 2\omega_0$: friction is strong. Both roots are real and negative, so the motion is two decaying exponentials with no oscillation: a slow creep back.</li>
       </ul>
-      <p><b>The lightly damped motion.</b> Combining the two roots and keeping the real part gives</p>
+      <p><b>The lightly damped motion.</b> Combining the two roots into a real motion, as just shown, gives</p>
       <div class="wkey">$$x(t) = A\,e^{-\gamma t/2}\cos(\omega t + \phi)$$</div>
       <p>Read it as two factors: $\cos(\omega t + \phi)$ swings back and forth as in step 2, and $A\,e^{-\gamma t/2}$ is its size, which now shrinks with time.</p>
       <p><b>The envelope.</b> Since a cosine stays between $-1$ and $1$, the motion stays between the two curves $+A\,e^{-\gamma t/2}$ and $-A\,e^{-\gamma t/2}$, and touches them at each peak. Those two curves are called the envelope: they wrap around the oscillation like an envelope around a letter, and they shrink, so the swings shrink.</p>
