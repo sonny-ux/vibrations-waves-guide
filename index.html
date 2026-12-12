@@ -1442,6 +1442,9 @@ plt.xlabel("x"); plt.ylabel("f(x)"); plt.legend(); plt.show()</code></pre><p>In 
       <p>Then, as with $\sqrt{-9}$, the square root is $i\omega$, and the two roots of the quadratic are</p>
       $$r_\pm = -\frac\gamma2 \pm i\omega$$
       <p>This is a complex number: an ordinary (real) part, $-\gamma/2$, plus an imaginary part, $\pm\omega$.</p>
+      <p><b>Putting $r$ back into the guess.</b> The $e$ was divided away only to find $r$; it was never dropped from the solution. The solution was always $x = e^{rt}$, and the quadratic only told us which $r$ to put in it. Now that $r$ is known, put it back:</p>
+      $$x = e^{rt} \quad\text{with}\quad r = -\frac\gamma2 \pm i\omega$$
+      <p>The next three paragraphs read what this exponential does.</p>
       <p><b>Split the exponential.</b> Recall: adding exponents multiplies exponentials, $e^{a+b} = e^a\,e^b$. Multiply $r$ by $t$ to get the exponent:</p>
       $$r t = -\frac{\gamma t}2 \pm i\omega t$$
       <p>so the exponential splits into two factors:</p>
