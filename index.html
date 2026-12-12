@@ -1336,7 +1336,11 @@ plt.xlabel("x"); plt.ylabel("f(x)"); plt.legend(); plt.show()</code></pre><p>In 
     <div class="block"><div class="block-label">From the ground up</div>
       <p><b>1. The restoring force.</b> A spring of stiffness $k$ stretched by $x$ pulls back with $F = -kx$ (Hooke's law). Newton's second law, $F = m\ddot x$, applied to a mass $m$ on it gives $m\ddot x = -kx$. Divide both sides by $m$:</p>
       $$\ddot x + \omega_0^2x = 0,\qquad \omega_0^2 = \frac km$$
-      <p>$\omega_0$ is the natural angular frequency, in radians per second. $k/m$ is not a speed: it is a rate squared, in $1/\text{s}^2$. A stiffer spring makes the mass go back and forth more often; a heavier mass, less often.</p>
+      <p><b>What an angular frequency is.</b> A motion that repeats can be described by an angle that turns at a steady rate. Picture a point going round a circle at constant speed: its shadow on a diameter moves back and forth exactly like the mass on the spring. One full back-and-forth of the shadow is one full turn of the point, $2\pi$ radians. The <a class="xref" href="#c-angfreq">angular frequency</a> $\omega$ is how many radians that angle turns through each second. It sits inside the cosine as the angle $\omega t$, which is called the phase:</p>
+      $$x = A\cos(\omega t)$$
+      <p>Since one cycle is $2\pi$ radians, $\omega$ connects to the two quantities you can time with a clock: the period $T$ (seconds per cycle) and the ordinary frequency $f$ (cycles per second, hertz):</p>
+      $$\omega = 2\pi f = \frac{2\pi}{T}$$
+      <p>$\omega_0$ is the <b>natural</b> angular frequency: the one the system picks for itself when left alone, set by its own properties (here $k$ and $m$) rather than by an outside drive (unit 2). Like any angular frequency it is measured in radians per second. $k/m$ is not a speed: it is a rate squared, in $1/\text{s}^2$. A stiffer spring makes the mass go back and forth more often; a heavier mass, less often.</p>
       <details class="deeper"><summary>Why $k/m$ is a frequency squared, not a speed</summary>
       <p><b>Units.</b> $k$ is in $\text{N}/\text{m} = \text{kg}/\text{s}^2$. Divide by $m$ (kg) and the kilograms cancel: $k/m$ is in $1/\text{s}^2$, the square of a "per second". No metres, so no speed.</p>
       <p><b>Meaning.</b> $k/m$ is the acceleration per metre of displacement: how hard the mass is pulled back, per unit mass, for each metre out of place.</p>
