@@ -1540,6 +1540,13 @@ plt.xlabel("x"); plt.ylabel("f(x)"); plt.legend(); plt.show()</code></pre><p>In 
       <h4 class="wsh">2. What happens after a while</h4>
       <p>The free motion from unit 1 dies away. What is left is the <i>steady state</i>: the mass moves at the <i>drive's</i> frequency, not its own, lagging behind the push by an angle $\delta$:</p>
       $$x_p = A(\omega_d)\cos(\omega_dt - \delta)$$
+      <p><b>What the lag means.</b> The push, $F_0\cos\omega_dt$, is strongest at $t = 0$. The mass reaches its farthest point when its cosine peaks, that is when its angle is zero:</p>
+      $$\omega_dt - \delta = 0$$
+      <p>Add $\delta$ to both sides, then divide both sides by $\omega_d$:</p>
+      $$t = \frac{\delta}{\omega_d}$$
+      <p>So the mass arrives at its peak a time $\delta/\omega_d$ after the push peaks, every cycle. The angle $\delta$ is that delay measured as a part of a cycle: $\delta = \pi/2$ is a quarter cycle late, $\delta = \pi$ is half a cycle, exactly opposite the push.</p>
+      <p>It lags because the mass cannot follow at once: its inertia resists changes in motion, and friction slows it. How late it falls depends on how fast the drive is; the three stages are below.</p>
+      <details class="deeper"><summary>Units and form</summary><p>$\omega_dt$ is a pure number (s⁻¹ times s), an angle, so $\delta$ subtracted from it must be an angle too, in radians. Dividing an angle by a rate in radians per second gives seconds, so $\delta/\omega_d$ is a time, as a delay should be. Extremes: $\delta = 0$, the mass moves in step with the push; $\delta = \pi$, it is always at the opposite end.</p></details>
       <h4 class="wsh">3. Its amplitude</h4>
       <p>Substituting $x_p$ into the equation and matching the cosine and sine parts gives</p>
       <div class="wkey">$$\begin{gathered}A(\omega_d) = \frac{F_0/m}{\sqrt{(\omega_0^2 - \omega_d^2)^2 + \gamma^2\omega_d^2}}\\[6pt] \tan\delta = \frac{\gamma\omega_d}{\omega_0^2 - \omega_d^2}\end{gathered}$$</div>
