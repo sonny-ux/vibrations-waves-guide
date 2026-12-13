@@ -512,6 +512,10 @@ details.deeper[open] { padding-bottom: 10px; }
 .lsx-num{display:flex;align-items:center;gap:10px;margin-top:16px}
 .lsx-num input{flex:1;min-width:0;font:inherit;font-size:20px;padding:10px 12px;border-radius:10px;border:1px solid var(--border2);background:var(--bg);color:var(--text)}
 .lsx-num span{font-size:17px;color:var(--text2)}
+.lsx-val{font-size:14px;color:var(--text2);min-height:1.4em;margin:6px 2px 0}
+.lsx-kp{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.lsx-kp button{font:inherit;font-size:19px;padding:9px 0;border-radius:9px;border:1px solid var(--border2);background:var(--bg);color:var(--text);cursor:pointer}
+.lsx-kbd{margin-top:8px;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:0}
 .lsx-multi{margin-top:16px}
 .lsx-multi button{min-width:48px;font-size:18px}
 .lsx-multi button.ok{box-shadow:inset 0 0 0 2px #16a34a}
@@ -7552,7 +7556,7 @@ var FCXCTX = {"P1": "Two equal masses $m$ sit between two walls, joined by three
   }
   function chips(list,key){ return '<div class="fcx-chips">'+list.map(function(x){ return '<button type="button" data-k="'+key+'" data-v="'+x[0]+'"'+(pref[key].indexOf(x[0])>=0?' class="on"':'')+'>'+x[1]+'</button>'; }).join('')+'<button type="button" class="fcx-small" data-all="'+key+'">All</button><button type="button" class="fcx-small" data-none="'+key+'">None</button></div>'; }
   function count(){ return pool().length; }
-  function drawSet(){ var lst=(window.LSXSTATE?LSXSTATE():{pos:{}}); var ver=(window.lsxVer?lsxVer():'desk'); setEl.innerHTML='<h5>Card tutorials: build each exam problem, card by card</h5><div class="lsx-ver"><button type="button" data-ver="go"'+(ver==='go'?' class="on"':'')+'><b>On the go</b><small>phone, no paper</small></button><button type="button" data-ver="desk"'+(ver==='desk'?' class="on"':'')+'><b>At the desk</b><small>paper and calculator</small></button></div><p class="lsx-vnote">'+(ver==='go'?'Every card can be done in your head: choose, type a number, order, slide, or build an answer from pieces.':'Adds cards where you draw the set-up or work the algebra on paper.')+' Both versions share one progress record.</p><div class="lsx-list">'+LSORDER.map(function(t,k){ var x=EXTY.filter(function(z){return z[0]===t;})[0], Ls=LSX[t], p=(lst.pos||{})[ver+t]||0, tot=(window.lsxTot?lsxTot(t):Ls.steps.length*2+1); return '<button type="button" data-tut="'+t+'"><b>'+(k+1)+'. Problem '+t+': '+x[1]+'</b><small>'+Ls.units+' · '+Ls.steps.length+' steps'+(k===0?' · start here (unit 3 of the Final tab)':'')+(p>0&&p<tot?' · <span class="lsx-res">continue where you left off</span>':(p>=tot?' · done':''))+'</small><span class="lsx-strip">'+lsxLevels(t).map(function(v){ return '<i style="background:'+lsxCol(v)+'"></i>'; }).join('')+'</span></button>'; }).join('')+'<button type="button" class="lsx-progbtn" data-prog="1">Your progress: what you know, part by part</button></div><h5 style="margin-top:22px">Shuffled cards</h5><h5>Kinds of card</h5>'+chips(TYPES,'t')+'<h5>Exam problem type (the seven of the practice final)</h5>'+chips(EXTY,'y')+'<button type="button" class="fcx-go" id="fcxGo">Start · '+count()+' cards, shuffled</button>'; }
+  function drawSet(){ var lst=(window.LSXSTATE?LSXSTATE():{pos:{}}); var ver=(window.lsxVer?lsxVer():'desk'); setEl.innerHTML='<h5>Card tutorials: build each exam problem, card by card</h5><div class="lsx-ver"><button type="button" data-ver="go"'+(ver==='go'?' class="on"':'')+'><b>On the go</b><small>phone, no paper</small></button><button type="button" data-ver="desk"'+(ver==='desk'?' class="on"':'')+'><b>At the desk</b><small>paper and calculator</small></button></div><p class="lsx-vnote">'+(ver==='go'?'Every card can be done in your head: choose, type a number, order, slide, or build an answer from pieces.':'Adds cards where you draw the set-up or work the algebra on paper. Number answers can be typed exactly (roots, π, fractions), so no calculator is needed.')+' Both versions share one progress record.</p><div class="lsx-list">'+LSORDER.map(function(t,k){ var x=EXTY.filter(function(z){return z[0]===t;})[0], Ls=LSX[t], p=(lst.pos||{})[ver+t]||0, tot=(window.lsxTot?lsxTot(t):Ls.steps.length*2+1); return '<button type="button" data-tut="'+t+'"><b>'+(k+1)+'. Problem '+t+': '+x[1]+'</b><small>'+Ls.units+' · '+Ls.steps.length+' steps'+(k===0?' · start here (unit 3 of the Final tab)':'')+(p>0&&p<tot?' · <span class="lsx-res">continue where you left off</span>':(p>=tot?' · done':''))+'</small><span class="lsx-strip">'+lsxLevels(t).map(function(v){ return '<i style="background:'+lsxCol(v)+'"></i>'; }).join('')+'</span></button>'; }).join('')+'<button type="button" class="lsx-progbtn" data-prog="1">Your progress: what you know, part by part</button></div><h5 style="margin-top:22px">Shuffled cards</h5><h5>Kinds of card</h5>'+chips(TYPES,'t')+'<h5>Exam problem type (the seven of the practice final)</h5>'+chips(EXTY,'y')+'<button type="button" class="fcx-go" id="fcxGo">Start · '+count()+' cards, shuffled</button>'; }
   function openSet(on){ setEl.hidden=!on; card.hidden=on; btns.hidden=on; document.getElementById('fcxSetBtn').textContent=on?'Back':'Choose'; if(on) drawSet(); }
   setEl.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
     if(b.getAttribute('data-ver')){ lsxSetVer(b.getAttribute('data-ver')); drawSet(); return; }
@@ -7667,6 +7671,25 @@ var LSORDER = ['1','3','4','2','5','6','7'];
     s.addEventListener('input',upd); upd();
     return function(){ var r=+s.value; if(Math.abs(r-1/3)<0.012) return [true,'']; return [false,r>1/3?'The dark directions of each slit are still inside order 3: make the slits narrower.':'The slits are too narrow: the first dark direction has moved outside order 3.']; };
   };
+  // ---------- exact-number entry (12/13/26): roots, π, powers, fractions, without a calculator
+  function esc0(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function fmt(v){ var a=Math.abs(v); return (a!==0&&(a<1e-3||a>=1e6))?v.toPrecision(4):String(+v.toPrecision(4)); }
+  window.lsxEval=function(src){ var t=String(src||'').toLowerCase().replace(/\s+/g,'').replace(/,/g,'.').replace(/[−–]/g,'-').replace(/[×·*]/g,'*').replace(/÷/g,'/').replace(/sqrt/g,'√').replace(/pi/g,'π').replace(/\*\*/g,'^'); if(!t) return null;
+    var p=0; function peek(){ return t[p]; }
+    function num(){ var m=/^\d*\.?\d+(e-?\d+)?|^\d+\./.exec(t.slice(p)); if(!m) return null; p+=m[0].length; return parseFloat(m[0]); }
+    function starts(){ var c=peek(); return c!==undefined&&(/[\d.π√(]/.test(c)); }
+    function primary(){ var c=peek(); if(c==='('){ p++; var v=expr(); if(peek()!==')') throw 0; p++; return v; } if(c==='π'){ p++; return Math.PI; } if(c==='√'){ p++; var a=power(); if(a<0) throw 0; return Math.sqrt(a); } var n=num(); if(n===null) throw 0; return n; }
+    function power(){ var b=primary(); if(peek()==='^'){ p++; var e=unary(); return Math.pow(b,e); } return b; }
+    function unary(){ if(peek()==='-'){ p++; return -unary(); } if(peek()==='+'){ p++; return unary(); } return power(); }
+    function term(){ var v=unary(); for(;;){ var c=peek(); if(c==='*'){ p++; v*=unary(); } else if(c==='/'){ p++; v/=unary(); } else if(starts()){ v*=power(); } else return v; } }
+    function expr(){ var v=term(); for(;;){ var c=peek(); if(c==='+'){ p++; v+=term(); } else if(c==='-'){ p++; v-=term(); } else return v; } }
+    try{ var v=expr(); return p===t.length&&isFinite(v)?v:null; }catch(e){ return null; } };
+  function numShow(){ var inp=document.getElementById('lsxIn'), o=document.getElementById('lsxVal'); if(!inp||!o) return; var x=inp.value.trim(); if(!x){ o.textContent='Exact answers are fine: roots, π, fractions. No calculator needed.'; return; } var v=lsxEval(x); o.textContent=v===null?'…':(/^[\d.\-−]+$/.test(x)?'':'= '+fmt(v)); }
+  document.addEventListener('input',function(e){ if(e.target&&e.target.id==='lsxIn') numShow(); });
+  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-kp]'), inp=document.getElementById('lsxIn'); if(e.target.id==='lsxKbd'&&inp){ inp.setAttribute('inputmode','text'); inp.blur(); inp.focus(); e.target.hidden=true; return; } if(!b||!inp||inp.disabled) return; e.stopPropagation(); var k=b.getAttribute('data-kp'), st0=inp.selectionStart==null?inp.value.length:inp.selectionStart, en=inp.selectionEnd==null?st0:inp.selectionEnd;
+    if(k==='⌫'){ if(st0===en&&st0>0) st0--; inp.value=inp.value.slice(0,st0)+inp.value.slice(en); inp.setSelectionRange(st0,st0); }
+    else { var ins=k==='√'?'√(':k; inp.value=inp.value.slice(0,st0)+ins+inp.value.slice(en); inp.setSelectionRange(st0+ins.length,st0+ins.length); }
+    numShow(); },true);
   // ---------- test modes
   function feedback(ok,note){ var s=LSX[T].steps[seq[i].j]; answered=true;
     if(ok===false && again.indexOf(seq[i].j)<0) again.push(seq[i].j);
@@ -7679,7 +7702,8 @@ var LSORDER = ['1','3','4','2','5','6','7'];
     knob=null; R.hidden=false;
     if(s.m==='flip'||s.m==='paper'||s.m==='draw'){ body.innerHTML=h+(s.m==='paper'?'<div class="lsx-paper">Work it out on paper (calculator allowed), then tap Show answer.</div>':s.m==='draw'?'<div class="lsx-paper">'+(s.opt?'Picture it in your head, or sketch it if that helps, then tap Show answer.':'Draw it on paper, then tap Show answer.'+(s.why?' '+s.why:''))+'</div>':''); hint.hidden=s.m!=='flip'; R.textContent='Show answer'; return; }
     if(s.m==='mc'){ var idx=shuffle([0,1,2,3]); body.innerHTML=h+'<div class="qzx-opts lsx-opts">'+idx.map(function(j){ return '<button type="button" data-j="'+j+'">'+s.ch[j]+'</button>'; }).join('')+'</div>'; R.textContent='Show answer'; return; }
-    if(s.m==='num'){ body.innerHTML=h+'<div class="lsx-num"><input type="text" inputmode="decimal" id="lsxIn" placeholder="your answer" autocomplete="off"><span>'+(s.unit||'')+'</span></div>'; R.textContent='Check'; return; }
+    if(s.m==='num'){ var K=['7','8','9','√','π','4','5','6','(',')','1','2','3','^','/','0','.','−','+','⌫'];
+      body.innerHTML=h+'<div class="lsx-num"><input type="text" inputmode="none" id="lsxIn" placeholder="e.g. 10√3, 2π/3, 0.04" autocomplete="off" autocapitalize="off" spellcheck="false"><span>'+(s.unit||'')+'</span></div><div class="lsx-val" id="lsxVal">Exact answers are fine: roots, π, fractions. No calculator needed.</div><div class="lsx-kp">'+K.map(function(k){ return '<button type="button" data-kp="'+k+'">'+k+'</button>'; }).join('')+'</div><button type="button" class="lsx-kbd" id="lsxKbd">Use the phone keyboard instead</button>'; R.textContent='Check'; return; }
     if(s.m==='multi'){ body.innerHTML=h+'<div class="fcx-chips lsx-multi">'+s.opts.map(function(o){ return '<button type="button" data-v="'+o+'">'+o+'</button>'; }).join('')+'</div>'; R.textContent='Check'; return; }
     if(s.m==='order'){ var ix=shuffle(s.items.map(function(_,j){return j;})); body.innerHTML=h+'<div class="qzx-opts lsx-ord">'+ix.map(function(j){ return '<button type="button" data-j="'+j+'"><span class="lsx-o"></span>'+s.items[j]+'</button>'; }).join('')+'</div>'; R.textContent='Show answer'; st.ord=[]; return; }
     if(s.m==='build'){ var tl=s.sol.concat(s.dec||[]), ix=shuffle(tl.map(function(_,j){return j;})); body.innerHTML=h+'<div class="lsx-bline"><span class="lsx-bph">Tap the pieces below, in order, to build your answer.</span></div><div class="lsx-btray">'+ix.map(function(j){ return '<button type="button" class="lsx-tile" data-t="'+j+'">'+tl[j]+'</button>'; }).join('')+'</div><div class="lsx-bnote">Some pieces are not used. Tap a placed piece to take it back.</div>'; render(body); R.textContent='Show answer'; return; }
@@ -7694,8 +7718,8 @@ var LSORDER = ['1','3','4','2','5','6','7'];
         feedback(ok, ok?'':'The right order:<ol>'+s.items.map(function(t){ return '<li>'+t+'</li>'; }).join('')+'</ol>'); } }
   });
   function check(){ var s=LSX[T].steps[seq[i].j];
-    if(s.m==='num'){ var inp=document.getElementById('lsxIn'), v=parseFloat((inp.value||'').replace(',','.').replace('−','-')); if(isNaN(v)){ inp.focus(); return; }
-      var ok=Math.abs(v-s.val)<=Math.max(Math.abs(s.val)*s.tol,1e-9); inp.disabled=true; inp.style.borderColor=ok?'#3fae5a':'#e05252'; feedback(ok, ok?'':'You entered '+v+'.'); return; }
+    if(s.m==='num'){ var inp=document.getElementById('lsxIn'), v=lsxEval(inp.value); if(v===null||isNaN(v)){ document.getElementById('lsxVal').textContent='Not a number yet: check the brackets.'; return; }
+      var ok=Math.abs(v-s.val)<=Math.max(Math.abs(s.val)*s.tol,1e-9); inp.disabled=true; inp.style.borderColor=ok?'#3fae5a':'#e05252'; feedback(ok, ok?'':'You entered '+esc0(inp.value)+(/^[\d.\-−]+$/.test(inp.value.trim())?'':', which is '+fmt(v))+'.'); return; }
     if(s.m==='multi'){ var on=[].map.call(body.querySelectorAll('.lsx-multi button.on'),function(x){return x.getAttribute('data-v');}); var ok=on.length===s.ok.length&&s.ok.every(function(v){ return on.indexOf(v)>=0; });
       body.querySelectorAll('.lsx-multi button').forEach(function(x){ x.disabled=true; var v=x.getAttribute('data-v'); if(s.ok.indexOf(v)>=0) x.classList.add('ok'); else if(x.classList.contains('on')) x.classList.add('bad'); });
       feedback(ok, ok?'':'The zeros are $n = '+s.ok.join(', ')+'$.'); return; }
