@@ -1541,8 +1541,10 @@ plt.xlabel("x"); plt.ylabel("f(x)"); plt.legend(); plt.show()</code></pre><p>In 
       <p><b>The motion has two parts.</b> The full motion is a sum:</p>
       $$x = x_h + x_p$$
       <ul class="mist">
-      <li>$x_h$ is the <i>free motion</i> of unit 1: how the oscillator would move with no drive, the solution of the equation with $0$ on the right. ($h$ stands for "homogeneous", the name for that equation with $0$ on the right.)</li>
-      <li>$x_p$ is the <i>driven motion</i>: one motion that the push itself produces, a single solution of the full equation with the drive on the right. ($p$ stands for "particular": one particular solution.)</li>
+      <li>$x_h$ is the <i>free motion</i> of unit 1: how the oscillator would move with no drive. It solves the damped equation of unit 1, which is the equation above with the drive term replaced by $0$:
+      $$\ddot x + \gamma\dot x + \omega_0^2x = 0$$
+      An equation like this, with $0$ on the right side, is called <i>homogeneous</i>; that is what the $h$ stands for.</li>
+      <li>$x_p$ is the <i>driven motion</i>: one motion that the push itself produces, a single solution of the full equation of step 1, the one with $\frac{F_0}m\cos\omega_dt$ on the right. ($p$ stands for "particular": one particular solution.)</li>
       </ul>
       <p>The sum works because the left side of the equation treats each part separately. Put $x_h$ in and the left side gives $0$; put $x_p$ in and it gives the drive term; put in their sum and it gives $0$ plus the drive term, which is the full equation.</p>
       <p><b>After a while.</b> The free motion $x_h$ decays as $e^{-\gamma t/2}$ (unit 1), so it dies away. What is left is $x_p$ alone, the <i>steady state</i>: the mass moves at the <i>drive's</i> frequency, not its own, lagging behind the push by an angle $\delta$:</p>
