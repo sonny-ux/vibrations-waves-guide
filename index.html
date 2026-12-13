@@ -1536,6 +1536,12 @@ plt.xlabel("x"); plt.ylabel("f(x)"); plt.legend(); plt.show()</code></pre><p>In 
       <h4 class="wsh">1. The equation</h4>
       <p>Add an outside force $F_0\cos\omega_dt$ to the damped oscillator and divide by $m$:</p>
       $$\ddot x + \gamma\dot x + \omega_0^2x = \frac{F_0}m\cos\omega_dt$$
+      <p>The new symbols:</p>
+      <ul class="mist">
+      <li>$F_0$: the strength of the push, its largest value (newtons).</li>
+      <li>$\omega_d$: the <i>drive frequency</i>, how fast the push repeats, in radians per second ($d$ for "drive"). It is set by whatever does the pushing, a hand or a motor, and can be anything we choose.</li>
+      </ul>
+      <p>Do not confuse $\omega_d$ with $\omega_0$. The <i>natural frequency</i> $\omega_0 = \sqrt{k/m}$ belongs to the oscillator: it is how fast the system swings when left alone, fixed by its spring and mass. The drive frequency belongs to the pusher. Most of this unit is about what happens as $\omega_d$ is moved toward or away from $\omega_0$.</p>
       <details class="deeper"><summary>Why this form and these units</summary>$$\ddot x + \gamma\dot x + \omega_0^2x = \frac{F_0}m\cos\omega_dt$$<ul class="mist"><li>The right side is force over mass, an acceleration in $\text{m}/\text{s}^2$, the same as every term on the left. The drive enters as "the acceleration the push alone would give".</li></ul></details>
       <h4 class="wsh">2. What happens after a while</h4>
       <p><b>The motion has two parts.</b> The full motion is a sum:</p>
