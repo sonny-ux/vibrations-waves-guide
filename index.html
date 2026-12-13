@@ -763,6 +763,22 @@ a.eqres .eqn { display: block; font-size: .85em; color: var(--muted); margin-top
 .fcfoot { text-align: right; } .fcfoot button { border: none; background: none; color: var(--muted); font-size: .8em; cursor: pointer; text-decoration: underline; }
 .fcfrom .block { margin-top: 8px; }
 .fsheet.pred { border-style: dashed; }
+.rsx-sec{border:1px solid var(--border);border-radius:10px;margin:10px 0;background:var(--card2);overflow:hidden}
+.rsx-sec>summary{cursor:pointer;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;list-style:none}
+.rsx-sec>summary::-webkit-details-marker{display:none}
+.rsx-sec>summary::before{content:'▸';color:var(--accent);margin-right:2px;transition:transform .15s}
+.rsx-sec[open]>summary::before{transform:rotate(90deg)}
+.rsx-t{font-weight:700;font-size:1.05rem;color:var(--text)}
+.rsx-w{font-size:.85rem;color:var(--muted)}
+.rsx-r{padding:8px 14px 4px;border-top:1px solid var(--border)}
+.rsx-l{font-size:.9rem;font-weight:600;color:var(--text2)}
+.rsx-rows ul{margin:8px 14px 12px}
+.rss{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;padding:1px 6px;border-radius:6px;margin-left:4px;vertical-align:1px;border:1px solid currentColor}
+.rss.m1{color:#4a90d9}.rss.m2{color:#2e9d6a}.rss.nw{color:#e0803c}.rss.pf{color:#a26bd6}.rss.lec{color:var(--muted)}
+.rsx-key .rss{margin:0 4px 0 10px}.rsx-key .rss:first-child{margin-left:0}
+.rsx-all{padding:8px 14px;border-radius:10px;border:1px solid var(--border2);background:var(--card);color:var(--text);font:inherit;cursor:pointer}
+@media print{.rsx-sec{break-inside:avoid}}
+
 .wunit ol, .wunit ul, .fsheet ul { padding-left: 1.3em; } .wunit li { margin-bottom: .4em; }
 .fsheet .katex-display, .wunit .katex-display, .fcback .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 </style>
@@ -2352,7 +2368,116 @@ $$P = \frac2a\int_{a/2}^{3a/4}\sin^2\frac{\pi x}a\,dx = \frac14 + \frac1{2\pi} \
   </div>
 </div>
 <div class="sec-title" id="fin-sheet">Formula sheet</div>
-<div class="intro">The two sheets you were given, copied as printed (their notation: $\omega_o$ for the natural frequency, $\omega_d$ for the drive). The final's sheet will most likely be some combination of these plus the newer material; the third card is a prediction of what that adds, marked as a prediction. Anything not on a sheet is flagged in the flash cards so you know what must be memorized.</div>
+<div class="intro">First, the <b>reference sheet for the final</b>: both midterm sheets and the newer material combined, by topic, each topic opening on its own. After it, the two sheets you were given, copied as printed (their notation: $\omega_o$ for the natural frequency, $\omega_d$ for the drive). The final's sheet will most likely be some combination of these plus the newer material; the third card is a prediction of what that adds, marked as a prediction. Anything not on a sheet is flagged in the flash cards so you know what must be memorized.</div>
+
+<div class="eqcard concept fsheet rsx" id="fs-final">
+  <div class="eqhdr" onclick="toggle(this)">
+    <span class="eqnum">final</span>
+    <div class="eqmain"><div class="mtitle">Reference sheet for the final</div><div class="eqname">Both midterm sheets combined with the newer material, by topic. Each topic opens on its own.</div></div>
+    <span class="eqarrow">▸</span>
+  </div>
+  <div class="eqbody">
+    <div class="block"><div class="block-label">How to read it</div>
+      <p>A sheet in the style of the two midterm sheets, built from them and from what you noted about the final. It is a guess at what is reasonable to have in front of you, not the official sheet. Each formula has a label and a tag for where it comes from:</p>
+      <ul class="rsx-key" style="list-style:none;padding-left:0"><li><span class="rss m1">M1</span> on the Midterm 1 sheet</li><li><span class="rss m2">M2</span> on the Midterm 2 sheet</li><li><span class="rss nw">new</span> newer material, not on a midterm sheet</li><li><span class="rss pf">PF</span> printed as a hint on the practice final</li><li><span class="rss lec">lecture</span> from the lectures only</li></ul>
+      <p><button type="button" class="rsx-all" onclick="rsxAll(this)">Open all topics</button></p>
+    </div>
+    <div class="block"><div class="block-label">About the final (from your notes)</div><ul>
+      <li>Six or seven questions; more on waves than oscillators, more on the material after Midterm 2.</li>
+      <li>Certain: a Fourier problem, a quantum problem, interference and diffraction. Three or four in the style of Midterm 2.</li>
+      <li>The practice final has one problem of each type: coupled oscillators (1), Fourier (2), reading a wave (3), joined strings (4), slits (5), dispersion (6), particle in a box (7).</li></ul></div>
+
+
+    <details class="rsx-sec"><summary><span class="rsx-t">Oscillators</span><span class="rsx-w">Unit 1 · Problem 1</span></summary><div class="rsx-rows">
+      <div class="rsx-r"><div class="rsx-l">Simple harmonic oscillator <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$\begin{gathered}\ddot x + \omega_0^2x = 0\\[4pt] \omega_0^2 = \frac km\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Pendulum, small angle ($\sin\theta \approx \theta$) <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$\omega_0^2 = \frac g\ell$$</div>
+      <div class="rsx-r"><div class="rsx-l">Damped oscillator <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$\begin{gathered}\ddot x + \gamma\dot x + \omega_0^2x = 0\\[4pt] \gamma = \frac bm\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Circuits: the same equations with <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$m \to L,\quad b \to R,\quad k \to \frac1C$$</div>
+      <div class="rsx-r"><div class="rsx-l">Characteristic roots (try $x = e^{rt}$) <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$r_\pm = -\frac\gamma2 \pm \sqrt{\frac{\gamma^2}4 - \omega_0^2}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Damped frequency <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$\omega = \sqrt{\omega_0^2 - \frac{\gamma^2}4}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Underdamped ($\gamma < 2\omega_0$) <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$x = e^{-\gamma t/2}[A\cos\omega t + B\sin\omega t]$$</div>
+      <div class="rsx-r"><div class="rsx-l">Critical ($\gamma = 2\omega_0$) and overdamped ($\gamma > 2\omega_0$) <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$\begin{gathered}x = (A + Bt)e^{-\gamma t/2}\\ x = Ae^{r_+t} + Be^{r_-t}\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Decay of amplitude and energy <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$\begin{gathered}A(t) \propto e^{-\gamma t/2}\\[4pt] E(t) = E_0e^{-\gamma t}\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Quality factor and energy decay time <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$\begin{gathered}Q = \frac{\omega_0}\gamma\\[4pt] \tau_E = \frac1\gamma = \frac Q{\omega_0}\end{gathered}$$</div>
+    </div></details>
+    <details class="rsx-sec"><summary><span class="rsx-t">Forced oscillator</span><span class="rsx-w">Unit 2 · Problem 1</span></summary><div class="rsx-rows">
+      <div class="rsx-r"><div class="rsx-l">Equation <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$\ddot x + \gamma\dot x + \omega_0^2x = \frac{F_0}m\cos\omega_dt$$</div>
+      <div class="rsx-r"><div class="rsx-l">Steady state <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$x_p = A(\omega_d)\cos(\omega_dt - \delta)$$</div>
+      <div class="rsx-r"><div class="rsx-l">Amplitude <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$A(\omega_d) = \frac{F_0/m}{\sqrt{(\omega_0^2 - \omega_d^2)^2 + \gamma^2\omega_d^2}}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Phase lag <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$\begin{gathered}\tan\delta = \frac{\gamma\omega_d}{\omega_0^2 - \omega_d^2}\\[4pt] 0 \le \delta \le \pi\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Lag below, at and above resonance <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$\begin{gathered}\delta < \tfrac\pi2\\[4pt] \delta = \tfrac\pi2\\[4pt] \delta > \tfrac\pi2\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Frequency of largest amplitude <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$\omega_{\max} = \sqrt{\omega_0^2 - \frac{\gamma^2}2}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Moving support of amplitude $a$ <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$F_0 = ka = m\omega_0^2a$$</div>
+      <div class="rsx-r"><div class="rsx-l">Width of the power resonance <span class="rss lec" title="From the lectures, not on a sheet">lecture</span></div>$$\begin{gathered}\Delta\omega \approx \gamma\\[4pt] Q \approx \frac{\omega_0}{\Delta\omega}\end{gathered}$$</div>
+    </div></details>
+    <details class="rsx-sec"><summary><span class="rsx-t">Coupled oscillators</span><span class="rsx-w">Unit 3 · Problem 1</span></summary><div class="rsx-rows">
+      <div class="rsx-r"><div class="rsx-l">Each normal coordinate <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$\begin{gathered}\ddot q_i + \omega_i^2q_i = 0\\[4pt] q_i = C_i\cos(\omega_it + \phi_i)\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Normal-mode ansatz <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$x_j = A_j\cos(\omega t + \phi)$$</div>
+      <div class="rsx-r"><div class="rsx-l">Eigenvalue equation (three or more masses) <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$\begin{gathered}\mathbf A\mathbf v = \omega^2\mathbf v\\[4pt] \det(\mathbf A - \omega^2\mathbf I) = 0\end{gathered}$$</div>
+    </div></details>
+    <details class="rsx-sec"><summary><span class="rsx-t">Travelling waves</span><span class="rsx-w">Unit 4 · Problems 3 and 4</span></summary><div class="rsx-rows">
+      <div class="rsx-r"><div class="rsx-l">Wave equation and speed on a string <span class="rss m2" title="Midterm 2 sheet">M2</span></div>$$\begin{gathered}\frac{\partial^2y}{\partial t^2} = v^2\frac{\partial^2y}{\partial x^2}\\[4pt] v = \sqrt{\frac T\mu}\\[4pt] \mu = \frac{dm}{dx}\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Sinusoidal wave ($-$: toward $+x$; $+$: toward $-x$) <span class="rss m2" title="Midterm 2 sheet">M2</span></div>$$y = A\cos(kx \mp \omega t + \phi)$$</div>
+      <div class="rsx-r"><div class="rsx-l">Wavenumber, frequency, speed <span class="rss m2" title="Midterm 2 sheet">M2</span></div>$$\begin{gathered}k = \frac{2\pi}\lambda\\[4pt] \omega = 2\pi f = \frac{2\pi}{T_p}\\[4pt] v = \frac\omega k = f\lambda\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Energy per unit length <span class="rss m2" title="Midterm 2 sheet">M2</span></div>$$\begin{gathered}u_{KE} = \tfrac12\mu\Big(\frac{\partial y}{\partial t}\Big)^2\\[4pt] u_{PE} = \tfrac12T\Big(\frac{\partial y}{\partial x}\Big)^2\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Average power <span class="rss m2" title="Midterm 2 sheet">M2</span></div>$$\langle P\rangle = \tfrac12\mu v\omega^2A^2$$</div>
+      <div class="rsx-r"><div class="rsx-l">Energy in one wavelength <span class="rss m2" title="Midterm 2 sheet">M2</span></div>$$E_{\text{total}} = \tfrac12\mu\omega^2A^2\lambda$$</div>
+    </div></details>
+    <details class="rsx-sec"><summary><span class="rsx-t">Two strings joined</span><span class="rsx-w">Unit 5 · Problem 4</span></summary><div class="rsx-rows">
+      <div class="rsx-r"><div class="rsx-l">Conditions at the joint <span class="rss m2" title="Midterm 2 sheet">M2</span></div>$$\begin{gathered}y(0^-) = y(0^+)\\[4pt] \frac{\partial y}{\partial x}(0^-) = \frac{\partial y}{\partial x}(0^+)\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Incident, reflected, transmitted <span class="rss m2" title="Midterm 2 sheet">M2</span></div>$$\begin{gathered}A_1\cos(\omega t - k_1x)\\ B_1\cos(\omega t + k_1x)\\ A_2\cos(\omega t - k_2x)\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Amplitude coefficients <span class="rss m2" title="Midterm 2 sheet">M2</span></div>$$\begin{gathered}r = \frac{B_1}{A_1}\\[4pt] t = \frac{A_2}{A_1}\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Power fractions <span class="rss m2" title="Midterm 2 sheet">M2</span></div>$$\begin{gathered}\mathcal R = \frac{P_r}{P_i}\\[4pt] \mathcal T = \frac{P_t}{P_i}\end{gathered}$$</div>
+    </div></details>
+    <details class="rsx-sec"><summary><span class="rsx-t">Standing waves</span><span class="rsx-w">Unit 6 · Problem 2</span></summary><div class="rsx-rows">
+      <div class="rsx-r"><div class="rsx-l">Ends fixed <span class="rss m2" title="Midterm 2 sheet">M2</span></div>$$y(0,t) = y(L,t) = 0$$</div>
+      <div class="rsx-r"><div class="rsx-l">Modes <span class="rss m2" title="Midterm 2 sheet">M2</span></div>$$\begin{gathered}y_n = A_n\sin\frac{n\pi x}L\cos\omega_nt\\[4pt] n = 1, 2, 3, \dots\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Wavenumbers and wavelengths <span class="rss m2" title="Midterm 2 sheet">M2</span></div>$$\begin{gathered}k_n = \frac{n\pi}L\\[4pt] \lambda_n = \frac{2L}n\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Frequencies <span class="rss m2" title="Midterm 2 sheet">M2</span></div>$$\begin{gathered}\omega_n = vk_n = \frac{n\pi v}L\\[4pt] f_n = \frac{nv}{2L}\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Nodes and antinodes <span class="rss m2" title="Midterm 2 sheet">M2</span></div>$$\begin{gathered}x_{\text{node}} = \frac{mL}n\\[4pt] x_{\text{anti}} = \frac{(2m + 1)L}{2n}\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Energy of mode $n$ <span class="rss m2" title="Midterm 2 sheet">M2</span></div>$$E_n = \tfrac14\mu LA_n^2\omega_n^2$$</div>
+    </div></details>
+    <details class="rsx-sec"><summary><span class="rsx-t">Fourier series</span><span class="rsx-w">Unit 7 · Problem 2</span></summary><div class="rsx-rows">
+      <div class="rsx-r"><div class="rsx-l">Motion of a released string <span class="rss m2" title="Midterm 2 sheet">M2</span></div>$$y(x,t) = \sum_nA_n\sin\frac{n\pi x}L\cos\omega_nt$$</div>
+      <div class="rsx-r"><div class="rsx-l">Coefficient of mode $n$ for a starting shape $f(x)$ <span class="rss nw" title="Not on a midterm sheet: newer material, likely on the final sheet">new</span></div>$$A_n = \frac2L\int_0^Lf(x)\sin\frac{n\pi x}L\,dx$$</div>
+      <div class="rsx-r"><div class="rsx-l">Orthogonality <span class="rss nw" title="Not on a midterm sheet: newer material, likely on the final sheet">new</span></div>$$\int_0^L\sin\frac{m\pi x}L\sin\frac{n\pi x}L\,dx = \frac L2\delta_{mn}$$</div>
+    </div></details>
+    <details class="rsx-sec"><summary><span class="rsx-t">Interference and diffraction</span><span class="rsx-w">Unit 8 · Problem 5</span></summary><div class="rsx-rows">
+      <div class="rsx-r"><div class="rsx-l">Two slits a distance $s$ apart: path difference <span class="rss nw" title="Not on a midterm sheet: newer material, likely on the final sheet">new</span></div>$$\Delta = l_2 - l_1 \approx s\sin\theta$$</div>
+      <div class="rsx-r"><div class="rsx-l">Bright and dark <span class="rss nw" title="Not on a midterm sheet: newer material, likely on the final sheet">new</span></div>$$\begin{gathered}\Delta = m\lambda\ \text{(bright)}\\[4pt] \Delta = \big(m + \tfrac12\big)\lambda\ \text{(dark)}\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Two-slit intensity and fringe spacing <span class="rss nw" title="Not on a midterm sheet: newer material, likely on the final sheet">new</span></div>$$\begin{gathered}I \propto \cos^2\Big(\frac{\pi s\sin\theta}\lambda\Big)\\[4pt] \Delta x = \frac{\lambda L}s\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">One slit of width $w$: dark directions <span class="rss nw" title="Not on a midterm sheet: newer material, likely on the final sheet">new</span></div>$$\begin{gathered}w\sin\theta = m\lambda\\[4pt] m = \pm1, \pm2, \dots\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">One-slit intensity <span class="rss nw" title="Not on a midterm sheet: newer material, likely on the final sheet">new</span></div>$$\begin{gathered}I = I_0\Big(\frac{\sin\beta}\beta\Big)^2\\[4pt] \beta = \frac{\pi w\sin\theta}\lambda\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Small angles <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$\sin\theta \approx \tan\theta \approx \theta$$</div>
+    </div></details>
+    <details class="rsx-sec"><summary><span class="rsx-t">Dispersion</span><span class="rsx-w">Unit 9 · Problem 6</span></summary><div class="rsx-rows">
+      <div class="rsx-r"><div class="rsx-l">Phase and group velocity <span class="rss nw" title="Not on a midterm sheet: newer material, likely on the final sheet">new</span></div>$$\begin{gathered}v_p = \frac\omega k\\[4pt] v_g = \frac{d\omega}{dk}\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Two nearby waves added <span class="rss nw" title="Not on a midterm sheet: newer material, likely on the final sheet">new</span></div>$$\begin{aligned}\psi_1 + \psi_2 &= 2A\cos\Big(\frac{\Delta k}2x - \frac{\Delta\omega}2t\Big)\\ &\quad\times\cos(\bar kx - \bar\omega t)\end{aligned}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Bandwidth <span class="rss nw" title="Not on a midterm sheet: newer material, likely on the final sheet">new</span></div>$$\begin{gathered}\Delta x\,\Delta k \approx 2\pi\\[4pt] \Delta t\,\Delta\omega \approx 2\pi\end{gathered}$$</div>
+    </div></details>
+    <details class="rsx-sec"><summary><span class="rsx-t">Quantum</span><span class="rsx-w">Unit 10 · Problem 7</span></summary><div class="rsx-rows">
+      <div class="rsx-r"><div class="rsx-l">Planck and de Broglie <span class="rss nw" title="Not on a midterm sheet: newer material, likely on the final sheet">new</span></div>$$\begin{gathered}E = \hbar\omega\\[4pt] p = \hbar k = \frac h\lambda\\[4pt] E = \frac{p^2}{2m}\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Schrödinger equation <span class="rss nw" title="Not on a midterm sheet: newer material, likely on the final sheet">new</span></div>$$i\hbar\frac{\partial\Psi}{\partial t} = -\frac{\hbar^2}{2m}\frac{\partial^2\Psi}{\partial x^2} + V\Psi$$</div>
+      <div class="rsx-r"><div class="rsx-l">Time-independent form <span class="rss nw" title="Not on a midterm sheet: newer material, likely on the final sheet">new</span></div>$$-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} + V\psi = E\psi$$</div>
+      <div class="rsx-r"><div class="rsx-l">Normalization and probability <span class="rss nw" title="Not on a midterm sheet: newer material, likely on the final sheet">new</span></div>$$\begin{gathered}\int_{-\infty}^\infty|\Psi|^2dx = 1\\[4pt] P(a \le x \le b) = \int_a^b|\Psi|^2dx\end{gathered}$$</div>
+    </div></details>
+    <details class="rsx-sec"><summary><span class="rsx-t">Math</span><span class="rsx-w">Used throughout</span></summary><div class="rsx-rows">
+      <div class="rsx-r"><div class="rsx-l">Cycle averages <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$\begin{gathered}\langle\sin^2\omega t\rangle = \langle\cos^2\omega t\rangle = \tfrac12\\[4pt] \langle\sin\omega t\cos\omega t\rangle = 0\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Sum to product <span class="rss pf" title="Printed as a hint on the practice final">PF</span></div>$$\cos a + \cos b = 2\cos\frac{a + b}2\cos\frac{a - b}2$$</div>
+      <div class="rsx-r"><div class="rsx-l">Angle differences <span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$\begin{aligned}\sin(A - B) &= \sin A\cos B\\ &\quad - \cos A\sin B\\[4pt] \cos(A - B) &= \cos A\cos B\\ &\quad + \sin A\sin B\end{aligned}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Squares <span class="rss m1" title="Midterm 1 sheet">M1</span><span class="rss nw" title="Not on a midterm sheet: newer material, likely on the final sheet">new</span></div>$$\begin{gathered}\sin^2x + \cos^2x = 1\\[4pt] \sin^2x = \tfrac12(1 - \cos2x)\end{gathered}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Integrals <span class="rss pf" title="Printed as a hint on the practice final">PF</span><span class="rss m1" title="Midterm 1 sheet">M1</span></div>$$\begin{aligned}\int u\,dv &= uv - \int v\,du\\[4pt] \int x\sin ax\,dx &= -\frac xa\cos ax\\ &\quad + \frac1{a^2}\sin ax\\[4pt] \int\sin x\cos x\,dx &= \tfrac12\sin^2x\end{aligned}$$</div>
+      <div class="rsx-r"><div class="rsx-l">Euler <span class="rss nw" title="Not on a midterm sheet: newer material, likely on the final sheet">new</span></div>$$e^{i\theta} = \cos\theta + i\sin\theta$$</div>
+    </div></details>
+    <details class="rsx-sec rsx-not"><summary><span class="rsx-t">Not on the sheet: derive these</span><span class="rsx-w">The answers the problems ask for</span></summary><div class="rsx-rows"><ul>
+      <li>The normal-mode frequencies of a particular coupled system: from its equations of motion (Problem 1).</li>
+      <li>The coefficients $A_n$ of a given shape: the integral is the problem (Problem 2).</li>
+      <li>$r$ and $t$ in terms of $k_1$, $k_2$: from the two conditions at the joint (Problem 4).</li>
+      <li>The missing orders: from the two-slit bright and one-slit dark conditions together (Problem 5).</li>
+      <li>$v_p$ and $v_g$ for a given $\omega(k)$ (Problem 6).</li>
+      <li>The box energies $E_n$ and the factor $\sqrt{2/a}$ (Problem 7).</li></ul></div></details>
+  </div>
+</div>
 
 <div class="eqcard concept fsheet" id="fs-mt1">
   <div class="eqhdr" onclick="toggle(this)">
@@ -7224,6 +7349,9 @@ var FCDECKS = [['read','Reading a wave'],['osc','Oscillators and damping'],['for
 })();
 </script>
 
+<script>
+function rsxAll(b){ var c=b.closest('.eqbody'), d=c.querySelectorAll('details.rsx-sec'), open=![].every.call(d,function(x){return x.open;}); d.forEach(function(x){ x.open=open; }); b.textContent=open?'Close all topics':'Open all topics'; }
+</script>
 <div class="fcx" id="fcx" hidden role="dialog" aria-label="Flash cards">
   <div class="fcx-top"><button type="button" class="fcx-x" id="fcxClose" aria-label="Close">×</button><span class="fcx-n" id="fcxN"></span><button type="button" id="fcxSetBtn">Choose</button></div>
   <div class="fcx-set" id="fcxSet" hidden></div>
