@@ -575,13 +575,16 @@ span.lsx-tile{display:inline-block;cursor:default}
 .lsx-dh{display:flex;justify-content:space-between;align-items:center;width:100%;padding:9px 14px;background:none;border:0;color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .lsx-dh b{font-size:12px;color:var(--muted)}
 .lsx-db{max-height:40vh;overflow:auto;padding:0 14px 10px;border-top:1px solid var(--border2)}
-.lsx-fs.cur{border-left:3px solid var(--accent);padding-left:9px;margin-left:-12px}
+.lsx-fs.cur{border-left:3px solid var(--accent);padding-left:6px;margin-left:-9px}
 @media (min-width:1000px){ #lsx .lsx-dr{position:fixed;top:max(64px,calc(env(safe-area-inset-top) + 56px));right:16px;width:360px;margin:0;max-height:calc(100vh - 150px)} #lsx .lsx-db{max-height:calc(100vh - 200px)} #lsx.fsopen{padding-right:392px} body.has-tabs #lsx .lsx-dr{top:calc(var(--wth,44px) + 64px)} }
-.lsx-fsg{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
-.lsx-fs{padding:10px 0;border-bottom:1px solid var(--border2);overflow-x:auto}
-.lsx-fsn{font-size:15px;font-weight:600}.lsx-fsn small{font-weight:400;color:var(--muted);font-size:12px;margin-left:4px}
-.lsx-fsw{font-size:14px;color:var(--text2);margin:2px 0 6px}
-.lsx-fs button{padding:6px 12px;border-radius:9px;background:var(--card);border:1px solid var(--border2);color:var(--text);font:inherit;font-size:13px;cursor:pointer}
+.lsx-fs{border-bottom:1px solid var(--border2)}
+.lsx-fs summary{list-style:none;cursor:pointer;overflow-x:auto;padding:2px 4px}
+.lsx-fs summary::-webkit-details-marker{display:none}
+.lsx-fs summary .katex-display{margin:6px 0}
+.lsx-fs[open] summary{background:var(--bg)}
+.lsx-fsd{font-size:13.5px;color:var(--text2);padding:4px 4px 10px;line-height:1.45}
+.lsx-fsd button{margin-left:6px;padding:4px 10px;border-radius:8px;background:var(--card);border:1px solid var(--border2);color:var(--text);font:inherit;font-size:12.5px;cursor:pointer}
+.lsx-fsg{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:12px 0 2px}
 .lsx-fig{margin:8px 0 4px;padding:10px;border:1px solid var(--border2);border-radius:12px}
 .lsx-fig svg{display:block;width:100%;max-width:420px;margin:0 auto;color:var(--text);font-family:inherit}
 .lsx-figl{font-size:12px;color:var(--muted);margin-bottom:6px}
@@ -7771,12 +7774,19 @@ var LSORDER = ['1','3','4','2','5','6','7'];
     var on=jEl.querySelector('.cur'); if(on) setTimeout(function(){ on.scrollIntoView({block:'center'}); },0); }
   function jumpTo(k,j,e){ var at=-1; for(var x=0;x<seq.length;x++){ if(seq[x].k===k&&(j<0||seq[x].j===j)&&(!e||seq[x].e===e)&&!seq[x].re){ at=x; break; } } if(at<0) return; i=at; jumpOpen(false); show(); }
   // formula sheet per tutorial (12/13/26): the equations it brings in (from the equation cards) and the results it derives (from the answers)
-  function drawSheet(){ var Ls=LSX[T], seen={}, tools=[], res=[];
-    Ls.steps.forEach(function(s,j){ eqk(s).forEach(function(key){ if(seen[key]) return; seen[key]=1; var E=LSXEQ.C[key], m=E.c.match(/^\$\$[\s\S]*?\$\$/), w=E.c.match(/What it says\.<\/b> ([\s\S]*?)<\/p>/); tools.push({n:E.h,p:s.p,eq:m?m[0]:'',w:w?w[1]:'',j:j,key:key}); });
-      (String(s.a||'').match(/\$\$[\s\S]*?\$\$/g)||[]).forEach(function(m){ if(seen[m]) return; seen[m]=1; res.push({n:s.h,p:s.p,eq:m,j:j}); }); });
-    var h='<p class="lsx-jhint">Problem '+T+': '+tyn(T)+'. Everything it uses, in the order the cards meet it; the current step is marked. Read opens the card that explains it.</p>';
-    h+='<div class="lsx-fsg">Equations you bring in</div>'+(tools.length?tools.map(function(x){ return '<div class="lsx-fs" data-j="'+x.j+'"><div class="lsx-fsn">'+x.n+' <small>Part '+x.p+'</small></div>'+x.eq+'<div class="lsx-fsw">'+x.w+'</div><button type="button" data-jk="eq" data-jj="'+x.j+'" data-je="'+x.key+'">Read</button></div>'; }).join(''):'<p class="lsx-jhint">None.</p>');
-    if(res.length) h+='<div class="lsx-fsg">Results you derive</div>'+res.map(function(x){ return '<div class="lsx-fs" data-j="'+x.j+'"><div class="lsx-fsn">'+x.n+' <small>Part '+x.p+'</small></div>'+x.eq+'<button type="button" data-jk="test" data-jj="'+x.j+'">Card</button></div>'; }).join('');
+  function drawSheet(){ var Ls=LSX[T], seen={}, items=[], norms=[];
+    function nz(m){ return m.replace(/\\begin\{\w+\}|\\end\{\w+\}|\\\\(\[\d+pt\])?|&|\\q?quad|\\Big|\\big|\\,|\\tfrac|\\dfrac|\\frac|[\s{}(),.]/g,''); }
+    Ls.steps.forEach(function(s,j){ eqk(s).forEach(function(key){ if(seen[key]) return; seen[key]=1; var E=LSXEQ.C[key], m=E.c.match(/^\$\$[\s\S]*?\$\$/), w=E.c.match(/What it says\.<\/b> ([\s\S]*?)<\/p>/); if(m) norms.push(nz(m[0])); items.push({n:E.h,p:s.p,eq:m?m[0]:'',w:w?w[1]:'',j:j,o:0,key:key}); }); });
+    Ls.steps.forEach(function(s,j){ (String(s.a||'').match(/\$\$[\s\S]*?\$\$/g)||[]).forEach(function(m){ var z=nz(m);
+        if(!/=|\\propto/.test(m)||/^\$\$\s*[+\-]/.test(m)||/\d\.\d|\\approx|\\text\{\s*(m|s|N|kg|Hz|J|rad|eV)\b|\\ \\text|=\s*-?\d+(\.\d+)?\s*\$\$/.test(m)) return;
+        if(norms.some(function(x){ return x.indexOf(z)>=0||z.indexOf(x)>=0; })) return; norms.push(z);
+        items.push({n:s.h,p:s.p,eq:m,w:'A result of this step: the answer to its test card.',j:j,o:1}); }); });
+    items.sort(function(x,y){ return x.j-y.j||x.o-y.o; });
+    var h='', part=null, ord=[]; items.forEach(function(x){ if(ord.indexOf(x.p)<0) ord.push(x.p); }); items=ord.reduce(function(acc,p){ return acc.concat(items.filter(function(x){ return x.p===p; })); },[]);
+    items.forEach(function(x){ if(x.p!==part){ h+=(part===null?'':'</div>')+'<div class="lsx-fsp"><div class="lsx-fsg">Part '+x.p.replace(/[()]/g,'')+'</div>'; part=x.p; }
+      h+='<details class="lsx-fs" data-j="'+x.j+'"><summary>'+x.eq+'</summary><div class="lsx-fsd"><b>'+x.n+'.</b> '+x.w+' '+(x.key?'<button type="button" data-jk="eq" data-jj="'+x.j+'" data-je="'+x.key+'">Read</button>':'<button type="button" data-jk="test" data-jj="'+x.j+'">Card</button>')+'</div></details>'; });
+    if(part!==null) h+='</div>';
+    if(!items.length) h='<p class="lsx-jhint">No equations in this problem.</p>';
     dB.innerHTML=h; render(dB); dB.setAttribute('data-t',T+st.ver); markSheet(); }
   var dr=document.getElementById('lsxDr'), dB=document.getElementById('lsxDb'), dH=document.getElementById('lsxDh');
   function markSheet(){ var c=seq&&seq[i]; dB.querySelectorAll('.lsx-fs').forEach(function(x){ x.classList.toggle('cur',!!c&&+x.getAttribute('data-j')===c.j); }); var on=dB.querySelector('.lsx-fs.cur'); if(on&&!dB.hidden) on.scrollIntoView({block:'nearest'}); }
