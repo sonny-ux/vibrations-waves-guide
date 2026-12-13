@@ -570,6 +570,13 @@ span.lsx-tile{display:inline-block;cursor:default}
 .lsx-jump .lsx-jr button.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 .lsx-jump .lsx-jr.cur span{font-weight:600}
 .lsx-jhint{color:var(--muted);font-size:13px;margin:4px 0 8px}
+.lsx-fsbar{margin:2px 0 10px}.lsx-fsbar button,.lsx-fsbtn{padding:8px 12px;border-radius:9px;background:var(--card);border:1px solid var(--accent);color:var(--text);font:inherit;font-size:14px;cursor:pointer}
+.lsx-fsbtn{display:block;margin:14px 0 4px}
+.lsx-fsg{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+.lsx-fs{padding:10px 0;border-bottom:1px solid var(--border2);overflow-x:auto}
+.lsx-fsn{font-size:15px;font-weight:600}.lsx-fsn small{font-weight:400;color:var(--muted);font-size:12px;margin-left:4px}
+.lsx-fsw{font-size:14px;color:var(--text2);margin:2px 0 6px}
+.lsx-fs button{padding:6px 12px;border-radius:9px;background:var(--card);border:1px solid var(--border2);color:var(--text);font:inherit;font-size:13px;cursor:pointer}
 .lsx-fig{margin:8px 0 4px;padding:10px;border:1px solid var(--border2);border-radius:12px}
 .lsx-fig svg{display:block;width:100%;max-width:420px;margin:0 auto;color:var(--text);font-family:inherit}
 .lsx-figl{font-size:12px;color:var(--muted);margin-bottom:6px}
@@ -7696,7 +7703,7 @@ var LSORDER = ['1','3','4','2','5','6','7'];
     if(c.k==='intro'){
       nEl.textContent='Problem '+T+' · '+n+' steps';
       tag.textContent='Card tutorial · '+(st.ver==='go'?'on the go':'at the desk')+' · Type '+T+': '+tyn(T)+' · '+Ls.units;
-      body.innerHTML='<div class="lsx-h">Practice final '+P+'</div><div class="fcx-fig">'+(FCXFIG['P'+T]||'')+'</div><div class="fcx-c">'+(FCXCTX['P'+T]||'')+'</div><div class="lsx-goal"><b>What the problem asks:</b> '+Ls.goal+'</div><div class="lsx-next">These cards build it in '+n+' steps: a short card that teaches one thing, then a card that tests it '+(st.ver==='go'?'(choose, type a number, order the steps, or move a slider). This is the on-the-go version: everything can be done in your head on a phone; the desk version adds drawing and paper work.':'(choose, type a number, draw, work on paper, or move a slider). This is the desk version: have paper and a calculator ready.')+' Every card says which part of '+P+' it is for. At the end, do the whole problem by hand.</div>';
+      body.innerHTML='<div class="lsx-h">Practice final '+P+'</div><div class="fcx-fig">'+(FCXFIG['P'+T]||'')+'</div><div class="fcx-c">'+(FCXCTX['P'+T]||'')+'</div><div class="lsx-goal"><b>What the problem asks:</b> '+Ls.goal+'</div><button type="button" class="lsx-fsbtn" data-fs="1">Formula sheet for this problem</button><div class="lsx-next">These cards build it in '+n+' steps: a short card that teaches one thing, then a card that tests it '+(st.ver==='go'?'(choose, type a number, order the steps, or move a slider). This is the on-the-go version: everything can be done in your head on a phone; the desk version adds drawing and paper work.':'(choose, type a number, draw, work on paper, or move a slider). This is the desk version: have paper and a calculator ready.')+' Every card says which part of '+P+' it is for. At the end, do the whole problem by hand.</div>';
       L.textContent='All cards'; R.textContent='Start';
     } else if(c.k==='learn'){
       var s=Ls.steps[c.j];
@@ -7720,7 +7727,7 @@ var LSORDER = ['1','3','4','2','5','6','7'];
       nEl.textContent='Done';
       tag.textContent='Card tutorial · Type '+T+': '+tyn(T);
       var parts=Ls.steps.map(function(s){ return '<li>Part '+s.p+': '+s.h+'</li>'; }).join('');
-      body.innerHTML='<div class="lsx-h">You have built '+P+'</div><div class="lsx-body"><p>The route, part by part:</p><ol>'+parts+'</ol><p><b>Now do it by hand:</b> write out the whole of '+P+' on paper without looking, then check it against <a class="xref" href="#'+EXU[T]+'" data-lsxclose="1">'+P+', worked in full</a>.</p></div>';
+      body.innerHTML='<div class="lsx-h">You have built '+P+'</div><div class="lsx-body"><p>The route, part by part:</p><ol>'+parts+'</ol><p><b>Now do it by hand:</b> write out the whole of '+P+' on paper without looking, then check it against <a class="xref" href="#'+EXU[T]+'" data-lsxclose="1">'+P+', worked in full</a>.</p><button type="button" class="lsx-fsbtn" data-fs="1">Formula sheet for this problem</button></div>';
       L.textContent='Restart'; R.textContent='Next: Problem '+nextT(T);
     }
     render(body); st.pos[pk(T)]=i; st.last=T; save();
@@ -7748,16 +7755,27 @@ var LSORDER = ['1','3','4','2','5','6','7'];
   var jEl=document.getElementById('lsxJump');
   function jumpOpen(on){ jEl.hidden=!on; card.hidden=on; btns.hidden=on; if(on) drawJump(); }
   function drawJump(){ var Ls=LSX[T], c=seq[i]||{}, lv=lsxLevels(T);
-    var h='<h5>Problem '+T+': '+tyn(T)+'</h5><p class="lsx-jhint">Tap a card to go straight to it. On a card, swipe left or right to flip forward or back without answering.</p>';
+    var h='<div class="lsx-fsbar"><button type="button" data-fs="1">Formula sheet for this problem</button></div><h5>Problem '+T+': '+tyn(T)+'</h5><p class="lsx-jhint">Tap a card to go straight to it. On a card, swipe left or right to flip forward or back without answering.</p>';
     h+='<div class="lsx-jr'+(c.k==='intro'?' cur':'')+'"><i style="background:transparent"></i><span>The problem</span><button type="button" data-jk="intro" data-jj="-1"'+(c.k==='intro'?' class="on"':'')+'>Open</button></div>';
     Ls.steps.forEach(function(s2,j){ var cur=(c.j===j&&(c.k==='learn'||c.k==='eq'||c.k==='test'));
       h+='<div class="lsx-jr'+(cur?' cur':'')+'"><i style="background:'+lsxCol(lv[j])+'"></i><span>'+(j+1)+'. '+s2.h+'<small>Part '+s2.p+'</small></span><button type="button" data-jk="learn" data-jj="'+j+'"'+(cur&&c.k==='learn'?' class="on"':'')+'>Learn</button><button type="button" data-jk="test" data-jj="'+j+'"'+(cur&&c.k==='test'?' class="on"':'')+'>Test</button></div>'; });
     h+='<div class="lsx-jr'+(c.k==='end'?' cur':'')+'"><i style="background:transparent"></i><span>The route, then do it by hand</span><button type="button" data-jk="end" data-jj="-1">Open</button></div>';
     jEl.innerHTML=h; render(jEl);
     var on=jEl.querySelector('.cur'); if(on) setTimeout(function(){ on.scrollIntoView({block:'center'}); },0); }
-  function jumpTo(k,j){ var at=-1; for(var x=0;x<seq.length;x++){ if(seq[x].k===k&&(j<0||seq[x].j===j)&&!seq[x].re){ at=x; break; } } if(at<0) return; i=at; jumpOpen(false); show(); }
+  function jumpTo(k,j,e){ var at=-1; for(var x=0;x<seq.length;x++){ if(seq[x].k===k&&(j<0||seq[x].j===j)&&(!e||seq[x].e===e)&&!seq[x].re){ at=x; break; } } if(at<0) return; i=at; jumpOpen(false); show(); }
+  // formula sheet per tutorial (12/13/26): the equations it brings in (from the equation cards) and the results it derives (from the answers)
+  function drawSheet(){ var Ls=LSX[T], seen={}, tools=[], res=[];
+    Ls.steps.forEach(function(s,j){ eqk(s).forEach(function(key){ if(seen[key]) return; seen[key]=1; var E=LSXEQ.C[key], m=E.c.match(/^\$\$[\s\S]*?\$\$/), w=E.c.match(/What it says\.<\/b> ([\s\S]*?)<\/p>/); tools.push({n:E.h,p:s.p,eq:m?m[0]:'',w:w?w[1]:'',j:j,key:key}); });
+      (String(s.a||'').match(/\$\$[\s\S]*?\$\$/g)||[]).forEach(function(m){ if(seen[m]) return; seen[m]=1; res.push({n:s.h,p:s.p,eq:m,j:j}); }); });
+    var h='<div class="lsx-fsbar"><button type="button" data-jl="1">← Card list</button></div><h5>Formula sheet · Problem '+T+': '+tyn(T)+'</h5><p class="lsx-jhint">Everything this problem uses, in the order the cards meet it. Read opens the card that explains it.</p>';
+    h+='<div class="lsx-fsg">Equations you bring in</div>'+(tools.length?tools.map(function(x){ return '<div class="lsx-fs"><div class="lsx-fsn">'+x.n+' <small>Part '+x.p+'</small></div>'+x.eq+'<div class="lsx-fsw">'+x.w+'</div><button type="button" data-jk="eq" data-jj="'+x.j+'" data-je="'+x.key+'">Read</button></div>'; }).join(''):'<p class="lsx-jhint">None.</p>');
+    if(res.length) h+='<div class="lsx-fsg">Results you derive</div>'+res.map(function(x){ return '<div class="lsx-fs"><div class="lsx-fsn">'+x.n+' <small>Part '+x.p+'</small></div>'+x.eq+'<button type="button" data-jk="test" data-jj="'+x.j+'">Card</button></div>'; }).join('');
+    jEl.innerHTML=h; render(jEl); jEl.scrollTop=0; }
+  function sheetOpen(){ jumpOpen(true); drawSheet(); }
+  window.lsxSheet=sheetOpen;
   nEl.addEventListener('click',function(){ if(T) jumpOpen(jEl.hidden); });
-  jEl.addEventListener('click',function(e){ var b=e.target.closest('button[data-jk]'); if(!b) return; jumpTo(b.getAttribute('data-jk'),+b.getAttribute('data-jj')); });
+  jEl.addEventListener('click',function(e){ if(e.target.closest('[data-fs]')){ drawSheet(); return; } if(e.target.closest('[data-jl]')){ drawJump(); return; } var b=e.target.closest('button[data-jk]'); if(!b) return; jumpTo(b.getAttribute('data-jk'),+b.getAttribute('data-jj'),b.getAttribute('data-je')); });
+  body.addEventListener('click',function(e){ if(e.target.closest('[data-fs]')) sheetOpen(); });
   var sx=null, sy=null;
   card.addEventListener('touchstart',function(e){ if(e.touches.length!==1||e.target.closest('input,.lsx-knob')){ sx=null; return; } sx=e.touches[0].clientX; sy=e.touches[0].clientY; },{passive:true});
   card.addEventListener('touchend',function(e){ if(sx===null) return; var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; sx=null;
