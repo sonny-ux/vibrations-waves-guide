@@ -668,7 +668,7 @@ a.eqres .eqn { display: block; font-size: .85em; color: var(--muted); margin-top
 .wunit .block-label + h4.wsh{border-top:0;margin-top:.5em;padding-top:0}
 .wunit .eqbody p{line-height:1.7;margin:.7em 0}
 .wunit .mist li{margin-bottom:.7em}
-.wkey{margin:1em 0;padding:.3em .8em;border-left:3px solid var(--accent);background:var(--card2);border-radius:6px}
+.wkey{margin:1em 0;padding:.3em .8em;border-left:3px solid var(--accent);background:var(--card2);border-radius:6px}.wkl{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:.5em;text-align:center}
 /* keep inline math whole, with its trailing punctuation (12/12/26) */
 .katex{white-space:nowrap}
 .mnb{white-space:nowrap}
@@ -1565,9 +1565,12 @@ plt.xlabel("x"); plt.ylabel("f(x)"); plt.legend(); plt.show()</code></pre><p>In 
       <p>It lags because the mass cannot follow at once: its inertia resists changes in motion, and friction slows it. How late it falls depends on how fast the drive is; the three stages are below.</p>
       <details class="deeper"><summary>Units and form</summary><p>$\omega_dt$ is a pure number (s⁻¹ times s), an angle, so $\delta$ subtracted from it must be an angle too, in radians. Dividing an angle by a rate in radians per second gives seconds, so $\delta/\omega_d$ is a time, as a delay should be. Extremes: $\delta = 0$, the mass moves in step with the push; $\delta = \pi$, it is always at the opposite end.</p></details>
       <h4 class="wsh">3. Its amplitude</h4>
-      <p>Substituting $x_p$ into the equation and matching the cosine and sine parts gives</p>
-      <div class="wkey">$$\begin{gathered}A(\omega_d) = \frac{F_0/m}{\sqrt{(\omega_0^2 - \omega_d^2)^2 + \gamma^2\omega_d^2}}\\[6pt] \tan\delta = \frac{\gamma\omega_d}{\omega_0^2 - \omega_d^2}\end{gathered}$$</div>
-      <p>Read the denominator: when $\omega_d$ is near $\omega_0$ the first term vanishes, and only the damping limits the amplitude. That is <b>resonance</b>. The lag tells the same story in three stages:</p>
+      <p>Substituting $x_p$ into the equation and matching the cosine and sine parts gives two results: how big the steady swing is, and how far it lags.</p>
+      <div class="wkey"><div class="wkl">The amplitude response (the resonance curve)</div>$$A(\omega_d) = \frac{F_0/m}{\sqrt{(\omega_0^2 - \omega_d^2)^2 + \gamma^2\omega_d^2}}$$</div>
+      <p>$A(\omega_d)$ is the size of the steady swing for a drive at $\omega_d$. Plotted against $\omega_d$ it is the resonance curve: a peak near $\omega_0$.</p>
+      <div class="wkey"><div class="wkl">The phase lag</div>$$\tan\delta = \frac{\gamma\omega_d}{\omega_0^2 - \omega_d^2}$$</div>
+      <p>$\delta$ is how far the mass lags behind the push (step 2), found from its tangent.</p>
+      <p>Read the denominator of the amplitude response: when $\omega_d$ is near $\omega_0$ the first term vanishes, and only the damping limits the amplitude. That is <b>resonance</b>. The lag tells the same story in three stages:</p>
       <ul class="mist"><li><b>Far below resonance:</b> the spring dominates, and the mass follows the force in phase, $\delta \approx 0$.</li>
       <li><b>At resonance:</b> it lags a quarter cycle, $\delta = \pi/2$.</li>
       <li><b>Far above:</b> inertia dominates, and it moves opposite to the force, $\delta \approx \pi$.</li></ul>
