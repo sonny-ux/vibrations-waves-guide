@@ -803,6 +803,7 @@ a.eqres .eqn { display: block; font-size: .85em; color: var(--muted); margin-top
 .wunit p.wpt{font-style:italic;color:var(--muted);margin:.15em 0 .8em}
 .wunit .eqbody p{line-height:1.7;margin:.7em 0}
 .wunit .mist li{margin-bottom:.7em}
+.stree{display:flex;flex-direction:column;align-items:center;margin:.6em 0 1em}.stn{background:var(--card2);border:1px solid var(--border,#333);border-radius:10px;padding:.5em .8em;text-align:center;max-width:100%}.stn small{color:var(--muted);line-height:1.4}.st0{border-style:dashed}.stg{border-color:#5aa9e6}.stw{border-color:#e6b85a}.stb{border-color:#e05a5a}.stv{width:2px;height:14px;background:var(--muted);opacity:.5}.strow{display:flex;gap:8px;width:100%;justify-content:center}.stcol{display:flex;flex-direction:column;align-items:center;flex:1 1 0;min-width:0}
 .wkey{margin:1em 0;padding:.3em .8em;border-left:3px solid var(--accent);background:var(--card2);border-radius:6px}.wkl{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:.5em;text-align:center}
 /* keep inline math whole, with its trailing punctuation (12/12/26) */
 .katex{white-space:nowrap}
@@ -2191,6 +2192,7 @@ $$f(x) = \begin{cases}3dx/L & 0 \le x \le \tfrac L3\\ d & \tfrac L3 \le x \le \t
   </div>
   <div class="eqbody">
     <p class="lsx-unit"><button type="button" class="fcx-open" onclick="openLessons('5')">Card tutorial: build practice final Problem 5</button></p>
+    <p>The map of every case first: <a class="xref" href="#c-slittree">the slit family tree</a> (one point → copy it or widen it → both).</p>
     <div class="block"><div class="block-label">From the ground up</div>
       <h4 class="wsh">1. Adding two waves at a point</h4>
       <p class="wpt">Interference is two waves adding at one point. This step shows that whether they reinforce or cancel depends only on the difference in the distances they travelled.</p>
@@ -6217,6 +6219,59 @@ $$v_{\text{sound}} = \sqrt{\frac{B}{\rho}}$$
 <div class="intro">Chapter 7: what happens when waves from two or more sources, or from different parts of one opening, add up. Interference gives bright and dark fringes set by the path difference; diffraction is the spreading of a wave through an opening, which limits every optical instrument.</div>
 
 <div class="sec-title">7.1 · Interference of two waves</div>
+<div class="eqcard concept" id="c-slittree">
+  <div class="eqhdr" onclick="toggle(this)">
+    <span class="eqnum">concept</span>
+    <div class="eqmain"><div class="eqdisp">$$I = \underbrace{\cos^2(\cdot)}_{\text{gap}}\times\underbrace{\Big(\frac{\sin\beta}{\beta}\Big)^2}_{\text{width}}$$</div><div class="eqname">The slit family tree: every slit pattern grows from one point source by two moves, copy it (gap) or widen it (width), and the two results multiply</div><div class="onmap">On the map: one system (light through openings) built up by two set-up conditions, combined by a move (multiplication, valid in the far field)</div></div>
+    <span class="eqarrow">▸</span>
+  </div>
+  <div class="eqbody">
+    <div class="block"><div class="block-label">The tree</div>
+      <p>Letters as in the practice final: $a$ is the separation of the slits, $d$ is the width of one slit.</p>
+      <div class="stree">
+        <div class="stn st0"><b>Ground rule: far field</b><br><small>screen far away, $d^2/(\lambda L) \ll 1$: rays to one point are parallel, so path difference = spacing × $\sin\theta$, and patterns multiply</small></div>
+        <div class="stv"></div>
+        <div class="stn"><b>1. One point source</b><br><small>one wavelet, nothing to interfere with: even light</small></div>
+        <div class="strow">
+          <div class="stcol"><div class="stv"></div><div class="stn stg"><b>2. Copy it</b> (gap $a$)<br><small>two point slits: <b>stripes</b><br>bright at $a\sin\theta = m\lambda$</small></div></div>
+          <div class="stcol"><div class="stv"></div><div class="stn stw"><b>3. Widen it</b> (width $d$)<br><small>one wide slit: <b>envelope</b><br>dark at $d\sin\theta = m'\lambda$</small></div></div>
+        </div>
+        <div class="stv"></div>
+        <div class="stn stb"><b>4. Both: the real double slit</b><br><small>stripes inside the envelope; a stripe on an envelope zero is <b>missing</b></small></div>
+        <div class="stv"></div>
+        <div class="stn"><b>Further branches</b><br><small>more copies ($N$ slits, a grating): sharper stripes · another shape (a circle): another envelope, rings at $\sin\theta \approx 1.22\lambda/D$</small></div>
+      </div>
+      <p>Each move turns one knob and leaves the other alone. Every pattern is (a pattern from the <b>arrangement</b> of the openings) × (a pattern from the <b>shape</b> of one opening).</p>
+    </div>
+    <div class="block"><div class="block-label">2. Copy the point: stripes</div>
+      <p>Two points a distance $a$ apart. At angle $\theta$ one light travels farther by</p>
+      $$\Delta = a\sin\theta$$
+      <p><b>What $m$ counts:</b> how many whole wavelengths that extra distance is. Bright where</p>
+      $$a\sin\theta = m\lambda,\qquad m = 0, \pm1, \pm2, \dots$$
+      <ul><li>$m = 0$: the middle, equal paths.</li><li>$m = 1$: the first stripe out, one path exactly one wavelength longer.</li><li>Dark halfway between, at $\Delta = (m + \tfrac12)\lambda$.</li></ul>
+      <p>On the screen (small angles, $\sin\theta \approx x/L$) the stripes are evenly spaced:</p>
+      $$\Delta x = \frac{\lambda L}{a}$$
+      <details class="deeper"><summary>Why this form and these units</summary><ul class="mist"><li>$a\sin\theta$ and $m\lambda$ are both lengths: the extra path, counted in wavelengths.</li><li>$\lambda L/a$: a length times a pure ratio $L/a$. A wider gap gives closer stripes; a longer wavelength or a farther screen spreads them.</li></ul></details>
+    </div>
+    <div class="block"><div class="block-label">3. Widen the point: the envelope</div>
+      <p>A slit of width $d$ is a continuous row of wavelets.</p>
+      <ul><li><b>Middle:</b> every wavelet is the same distance from the centre of the screen, so all arrive in step: the bright central peak.</li><li><b>Off centre:</b> when the path difference from one edge of the slit to the other is one wavelength, pair each wavelet in the top half with the one half a slit-width below it. Each pair differs by half a wavelength and cancels: dark.</li></ul>
+      $$d\sin\theta = m'\lambda,\qquad m' = 1, 2, \dots\ \text{(dark)}$$
+      <p>There is no $m' = 0$: the middle is the bright peak. The shape is $(\sin\beta/\beta)^2$ with $\beta = \pi d\sin\theta/\lambda$.</p>
+    </div>
+    <div class="block"><div class="block-label">4. Both: why missing</div>
+      <p>Seen from far away, each wide slit is a point with the envelope attached. Two copies a distance $a$ apart interfere like two points, so the patterns multiply. The gap decides <b>where</b> the stripes are; the width decides <b>how bright</b> each may be.</p>
+      <p>A product is zero where either factor is zero. A stripe ($a\sin\theta = m\lambda$) that falls on an envelope zero ($d\sin\theta = m'\lambda$) is missing. Divide one condition by the other:</p>
+      <div class="wkey">$$m = m'\,\frac{a}{d}$$<div class="wkl">missing orders</div></div>
+      <p>Practice final: $d = a/3$, so $m = 3, 6, 9, \dots$ are missing.</p>
+      <p><b>Three outcomes at a point:</b></p>
+      <ul><li><b>bright:</b> both factors non-zero;</li><li><b>dark:</b> the stripe factor is zero;</li><li><b>missing:</b> a bright stripe on an envelope zero.</li></ul>
+      <p class="lsx-pnote"><b>Trap:</b> $a\sin\theta = m\lambda$ means <b>bright</b> for the gap; $d\sin\theta = m'\lambda$ means <b>dark</b> for the width. Same form, opposite meaning.</p>
+    </div>
+    <div class="block"><div class="block-label">Related</div><p><a class="xref" href="#c-huygens">Huygens’ principle</a> · <a class="xref" href="#c-interference">interference</a> · <a class="xref" href="#c-young">two slits</a> · <a class="xref" href="#c-singleslit">one wide slit</a> · <a class="xref" href="#c-grating">grating</a> · <a class="xref" href="#c-diffraction">diffraction</a></p><p class="lsx-pnote">The tree as a way of seeing the cases is Jackson's (12/16/26), built on a summary from another chat.</p></div>
+  </div>
+</div>
+
 <div class="eqcard concept" id="c-interference">
   <div class="eqhdr" onclick="toggle(this)">
     <span class="eqnum">concept</span>
@@ -6227,7 +6282,7 @@ $$v_{\text{sound}} = \sqrt{\frac{B}{\rho}}$$
     <div class="block"><div class="block-label">Definition</div><p>Two waves of the same wavelength $\lambda$ from sources that keep a fixed phase relation (<b>coherent</b> sources) reach a point by paths of lengths $r_1$ and $r_2$. The <b>path difference</b> is $\Delta = r_2 - r_1$. If it is a whole number of wavelengths the crests arrive together and the waves add (<b>constructive</b>); if it is a whole number plus a half, a crest meets a trough and they cancel (<b>destructive</b>).</p></div>
     <div class="block"><div class="block-label">Intensity</div><p>Path difference $\Delta$ means phase difference $\phi = 2\pi\Delta/\lambda$. Two equal waves of intensity $I_0$ give, by <a class="xref" href="#id-sumprod">sum to product</a>,</p>$$I = 4I_0\cos^2\frac{\phi}{2}$$<p>between $0$ (dark) and $4I_0$ (bright). Energy is not lost: it is moved from the dark places to the bright ones.</p></div>
     <div class="block"><div class="block-label">Coherence</div><p>Two ordinary lamps do not interfere visibly, because their phases wander randomly millions of times a second and the pattern averages out. Interference experiments therefore split one source into two (two slits lit by the same light, or a laser).</p></div>
-    <div class="block"><div class="block-label">Related</div><p><a class="xref" href="#c-superposition">superposition</a> · <a class="xref" href="#c-young">two slits</a> · <a class="xref" href="#c-grating">grating</a> · <a class="xref" href="#c-huygens">Huygens’ principle</a></p></div>
+    <div class="block"><div class="block-label">Related</div><p><a class="xref" href="#c-superposition">superposition</a> · <a class="xref" href="#c-young">two slits</a> · <a class="xref" href="#c-grating">grating</a> · <a class="xref" href="#c-huygens">Huygens’ principle</a> · <a class="xref" href="#c-slittree">the slit family tree</a></p></div>
   </div>
 </div>
 
